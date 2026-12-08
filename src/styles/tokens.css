@@ -1,0 +1,38 @@
+:root {
+  /* Color System — True White Architectural Monochrome */
+  --bg-canvas: #ffffff;
+  --bg-band: #f8f8f7;
+  --bg-surface: #f4f4f2;
+  --bg-surface-hover: #eeeeeb;
+  --bg-ink: #111111;
+  --bg-ink-hover: #262624;
+
+  --ink-primary: #111111;
+  --ink-secondary: #52524e;
+  --ink-muted: #868682;
+  --ink-on-dark: #ffffff;
+
+  --border-hairline: #e8e8e5;
+  --border-strong: #cfcfca;
+
+  /* Typography */
+  --font-serif: 'Newsreader', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --font-sans: 'Inter', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.75rem);
+  --section-py: clamp(4.5rem, 8vw, 7.5rem);
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+  --duration-slow: 460ms;
+}
