@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { SITE_CONFIG, UI_COPY, type Lang } from '../data/content'
+import { DualCityClock } from './DualCityClock'
 
 interface HeroProps {
   lang: Lang
@@ -34,11 +35,15 @@ export function Hero({ lang, onOpenHeroPhoto }: HeroProps) {
           </div>
 
           <dl className="hero-meta-strip">
-            {copy.meta.map((item) => (
+            {copy.meta.map((item, idx) => (
               <div key={item.label.en} className="meta-item">
                 <dt className="meta-label">{item.label[lang]}</dt>
                 <dd className="meta-value" style={{ margin: 0 }}>
-                  {item.value[lang]}
+                  {idx === 0 ? (
+                    <DualCityClock lang={lang} variant="hero" />
+                  ) : (
+                    item.value[lang]
+                  )}
                 </dd>
               </div>
             ))}

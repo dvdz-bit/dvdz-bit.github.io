@@ -5,9 +5,10 @@ import { SITE_CONFIG, UI_COPY, type Lang } from '../data/content'
 interface HeaderProps {
   lang: Lang
   onChangeLang: (lang: Lang) => void
+  onOpenCommand: () => void
 }
 
-export function Header({ lang, onChangeLang }: HeaderProps) {
+export function Header({ lang, onChangeLang, onOpenCommand }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const navItems = [
@@ -35,6 +36,16 @@ export function Header({ lang, onChangeLang }: HeaderProps) {
           </nav>
 
           <div className="header-controls">
+            <button
+              type="button"
+              className="cmd-trigger-btn"
+              onClick={onOpenCommand}
+              aria-label={lang === 'zh' ? '打开快捷命令面板 (Cmd+K)' : 'Open command palette (Cmd+K)'}
+              title="⌘K"
+            >
+              <span>⌘K</span>
+            </button>
+
             <div className="lang-toggle" role="group" aria-label="Language switcher">
               <button
                 type="button"

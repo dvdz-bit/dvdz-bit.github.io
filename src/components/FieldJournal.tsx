@@ -1,12 +1,17 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { ChevronDown, ChevronUp, Grid2x2, Map as MapIcon } from 'lucide-react'
 import { PHOTO_JOURNAL, UI_COPY, type Lang, type PhotoChapter, type PhotoItem } from '../data/content'
+import { FootprintMap } from './FootprintMap'
 import { Reveal } from './Reveal'
+
+export type JournalViewMode = 'grid' | 'map'
 
 interface FieldJournalProps {
   lang: Lang
   activeChapter: PhotoChapter
+  viewMode: JournalViewMode
   onChangeChapter: (chapter: PhotoChapter) => void
+  onChangeViewMode: (mode: JournalViewMode) => void
   onSelectPhoto: (photo: PhotoItem) => void
 }
 
@@ -50,7 +55,9 @@ function PhotoFigure({
 export function FieldJournal({
   lang,
   activeChapter,
+  viewMode,
   onChangeChapter,
+  onChangeViewMode,
   onSelectPhoto,
 }: FieldJournalProps) {
   const [expanded, setExpanded] = useState(false)
@@ -77,29 +84,63 @@ export function FieldJournal({
             </div>
 
             <div className="journal-controls">
-              <div className="filter-tabs" role="tablist" aria-label={copy.title[lang]}>
-                {copy.filters.map((tab) => {
-                  const isActive = activeChapter === tab.key
-                  return (
-                    <button
-                      key={tab.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`filter-tab ${isActive ? 'active' : ''}`}
-                      onClick={() => onChangeChapter(tab.key)}
-                    >
-                      {tab.label[lang]}
-                    </button>
-                  )
-                })}
+              <div className="journal-controls-row">
+                {viewMode === 'grid' && (
+                  <div className="filter-tabs" role="tablist" aria-label={copy.title[lang]}>
+                    {copy.filters.map((tab) => {
+                      const isActive = activeChapter === tab.key
+                      return (
+                        <button
+                          key={tab.key}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          className={`filter-tab ${isActive ? 'active' : ''}`}
+                          onClick={() => onChangeChapter(tab.key)}
+                        >
+                          {tab.label[lang]}
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
+
+                <div
+                  className="view-mode-switch"
+                  role="group"
+                  aria-label={lang === 'zh' ? '画廊与地图模式切换' : 'Gallery or Map view'}
+                >
+                  <button
+                    type="button"
+                    className={`view-mode-btn ${viewMode === 'grid' ? 'active' : ''}`}
+                    onClick={() => onChangeViewMode('grid')}
+                    aria-pressed={viewMode === 'grid'}
+                  >
+                    <Grid2x2 size={13} strokeWidth={1.7} aria-hidden="true" />
+                    <span>{lang === 'zh' ? '画廊' : 'Gallery'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`view-mode-btn ${viewMode === 'map' ? 'active' : ''}`}
+                    onClick={() => onChangeViewMode('map')}
+                    aria-pressed={viewMode === 'map'}
+                  >
+                    <MapIcon size={13} strokeWidth={1.7} aria-hidden="true" />
+                    <span>{lang === 'zh' ? '地图' : 'Map'}</span>
+                  </button>
+                </div>
               </div>
-              <span className="journal-hint">{copy.clickHint[lang]}</span>
+
+              {viewMode === 'grid' && (
+                <span className="journal-hint">{copy.clickHint[lang]}</span>
+              )}
             </div>
           </div>
         </Reveal>
 
-        {isAll ? (
+        {viewMode === 'map' ? (
+          <FootprintMap lang={lang} onSelectPhoto={onSelectPhoto} />
+        ) : isAll ? (
           <div className="journal-essay">
             {/* Curated Row 1 (2 wide 4:3): Lantau Cloud Waterfall + Moraine Lake */}
             <Reveal>
@@ -151,7 +192,6 @@ export function FieldJournal({
 
             {expanded && (
               <>
-                {/* Expanded Row 4 (3 landscape 4:3): Rockies Winter & Pass */}
                 <Reveal>
                   <div className="journal-row-3">
                     {PHOTO_JOURNAL.slice(8, 11).map((photo) => (
@@ -166,7 +206,6 @@ export function FieldJournal({
                   </div>
                 </Reveal>
 
-                {/* Expanded Row 5 (3 landscape 4:3): Rockies Summer Valleys & Lakes */}
                 <Reveal delayMs={40}>
                   <div className="journal-row-3">
                     {PHOTO_JOURNAL.slice(11, 14).map((photo) => (
@@ -181,7 +220,6 @@ export function FieldJournal({
                   </div>
                 </Reveal>
 
-                {/* Expanded Row 6 (3 Portrait 3:4 Triptych II): Ski Clouds · Takakkaw Falls · Leifeng Pagoda */}
                 <Reveal delayMs={40}>
                   <div className="journal-diptych-block">
                     <div className="diptych-header">{copy.triptychTwoLabel[lang]}</div>
@@ -199,7 +237,6 @@ export function FieldJournal({
                   </div>
                 </Reveal>
 
-                {/* Expanded Row 7 (3 landscape 4:3): Travels & Heritage */}
                 <Reveal delayMs={40}>
                   <div className="journal-row-3">
                     {PHOTO_JOURNAL.slice(17, 20).map((photo) => (
@@ -214,7 +251,6 @@ export function FieldJournal({
                   </div>
                 </Reveal>
 
-                {/* Expanded Row 8 (3 landscape 4:3): Closing Horizon */}
                 <Reveal delayMs={40}>
                   <div className="journal-row-3">
                     {PHOTO_JOURNAL.slice(20, 23).map((photo) => (

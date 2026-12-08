@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
 import { SITE_CONFIG, UI_COPY, type Lang } from '../data/content'
+import { DualCityClock } from './DualCityClock'
 import { Reveal } from './Reveal'
 
 interface ContactFooterProps {
@@ -66,7 +67,10 @@ export function ContactFooter({ lang, onChangeLang }: ContactFooterProps) {
         </Reveal>
 
         <footer className="site-footer">
-          <span>{copy.copyright[lang]}</span>
+          <div className="footer-left">
+            <span>{copy.copyright[lang]}</span>
+            <DualCityClock lang={lang} variant="footer" />
+          </div>
 
           <div className="footer-right">
             <div className="lang-toggle" role="group" aria-label="Footer language switcher">
