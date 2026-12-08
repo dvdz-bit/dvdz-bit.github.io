@@ -1,4 +1,5 @@
 import { SITE_CONFIG, UI_COPY, type Lang } from '../data/content'
+import { Reveal } from './Reveal'
 
 interface AboutProps {
   lang: Lang
@@ -11,7 +12,7 @@ export function About({ lang, onOpenAboutPhoto }: AboutProps) {
   return (
     <section id="about" className="section-block">
       <div className="container editorial-split">
-        <div className="editorial-aside">
+        <Reveal className="editorial-aside">
           <div className="section-heading-group">
             <span className="section-index">{copy.index}</span>
             <h2 className="section-title">{copy.title[lang]}</h2>
@@ -36,9 +37,9 @@ export function About({ lang, onOpenAboutPhoto }: AboutProps) {
               {copy.photoCaption[lang]}
             </figcaption>
           </figure>
-        </div>
+        </Reveal>
 
-        <div>
+        <Reveal delayMs={60}>
           <div className="about-paragraphs">
             {copy.paragraphs.map((p) => (
               <p key={p.en}>{p[lang]}</p>
@@ -55,7 +56,7 @@ export function About({ lang, onOpenAboutPhoto }: AboutProps) {
               </div>
             ))}
           </dl>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

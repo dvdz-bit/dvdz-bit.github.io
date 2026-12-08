@@ -157,6 +157,14 @@ export const UI_COPY = {
       en: 'VERTICAL STUDIES II — ABOVE THE CLOUDS · GLACIER FALLS · WEST LAKE PAGODA',
       zh: '竖幅对照 II — 云端雪道 · 冰川飞瀑 · 柳梢雷峰塔',
     },
+    showAllBtn: {
+      en: 'View All 23 Frames',
+      zh: '查看全部 23 张影像',
+    },
+    collapseBtn: {
+      en: 'Show Curated 8',
+      zh: '收起至精选 8 张',
+    },
     clickHint: {
       en: 'Click any frame to view full resolution',
       zh: '点击任意照片全屏浏览',
@@ -525,11 +533,16 @@ export const PROJECTS: ProjectItem[] = [
 
 /**
  * Curated sequence of all 23 original photographs shot by David Zhang.
- * Row 1 (2 wide 4:3) + Row 2 (3 4:3) + Row 3 (3 vertical 3:4) + Row 4 (3 4:3 HK trilogy)
- * + Row 5 (3 4:3 Rockies summer) + Row 6 (3 vertical 3:4) + Row 7 (3 4:3 Travels) + Row 8 (3 4:3 closing) = 23.
+ * Curated Default 8 (first 3 rows):
+ *   Row 1 (2 wide 4:3): Lantau Cloud Waterfall + Moraine Lake
+ *   Row 2 (3 vertical 3:4 Triptych I): HK Central Dusk + Lake Louise Winter Cabin + Assiniboine Trailhead
+ *   Row 3 (3 landscape 4:3 HK Trilogy): HK Clear Noon + HK Silver Sunbeam + HK Peak Night
+ * Expanded 15 (next 5 rows):
+ *   Row 4 (3 4:3 Rockies Winter & Pass) + Row 5 (3 4:3 Rockies Summer)
+ *   + Row 6 (3 vertical 3:4 Triptych II) + Row 7 (3 4:3 Travels) + Row 8 (3 4:3 Closing)
  */
 export const PHOTO_JOURNAL: PhotoItem[] = [
-  // Row 1 (2 wide 4:3)
+  // Row 1 (2 wide 4:3 — Curated 1-2)
   {
     id: 'hk-lantau-cloudwave',
     src: '/photos/hk-lantau-cloudwave.jpg',
@@ -539,8 +552,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Lantau Peak, Hong Kong', zh: '香港 · 大屿山' },
     title: { en: 'Cloud Waterfall & Tian Tan Buddha', zh: '翻越山脊的云瀑与天坛大佛' },
     caption: {
-      en: 'A rare cascade of cloud pouring smoothly over the ridge while the Big Buddha sits calmly in clear blue sky — the quiet grandeur just beyond the skyline.',
-      zh: '难得一见的云瀑沿着山脊倾泻而下，一旁天坛大佛静立于晴空之中——这是香港高楼之外，最令人屏息的山海张力。',
+      en: 'Pure luck catching a cloud cascade rolling right over the ridge while the sky behind stayed crystal clear.',
+      zh: '碰巧撞见的云瀑翻过山脊，身后却是一整片透亮晴空，站在山坡上看了好几分钟没舍得走。',
     },
     tag: { en: 'MOUNTAIN & LIGHT', zh: '山海光影' },
   },
@@ -553,57 +566,13 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Moraine Lake, Banff', zh: '加拿大班夫 · 梦莲湖' },
     title: { en: 'Morning Glass Over the Ten Peaks', zh: '十峰山与晨光里的冰川镜面' },
     caption: {
-      en: 'Arriving before the wind wakes — glacial turquoise water mirroring the Valley of the Ten Peaks under crisp morning light.',
-      zh: '趁着清晨起风前抵达湖畔，冰川融水如镜面般倒映着十峰山脉，世界安静得只剩快门声。',
+      en: 'Dragged myself out of bed before dawn to beat the wind — five minutes later the ripples came, so this glassy mirror felt earned.',
+      zh: '天没亮就爬起来赶在起风前到湖边，冷得缩着脖子按完快门，几分钟后水面就起皱了。',
     },
     tag: { en: 'CANADIAN ROCKIES', zh: '落基山脉' },
   },
 
-  // Row 2 (3 landscape 4:3)
-  {
-    id: 'rockies-sunshine-powder',
-    src: '/photos/rockies-sunshine-powder.jpg',
-    chapter: 'rockies',
-    chapterLabel: { en: 'Rockies & Outdoors', zh: '落基山脉 · 户外' },
-    orientation: 'landscape',
-    location: { en: 'Banff Sunshine Village', zh: '班夫 · 阳光村雪场' },
-    title: { en: 'Bluebird Alpine Bowl', zh: '晴空下的高山粉雪碗' },
-    caption: {
-      en: 'High-elevation powder under deep cobalt sky. On snow, attention narrows cleanly to edge, gravity, and line.',
-      zh: '深邃蓝天下的高海拔粉雪。滑行在开阔雪道上，所有注意力只剩下雪板刃、重力与下一道弯。',
-    },
-    tag: { en: 'SKIING', zh: '滑雪' },
-  },
-  {
-    id: 'rockies-gravel-cycling',
-    src: '/photos/rockies-gravel-cycling.jpg',
-    chapter: 'rockies',
-    chapterLabel: { en: 'Rockies & Outdoors', zh: '落基山脉 · 户外' },
-    orientation: 'landscape',
-    location: { en: 'Canadian Rockies Pass', zh: '落基山脉 · 盘山垭口' },
-    title: { en: 'Two Bikes Above the Valley', zh: '翻越垭口后的山谷俯瞰' },
-    caption: {
-      en: 'Long climbs pay you back at the guardrail — resting at the summit looking back down the thin ribbon of road through pine valleys.',
-      zh: '漫长爬坡最好的奖赏，是停在垭口护栏边，回头看蜿蜒穿过针叶林谷底的来时路。',
-    },
-    tag: { en: 'CYCLING', zh: '骑行' },
-  },
-  {
-    id: 'rockies-rawson-lake',
-    src: '/photos/rockies-rawson-lake.jpg',
-    chapter: 'rockies',
-    chapterLabel: { en: 'Rockies & Outdoors', zh: '落基山脉 · 户外' },
-    orientation: 'landscape',
-    location: { en: 'Kananaskis Country, Alberta', zh: '阿尔伯塔 · 卡纳纳斯基斯' },
-    title: { en: 'Alpine Limestone Mirror', zh: '峭壁与高山湖泊的对称时刻' },
-    caption: {
-      en: 'Emerging from shaded spruce forest onto a quiet amphitheater of sheer limestone reflected cleanly in glacial water.',
-      zh: '穿过静谧云杉林抵达湖畔，整面灰白色岩壁完整地倒映在清冽的高山湖水中，对称得近乎几何建筑。',
-    },
-    tag: { en: 'TRAIL & STILLNESS', zh: '高山徒步' },
-  },
-
-  // Row 3 (3 Portrait 3:4 Triptych I)
+  // Row 2 (3 Portrait 3:4 Triptych I — Curated 3-5)
   {
     id: 'hk-central-dusk',
     src: '/photos/hk-central-dusk.jpg',
@@ -613,8 +582,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Central Skyline, Hong Kong', zh: '香港 · 中环天际线' },
     title: { en: 'Rose-Gold Dusk Over the Harbour', zh: '维港暮色下的城市天际线' },
     caption: {
-      en: 'Glass geometry catching the last pink-gold reflection of sunset over Victoria Harbour — sharp lines softened by evening air.',
-      zh: '日落余晖在玻璃幕墙上折出柔和的粉金色，城市的锋利线条在黄昏空气里渐渐柔和下来。',
+      en: 'Caught this pink-gold sunset on an ordinary walk past the harbour — the few minutes when Central slows down.',
+      zh: '某天傍晚路过海边随手拍的，粉金色晚霞刚好打在玻璃幕墙上，忙碌的中环难得安静了十分钟。',
     },
     tag: { en: 'HARBOUR DUSK', zh: '都市暮色' },
   },
@@ -627,8 +596,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Lake Louise, Winter Dusk', zh: '路易斯湖 · 雪夜蓝调' },
     title: { en: 'Warm Light at the Foot of the Pines', zh: '林海与冰湖尽头的雪夜暖屋' },
     caption: {
-      en: 'Blue hour settling across the frozen lake — a single glowing timber cabin anchoring the immense quiet of dark evergreens and snow-covered cliffs.',
-      zh: '蓝调时刻落在冰封的湖面上，一盏木屋暖灯点亮了整片深色冷杉林与雪峰脚下的静谧。',
+      en: 'Sub-zero evening standing out on the frozen lake; that single warm cabin light made the cold feel half as sharp.',
+      zh: '零下十几度站在结冰的湖面上，远处木屋那一点暖黄灯光亮起来时，整片雪夜突然没那么冷了。',
     },
     tag: { en: 'WINTER BLUE HOUR', zh: '雪夜蓝调' },
   },
@@ -641,13 +610,13 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Mount Assiniboine Boundary, BC', zh: '不列颠哥伦比亚 · 阿西尼博因山' },
     title: { en: 'Two Trails Into the Backcountry', zh: '省立公园边界的旷野分岔路口' },
     caption: {
-      en: 'Standing at the alpine divide where two narrow gravel trails lead into open meadows beneath drifting clouds.',
-      zh: '站在高海拔分水岭的路标前，两条细长土路伸向云层下的旷野草甸，安静而开阔。',
+      en: 'No cell signal, big Alberta clouds overhead, and two narrow dirt paths splitting into open alpine meadow.',
+      zh: '一路走到没有信号的省界路标，风吹过草甸，两条细长土路往云下面伸过去。',
     },
     tag: { en: 'BACKCOUNTRY', zh: '荒野徒步' },
   },
 
-  // Row 4 (3 landscape 4:3 — Hong Kong Noon · Storm · Night Trilogy)
+  // Row 3 (3 landscape 4:3 — Hong Kong Noon · Storm · Night Trilogy — Curated 6-8)
   {
     id: 'hk-harbour-day',
     src: '/photos/hk-harbour-day.jpg',
@@ -657,8 +626,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Victoria Harbour, Clear Noon', zh: '香港 · 维港晴空' },
     title: { en: 'Clear Noon Across the Channel', zh: '晴朗正午的海面与渡轮航迹' },
     caption: {
-      en: 'High visibility, cumulus clouds drifting past Kowloon ridges, and vessels tracing quiet white lines across the harbour.',
-      zh: '能见度极高的晴朗午后，积云慢悠悠飘过九龙山脊，往来船只在水面划出利落的白色航迹。',
+      en: 'One of those crisp, high-visibility afternoons when Kowloon ridges look close enough to touch.',
+      zh: '少见的通透好天气，连九龙那头的山脊线都看得清清楚楚，随手定格了午后的海面。',
     },
     tag: { en: 'CITY RHYTHM', zh: '城市节拍' },
   },
@@ -671,8 +640,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Victoria Harbour, Hong Kong', zh: '香港 · 维多利亚港' },
     title: { en: 'Silver Sunbeam Across Stormy Water', zh: '乌云缝隙里洒在海面的银色光柱' },
     caption: {
-      en: 'A fleeting break in heavy clouds pouring metallic light across dark harbour water — coastal weather at its most cinematic.',
-      zh: '厚重云层短暂裂开一道缝隙，银白色的光柱直落维港海面，充满香港海岸独有的戏剧张力。',
+      en: 'Snapped right before a summer storm rolled across the harbour — heavy dark clouds cracked open for barely thirty seconds.',
+      zh: '暴风雨压过来之前顺手按的一张，乌云突然裂开一道口子，银色光柱在海面上只亮了不到半分钟。',
     },
     tag: { en: 'LIGHT & WEATHER', zh: '天光一瞬' },
   },
@@ -685,13 +654,57 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Victoria Peak, Hong Kong', zh: '香港 · 太平山顶夜色' },
     title: { en: 'Harbour Lights From Above', zh: '山顶俯瞰璀璨维港与两岸灯火' },
     caption: {
-      en: 'Looking down over the illuminated corridor of Central, IFC, and Kowloon at night — dense vertical energy suspended between dark peaks and water.',
-      zh: '夜幕下从山顶俯瞰维港两岸，密集的玻璃塔楼与水面灯火铺展开来，展现这座城市独有的垂直能量。',
+      en: 'Evening breeze up on the Peak, watching the whole city light up beneath a pitch-black sky.',
+      zh: '吹着山顶晚风往下看，两岸灯火密密麻麻铺在黑夜里，百看不厌的经典视角。',
     },
     tag: { en: 'NIGHT SKYLINE', zh: '维港夜景' },
   },
 
-  // Row 5 (3 landscape 4:3 — Rockies Summer & Glacier Valleys)
+  // Row 4 (3 landscape 4:3 — Expanded: Rockies Winter & Pass)
+  {
+    id: 'rockies-sunshine-powder',
+    src: '/photos/rockies-sunshine-powder.jpg',
+    chapter: 'rockies',
+    chapterLabel: { en: 'Rockies & Outdoors', zh: '落基山脉 · 户外' },
+    orientation: 'landscape',
+    location: { en: 'Banff Sunshine Village', zh: '班夫 · 阳光村雪场' },
+    title: { en: 'Bluebird Alpine Bowl', zh: '晴空下的高山粉雪碗' },
+    caption: {
+      en: 'Bluebird powder day at Sunshine — cold air, fresh tracks, and zero rush to head back down.',
+      zh: '阳光村难得的晴天粉雪，踩着雪板往山谷里滑的时候，脑子里什么杂念都没有。',
+    },
+    tag: { en: 'SKIING', zh: '滑雪' },
+  },
+  {
+    id: 'rockies-gravel-cycling',
+    src: '/photos/rockies-gravel-cycling.jpg',
+    chapter: 'rockies',
+    chapterLabel: { en: 'Rockies & Outdoors', zh: '落基山脉 · 户外' },
+    orientation: 'landscape',
+    location: { en: 'Canadian Rockies Pass', zh: '落基山脉 · 盘山垭口' },
+    title: { en: 'Two Bikes Above the Valley', zh: '翻越垭口后的山谷俯瞰' },
+    caption: {
+      en: 'Legs nearly cramping by the last switchback, then we leaned our bikes on the guardrail and saw the valley — completely worth it.',
+      zh: '一路爬到垭口腿快抽筋，把车往护栏上一靠回头看脚下那条山谷公路，瞬间觉得全值了。',
+    },
+    tag: { en: 'CYCLING', zh: '骑行' },
+  },
+  {
+    id: 'rockies-rawson-lake',
+    src: '/photos/rockies-rawson-lake.jpg',
+    chapter: 'rockies',
+    chapterLabel: { en: 'Rockies & Outdoors', zh: '落基山脉 · 户外' },
+    orientation: 'landscape',
+    location: { en: 'Kananaskis Country, Alberta', zh: '阿尔伯塔 · 卡纳纳斯基斯' },
+    title: { en: 'Alpine Limestone Mirror', zh: '峭壁与高山湖泊的对称时刻' },
+    caption: {
+      en: 'Stepped out of the spruce trees and found the whole limestone cliff sitting upside down in the lake.',
+      zh: '走出树林那一刻，整面岩壁完完整整倒扣在湖水里，连水面涟漪都没有。',
+    },
+    tag: { en: 'TRAIL & STILLNESS', zh: '高山徒步' },
+  },
+
+  // Row 5 (3 landscape 4:3 — Expanded: Rockies Summer Valleys & Lakes)
   {
     id: 'rockies-morants-curve',
     src: '/photos/rockies-morants-curve.jpg',
@@ -701,8 +714,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Bow Valley Parkway, Banff', zh: '班夫 · 弓河弯道' },
     title: { en: 'Glacial River & Pine Ridge', zh: '冷杉林与蜿蜒远去的弓河谷地' },
     caption: {
-      en: 'Classic Bow Valley sweep — glacial meltwater winding beside the mountain rail line beneath bright summer clouds and towering peaks.',
-      zh: '站在高处远眺弓河河谷，冰川融水沿着铁道弯弧缓缓穿行在冷杉林与雪峰之间，开阔而明朗。',
+      en: 'Didn’t wait around for a train, but the clouds and Bow River curve were already enough.',
+      zh: '没刻意蹲火车经过，单看弓河沿着铁道拐进雪山深处，就已经很舒服了。',
     },
     tag: { en: 'BOW VALLEY', zh: '河谷远眺' },
   },
@@ -715,8 +728,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Lake Louise, Alberta', zh: '阿尔伯塔 · 路易斯湖' },
     title: { en: 'Turquoise Glacier Basin', zh: '盛夏翡翠湖面与远方冰川' },
     caption: {
-      en: 'Rock flour suspended in meltwater turns the entire basin into luminous jade beneath Victoria Glacier and rolling afternoon clouds.',
-      zh: '冰川岩粉把整片湖水染成通透的翡翠绿，抬头便是雪山冰川与翻涌的盛夏白云。',
+      en: 'No filter needed — glacier silt really turns the water this bright jade green in summer.',
+      zh: '不用加任何滤镜，夏天的冰川融水在太阳底下就是这么亮的翡翠绿。',
     },
     tag: { en: 'GLACIER LAKE', zh: '冰川湖泊' },
   },
@@ -729,13 +742,13 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Lake Louise, Summer', zh: '路易斯湖 · 盛夏骑行' },
     title: { en: 'Off-Season Timber Lodge & Ride', zh: '无雪季节的木屋与单车小憩' },
     caption: {
-      en: 'Returning to a winter mountain lodge in mid-summer on two wheels — green slopes, heavy timber beams, and cool alpine air.',
-      zh: '在盛夏骑着单车重返冬日滑雪的木屋山脚，曾经铺满积雪的坡道化作绿茵草坪，换一种方式与同一座山对话。',
+      en: 'Rode back to a familiar winter ski lodge in mid-summer — felt strangely fun seeing the runs covered in grass.',
+      zh: '冬天常来滑雪的木屋，盛夏骑车过来歇脚，看着雪道变成大片绿草坪有种奇妙的反差感。',
     },
     tag: { en: 'SUMMER CYCLING', zh: '夏日骑行' },
   },
 
-  // Row 6 (3 Portrait 3:4 Triptych II)
+  // Row 6 (3 Portrait 3:4 Triptych II — Expanded)
   {
     id: 'rockies-ski-clouds',
     src: '/photos/rockies-ski-clouds.jpg',
@@ -745,8 +758,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'High Alpine Ridge, Rockies', zh: '落基山脉 · 高海拔雪脊' },
     title: { en: 'Diagonal Slope Through Swirling Cloud', zh: '穿行云雾之上的高海拔雪坡' },
     caption: {
-      en: 'A clean white diagonal cutting right into rolling alpine cloud and deep blue sky — high-altitude minimalism at its purest.',
-      zh: '利落的纯白雪坡斜线切入翻涌云海与深蓝晴空之间，高海拔独有的极简构图。',
+      en: 'Paused halfway down the ridge as cloud blew across the face — half whiteout, half deep blue sky.',
+      zh: '滑到半山腰停下来喘口气，云正好从对面山崖涌过来，一半白雾一半蓝天。',
     },
     tag: { en: 'ALPINE SKI', zh: '云端滑雪' },
   },
@@ -759,8 +772,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Takakkaw Falls, Yoho', zh: '幽鹤国家公园 · 塔卡考瀑布' },
     title: { en: 'Meltwater Plunging Down Sheer Stone', zh: '从绝壁倾泻而下的冰川飞瀑' },
     caption: {
-      en: 'One of Canada’s tallest waterfalls throwing cool mist across the valley floor before feeding into the rushing glacial river below.',
-      zh: '冰川融水从高耸岩壁纵身跃下，水雾弥漫在松林山谷之间，汇入脚下奔涌的淡蓝色河水。',
+      en: 'Even from across the river you can feel the cold spray drifting off the rock wall.',
+      zh: '隔着一条冰川河站着，都能感觉到从绝壁砸下来的清凉水雾扑在脸上。',
     },
     tag: { en: 'YOHO VALLEY', zh: '飞瀑山谷' },
   },
@@ -773,13 +786,13 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'West Lake, Hangzhou', zh: '杭州 · 西湖雷峰塔' },
     title: { en: 'Pagoda Framed by Winter Willows', zh: '冬日柳梢间的西湖与雷峰塔' },
     caption: {
-      en: 'Fine willow branches tracing ink lines across clear winter sky, framing the tiered silhouette of Leifeng Pagoda over calm water.',
-      zh: '晴冬细长的柳枝在蓝天间勾勒出轻盈线条，恰好框住湖对岸层叠错落的雷峰塔影。',
+      en: 'Winter walk along the lakefront — bare willow branches happened to frame the pagoda cleanly.',
+      zh: '冬天在湖边慢慢溜达，枯柳枝刚好在镜头上方搭了个天然画框。',
     },
     tag: { en: 'WEST LAKE', zh: '西湖冬韵' },
   },
 
-  // Row 7 (3 landscape 4:3 — Travels & Heritage)
+  // Row 7 (3 landscape 4:3 — Expanded: Travels & Heritage)
   {
     id: 'jiangnan-westlake-ink',
     src: '/photos/jiangnan-westlake-ink.jpg',
@@ -789,8 +802,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'West Lake, Hangzhou', zh: '杭州 · 西湖' },
     title: { en: 'Ink-Wash Twilight & Birds in Flight', zh: '如水墨长卷般的西湖黄昏' },
     caption: {
-      en: 'Color distilled down to charcoal and silver — a distant bridge, bare dawn redwoods, and birds crossing the quiet sky.',
-      zh: '暮色褪去色彩，只剩水墨般的灰与黑——远处廊桥、挺拔水杉剪影与掠过天际的飞鸟，是东方美学最克制的留白。',
+      en: 'Not black-and-white edited — dusk really drained all color out of the lake until it looked like wet ink.',
+      zh: '没调黑白滤镜，黄昏退光后湖面自然就淡成了水墨色，刚好几只鸟飞过去。',
     },
     tag: { en: 'MINIMALISM', zh: '东方留白' },
   },
@@ -803,8 +816,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Wuzhen Water Town, Zhejiang', zh: '浙江 · 乌镇水乡' },
     title: { en: 'Timber Eaves Over Quiet Canals', zh: '枕水人家的黛瓦木阁与倒影' },
     caption: {
-      en: 'Weathered timber facades, grey tile roofs, and soft ripples along the canal — centuries of quiet craftsmanship shaped around water.',
-      zh: '饱经岁月肌理的木构长廊与黛瓦屋檐临水而立，微风拂过水面，映出江南延续数百年的生活尺度。',
+      en: 'Early morning before the alleys got busy — dark timber, grey tiles, and quiet canal water.',
+      zh: '趁着游人还没多起来的时候走过河边，老木阁倒映在微微起皱的水面上。',
     },
     tag: { en: 'HERITAGE', zh: '人文建筑' },
   },
@@ -817,13 +830,13 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Nanjing, Historic Study', zh: '南京 · 历史旧址书房' },
     title: { en: 'Quiet Light in a Historic Room', zh: '窗纱柔光下的百年书房与墨迹' },
     caption: {
-      en: 'Soft daylight filtering through tall curtains onto dark wood furniture and calligraphy — a quiet pause inside modern Chinese history.',
-      zh: '柔和天光透过高窗帘幕落在深色木案与「天下为公」墨迹之上，在安静空间里感受时光沉淀的重量。',
+      en: 'Soft afternoon light through tall lace curtains, making a piece of textbook history feel suddenly tangible.',
+      zh: '午后柔光透过高窗纱帘照进来，书本里读过的历史突然变得非常具体安静。',
     },
     tag: { en: 'HISTORY & LIGHT', zh: '历史人文' },
   },
 
-  // Row 8 (3 landscape 4:3 — Closing Horizon)
+  // Row 8 (3 landscape 4:3 — Expanded: Closing Horizon)
   {
     id: 'jiangnan-hangzhou-bluehour',
     src: '/photos/jiangnan-hangzhou-bluehour.jpg',
@@ -833,8 +846,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Hangzhou Skyline & Lake', zh: '杭州 · 蓝调时刻' },
     title: { en: 'Blue Hour Boats Toward the City', zh: '蓝调时刻的游船与远方天际线' },
     caption: {
-      en: 'Looking out from hillside pines across West Lake at dusk, where boats drift calmly beneath a cool blue horizon.',
-      zh: '从山坡松林间俯瞰蓝调时刻的湖面，小舟缓缓归岸，远处是静谧而克制的城市轮廓。',
+      en: 'Looking down over West Lake as the last boats drifted home under a cool blue sky.',
+      zh: '傍晚从山坡往湖面看，最后一拨游船慢慢往岸边靠，整片天空蓝得很安静。',
     },
     tag: { en: 'BLUE HOUR', zh: '蓝调时刻' },
   },
@@ -847,8 +860,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Canadian Rockies Summit', zh: '落基山脉 · 雪山之巅' },
     title: { en: 'Monochrome Winter Valley From the Ridge', zh: '雪道山脊俯瞰苍茫林海与群峰' },
     caption: {
-      en: 'A quiet pause before dropping in — dark evergreen forests cutting through snow-dusted peaks beneath brooding winter clouds.',
-      zh: '出发前在雪道高处短暂停留：浓墨般的冷杉林海铺展在山谷之间，对面是被冬云笼罩的巍峨雪峰。',
+      en: 'Two-second breather at the top of the run before dropping in — moody clouds, dark pines, endless snow.',
+      zh: '出发前在雪道顶上停了两秒，阴云压着冷杉林海，滑下去之前先记下这一眼。',
     },
     tag: { en: 'WINTER PERSPECTIVE', zh: '冬日山脊' },
   },
@@ -861,8 +874,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     location: { en: 'Banff Sunshine Village', zh: '班夫阳光村 · 山脊' },
     title: { en: 'Sunshine Ridge in Deep Winter', zh: '风雪与云海之间的冬日仪式' },
     caption: {
-      en: 'Crisp mountain air, shifting clouds over the Continental Divide, and another quiet, focused day on snow.',
-      zh: '冷冽清新的高山空气、在大陆分水岭上翻涌的云层，以及又一个纯粹而专注的雪季周末。',
+      en: 'Familiar weekend landmark in Banff — overcast sky, cold wind, and another full day on snow.',
+      zh: '班夫雪季最熟的老地标，天阴风冷，但只要站到这儿就知道今天又能滑爽了。',
     },
     tag: { en: 'ALPINE RITUAL', zh: '雪季印记' },
   },

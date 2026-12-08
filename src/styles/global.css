@@ -797,6 +797,51 @@ a {
   line-height: 1.4;
 }
 
+.journal-expand-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.75rem;
+}
+
+.journal-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 42px;
+  padding: 0 1.45rem;
+  font-size: 0.84375rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.journal-expand-btn:hover {
+  background: var(--bg-ink);
+  border-color: var(--bg-ink);
+  color: var(--ink-on-dark);
+}
+
+/* Restrained Apple / Linear Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 560ms var(--ease-editorial),
+    transform 560ms var(--ease-editorial);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* 12-Column Editorial Split (Trajectory & About) */
 .editorial-split {
   display: grid;
@@ -1554,5 +1599,10 @@ a {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

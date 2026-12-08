@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
 import { SITE_CONFIG, UI_COPY, type Lang } from '../data/content'
+import { Reveal } from './Reveal'
 
 interface ContactFooterProps {
   lang: Lang
@@ -29,6 +30,7 @@ export function ContactFooter({ lang, onChangeLang }: ContactFooterProps) {
   return (
     <section id="contact" className="contact-section">
       <div className="container">
+        <Reveal>
         <div className="contact-inner">
           <h2 className="contact-heading">{copy.heading[lang]}</h2>
           <p className="contact-note">{copy.note[lang]}</p>
@@ -61,6 +63,7 @@ export function ContactFooter({ lang, onChangeLang }: ContactFooterProps) {
             </div>
           </div>
         </div>
+        </Reveal>
 
         <footer className="site-footer">
           <span>{copy.copyright[lang]}</span>

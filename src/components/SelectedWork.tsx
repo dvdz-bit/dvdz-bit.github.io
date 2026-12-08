@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { PROJECTS, UI_COPY, type Lang, type ProjectItem, type WorkCategory } from '../data/content'
+import { Reveal } from './Reveal'
 
 interface SelectedWorkProps {
   lang: Lang
@@ -26,7 +27,8 @@ export function SelectedWork({
   return (
     <section id="value" className="section-block">
       <div className="container">
-        <div className="section-top">
+        <Reveal>
+          <div className="section-top">
           <div className="section-heading-group">
             <span className="section-index">{copy.index}</span>
             <h2 className="section-title">{copy.title[lang]}</h2>
@@ -50,8 +52,10 @@ export function SelectedWork({
             })}
           </div>
         </div>
+        </Reveal>
 
         {featured && (
+          <Reveal delayMs={40}>
           <article className="featured-work">
             <button
               type="button"
@@ -95,9 +99,11 @@ export function SelectedWork({
               </button>
             </div>
           </article>
+          </Reveal>
         )}
 
         {rest.length > 0 && (
+          <Reveal delayMs={60}>
           <div className="work-list">
             {rest.map((project) => (
               <button
@@ -130,6 +136,7 @@ export function SelectedWork({
               </button>
             ))}
           </div>
+          </Reveal>
         )}
       </div>
     </section>
