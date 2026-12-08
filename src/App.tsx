@@ -25,12 +25,12 @@ export function App() {
   const [activePhoto, setActivePhoto] = useState<PhotoItem | null>(null)
 
   useEffect(() => {
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en'
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
     document.documentElement.dataset.lang = lang
     document.title =
       lang === 'zh'
-        ? 'David Zhang — 个人志 · 专业思考与影像记录'
-        : 'David Zhang — Personal Monograph, Systems & Field Journal'
+        ? 'David Zhang | 跨境金融 · 笔记 · 摄影'
+        : 'David Zhang | Cross-Border Finance · Writing · Photography'
   }, [lang])
 
   const openPhotoById = (id: string) => {

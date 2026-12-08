@@ -19,6 +19,8 @@ export function Hero({ lang, onOpenHeroPhoto }: HeroProps) {
             <span className="hero-title-emphasis">{copy.titleEmphasis[lang]}</span>
           </h1>
 
+          <p className="hero-deck">{copy.deck[lang]}</p>
+
           <p className="hero-subtitle">{copy.subtitle[lang]}</p>
 
           <div className="hero-actions">

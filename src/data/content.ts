@@ -82,6 +82,10 @@ export const UI_COPY = {
       en: 'seeking clarity and craft.',
       zh: '寻找清晰的系统与视角。',
     },
+    deck: {
+      en: 'Perspectives, Systems & Field Journal',
+      zh: '思考、系统与影像志 · Perspectives, Systems & Field Journal',
+    },
     subtitle: {
       en: 'Operating across global liquidity, risk architecture, and intelligent workflows — while spending off-hours on snow, mountain passes, and quiet frames behind the lens.',
       zh: '在跨境金融、风险架构与智能工具的交汇处工作与思考；工作之外，把时间留给雪山、长途骑行、咖啡与镜头里的光影。',
