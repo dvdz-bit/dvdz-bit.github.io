@@ -140,18 +140,22 @@ export const UI_COPY = {
     index: '02',
     title: { en: 'Field Journal', zh: '影像与生活志' },
     lead: {
-      en: 'Fifteen frames gathered between cities and seasons — powder bowls and high passes in the Rockies, shifting harbour skies in Hong Kong, and stillness by the water in Jiangnan.',
-      zh: '十五张跨越城市与季节的实拍切片——落基山脉的粉雪与盘山垭口、香港维港变幻的天光，以及江南水岸的片刻静谧。',
+      en: 'Twenty-three frames gathered between cities and seasons — powder bowls, glacier lakes, and high passes in the Rockies, shifting day-to-night harbour skies in Hong Kong, and quiet heritage along the road.',
+      zh: '二十三张跨越城市与季节的实拍切片——落基山脉的粉雪、冰川湖泊与盘山垭口，香港维港从晴午到夜幕的天光，以及旅途中的静谧人文时刻。',
     },
     filters: [
-      { key: 'all' as PhotoChapter, label: { en: 'All (15)', zh: '全部影像 (15)' } },
+      { key: 'all' as PhotoChapter, label: { en: 'All (23)', zh: '全部影像 (23)' } },
       { key: 'rockies' as PhotoChapter, label: { en: 'Rockies & Outdoors', zh: '落基山脉 · 户外' } },
       { key: 'hongkong' as PhotoChapter, label: { en: 'Hong Kong', zh: '香港 · 城与山海' } },
-      { key: 'jiangnan' as PhotoChapter, label: { en: 'Stillness & Travels', zh: '江南 · 静谧行旅' } },
+      { key: 'jiangnan' as PhotoChapter, label: { en: 'Travels & Stillness', zh: '行旅 · 人文与静谧' } },
     ],
-    diptychLabel: {
-      en: 'DUAL HORIZONS — HARBOUR DUSK & ALPINE DIVIDE',
-      zh: '双城对照 — 维港暮色与落基山旷野路口',
+    triptychOneLabel: {
+      en: 'VERTICAL STUDIES I — HARBOUR DUSK · WINTER CABIN · ALPINE DIVIDE',
+      zh: '竖幅对照 I — 维港暮色 · 雪夜暖屋 · 旷野分岔路口',
+    },
+    triptychTwoLabel: {
+      en: 'VERTICAL STUDIES II — ABOVE THE CLOUDS · GLACIER FALLS · WEST LAKE PAGODA',
+      zh: '竖幅对照 II — 云端雪道 · 冰川飞瀑 · 柳梢雷峰塔',
     },
     clickHint: {
       en: 'Click any frame to view full resolution',
@@ -520,10 +524,12 @@ export const PROJECTS: ProjectItem[] = [
 ]
 
 /**
- * Curated sequence of all 15 original photographs shot by David Zhang.
- * Row 1 (2) + Row 2 (3) + Row 3 (2 portrait diptych) + Row 4 (3) + Row 5 (3) + Row 6 (2) = 15.
+ * Curated sequence of all 23 original photographs shot by David Zhang.
+ * Row 1 (2 wide 4:3) + Row 2 (3 4:3) + Row 3 (3 vertical 3:4) + Row 4 (3 4:3 HK trilogy)
+ * + Row 5 (3 4:3 Rockies summer) + Row 6 (3 vertical 3:4) + Row 7 (3 4:3 Travels) + Row 8 (3 4:3 closing) = 23.
  */
 export const PHOTO_JOURNAL: PhotoItem[] = [
+  // Row 1 (2 wide 4:3)
   {
     id: 'hk-lantau-cloudwave',
     src: '/photos/hk-lantau-cloudwave.jpg',
@@ -552,6 +558,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     },
     tag: { en: 'CANADIAN ROCKIES', zh: '落基山脉' },
   },
+
+  // Row 2 (3 landscape 4:3)
   {
     id: 'rockies-sunshine-powder',
     src: '/photos/rockies-sunshine-powder.jpg',
@@ -594,6 +602,8 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     },
     tag: { en: 'TRAIL & STILLNESS', zh: '高山徒步' },
   },
+
+  // Row 3 (3 Portrait 3:4 Triptych I)
   {
     id: 'hk-central-dusk',
     src: '/photos/hk-central-dusk.jpg',
@@ -609,6 +619,20 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     tag: { en: 'HARBOUR DUSK', zh: '都市暮色' },
   },
   {
+    id: 'rockies-lakelouise-cabin',
+    src: '/photos/rockies-lakelouise-cabin.jpg',
+    chapter: 'rockies',
+    chapterLabel: { en: 'Rockies & Outdoors', zh: '落基山脉 · 户外' },
+    orientation: 'portrait',
+    location: { en: 'Lake Louise, Winter Dusk', zh: '路易斯湖 · 雪夜蓝调' },
+    title: { en: 'Warm Light at the Foot of the Pines', zh: '林海与冰湖尽头的雪夜暖屋' },
+    caption: {
+      en: 'Blue hour settling across the frozen lake — a single glowing timber cabin anchoring the immense quiet of dark evergreens and snow-covered cliffs.',
+      zh: '蓝调时刻落在冰封的湖面上，一盏木屋暖灯点亮了整片深色冷杉林与雪峰脚下的静谧。',
+    },
+    tag: { en: 'WINTER BLUE HOUR', zh: '雪夜蓝调' },
+  },
+  {
     id: 'rockies-assiniboine-trail',
     src: '/photos/rockies-assiniboine-trail.jpg',
     chapter: 'rockies',
@@ -621,6 +645,22 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
       zh: '站在高海拔分水岭的路标前，两条细长土路伸向云层下的旷野草甸，安静而开阔。',
     },
     tag: { en: 'BACKCOUNTRY', zh: '荒野徒步' },
+  },
+
+  // Row 4 (3 landscape 4:3 — Hong Kong Noon · Storm · Night Trilogy)
+  {
+    id: 'hk-harbour-day',
+    src: '/photos/hk-harbour-day.jpg',
+    chapter: 'hongkong',
+    chapterLabel: { en: 'Hong Kong', zh: '香港 · 城与山海' },
+    orientation: 'landscape',
+    location: { en: 'Victoria Harbour, Clear Noon', zh: '香港 · 维港晴空' },
+    title: { en: 'Clear Noon Across the Channel', zh: '晴朗正午的海面与渡轮航迹' },
+    caption: {
+      en: 'High visibility, cumulus clouds drifting past Kowloon ridges, and vessels tracing quiet white lines across the harbour.',
+      zh: '能见度极高的晴朗午后，积云慢悠悠飘过九龙山脊，往来船只在水面划出利落的白色航迹。',
+    },
+    tag: { en: 'CITY RHYTHM', zh: '城市节拍' },
   },
   {
     id: 'hk-harbour-sunbeam',
@@ -637,60 +677,48 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
     tag: { en: 'LIGHT & WEATHER', zh: '天光一瞬' },
   },
   {
-    id: 'hk-harbour-day',
-    src: '/photos/hk-harbour-day.jpg',
+    id: 'hk-peak-night',
+    src: '/photos/hk-peak-night.jpg',
     chapter: 'hongkong',
     chapterLabel: { en: 'Hong Kong', zh: '香港 · 城与山海' },
     orientation: 'landscape',
-    location: { en: 'Victoria Harbour, Clear Noon', zh: '香港 · 维港晴空' },
-    title: { en: 'Clear Noon Across the Channel', zh: '晴朗正午的海面与渡轮航迹' },
+    location: { en: 'Victoria Peak, Hong Kong', zh: '香港 · 太平山顶夜色' },
+    title: { en: 'Harbour Lights From Above', zh: '山顶俯瞰璀璨维港与两岸灯火' },
     caption: {
-      en: 'High visibility, cumulus clouds drifting past Kowloon ridges, and vessels tracing quiet white lines across the harbour.',
-      zh: '能见度极高的晴朗午后，积云慢悠悠飘过九龙山脊，往来船只在水面划出利落的白色航迹。',
+      en: 'Looking down over the illuminated corridor of Central, IFC, and Kowloon at night — dense vertical energy suspended between dark peaks and water.',
+      zh: '夜幕下从山顶俯瞰维港两岸，密集的玻璃塔楼与水面灯火铺展开来，展现这座城市独有的垂直能量。',
     },
-    tag: { en: 'CITY RHYTHM', zh: '城市节拍' },
+    tag: { en: 'NIGHT SKYLINE', zh: '维港夜景' },
+  },
+
+  // Row 5 (3 landscape 4:3 — Rockies Summer & Glacier Valleys)
+  {
+    id: 'rockies-morants-curve',
+    src: '/photos/rockies-morants-curve.jpg',
+    chapter: 'rockies',
+    chapterLabel: { en: 'Rockies & Outdoors', zh: '落基山脉 · 户外' },
+    orientation: 'landscape',
+    location: { en: 'Bow Valley Parkway, Banff', zh: '班夫 · 弓河弯道' },
+    title: { en: 'Glacial River & Pine Ridge', zh: '冷杉林与蜿蜒远去的弓河谷地' },
+    caption: {
+      en: 'Classic Bow Valley sweep — glacial meltwater winding beside the mountain rail line beneath bright summer clouds and towering peaks.',
+      zh: '站在高处远眺弓河河谷，冰川融水沿着铁道弯弧缓缓穿行在冷杉林与雪峰之间，开阔而明朗。',
+    },
+    tag: { en: 'BOW VALLEY', zh: '河谷远眺' },
   },
   {
-    id: 'jiangnan-westlake-ink',
-    src: '/photos/jiangnan-westlake-ink.jpg',
-    chapter: 'jiangnan',
-    chapterLabel: { en: 'Stillness & Travels', zh: '江南 · 静谧行旅' },
+    id: 'rockies-lake-louise-summer',
+    src: '/photos/rockies-lake-louise-summer.jpg',
+    chapter: 'rockies',
+    chapterLabel: { en: 'Rockies & Outdoors', zh: '落基山脉 · 户外' },
     orientation: 'landscape',
-    location: { en: 'West Lake, Hangzhou', zh: '杭州 · 西湖' },
-    title: { en: 'Ink-Wash Twilight & Birds in Flight', zh: '如水墨长卷般的西湖黄昏' },
+    location: { en: 'Lake Louise, Alberta', zh: '阿尔伯塔 · 路易斯湖' },
+    title: { en: 'Turquoise Glacier Basin', zh: '盛夏翡翠湖面与远方冰川' },
     caption: {
-      en: 'Color distilled down to charcoal and silver — a distant bridge, bare dawn redwoods, and birds crossing the quiet sky.',
-      zh: '暮色褪去色彩，只剩水墨般的灰与黑——远处廊桥、挺拔水杉剪影与掠过天际的飞鸟，是东方美学最克制的留白。',
+      en: 'Rock flour suspended in meltwater turns the entire basin into luminous jade beneath Victoria Glacier and rolling afternoon clouds.',
+      zh: '冰川岩粉把整片湖水染成通透的翡翠绿，抬头便是雪山冰川与翻涌的盛夏白云。',
     },
-    tag: { en: 'MINIMALISM', zh: '东方留白' },
-  },
-  {
-    id: 'jiangnan-wuzhen-canal',
-    src: '/photos/jiangnan-wuzhen-canal.jpg',
-    chapter: 'jiangnan',
-    chapterLabel: { en: 'Stillness & Travels', zh: '江南 · 静谧行旅' },
-    orientation: 'landscape',
-    location: { en: 'Wuzhen Water Town, Zhejiang', zh: '浙江 · 乌镇水乡' },
-    title: { en: 'Timber Eaves Over Quiet Canals', zh: '枕水人家的黛瓦木阁与倒影' },
-    caption: {
-      en: 'Weathered timber facades, grey tile roofs, and soft ripples along the canal — centuries of quiet craftsmanship shaped around water.',
-      zh: '饱经岁月肌理的木构长廊与黛瓦屋檐临水而立，微风拂过水面，映出江南延续数百年的生活尺度。',
-    },
-    tag: { en: 'HERITAGE', zh: '人文建筑' },
-  },
-  {
-    id: 'jiangnan-hangzhou-bluehour',
-    src: '/photos/jiangnan-hangzhou-bluehour.jpg',
-    chapter: 'jiangnan',
-    chapterLabel: { en: 'Stillness & Travels', zh: '江南 · 静谧行旅' },
-    orientation: 'landscape',
-    location: { en: 'Hangzhou Skyline & Lake', zh: '杭州 · 蓝调时刻' },
-    title: { en: 'Blue Hour Boats Toward the City', zh: '蓝调时刻的游船与远方天际线' },
-    caption: {
-      en: 'Looking out from hillside pines across West Lake at dusk, where boats drift calmly beneath a cool blue horizon.',
-      zh: '从山坡松林间俯瞰蓝调时刻的湖面，小舟缓缓归岸，远处是静谧而克制的城市轮廓。',
-    },
-    tag: { en: 'BLUE HOUR', zh: '蓝调时刻' },
+    tag: { en: 'GLACIER LAKE', zh: '冰川湖泊' },
   },
   {
     id: 'rockies-lake-louise-bike',
@@ -705,6 +733,110 @@ export const PHOTO_JOURNAL: PhotoItem[] = [
       zh: '在盛夏骑着单车重返冬日滑雪的木屋山脚，曾经铺满积雪的坡道化作绿茵草坪，换一种方式与同一座山对话。',
     },
     tag: { en: 'SUMMER CYCLING', zh: '夏日骑行' },
+  },
+
+  // Row 6 (3 Portrait 3:4 Triptych II)
+  {
+    id: 'rockies-ski-clouds',
+    src: '/photos/rockies-ski-clouds.jpg',
+    chapter: 'rockies',
+    chapterLabel: { en: 'Rockies & Outdoors', zh: '落基山脉 · 户外' },
+    orientation: 'portrait',
+    location: { en: 'High Alpine Ridge, Rockies', zh: '落基山脉 · 高海拔雪脊' },
+    title: { en: 'Diagonal Slope Through Swirling Cloud', zh: '穿行云雾之上的高海拔雪坡' },
+    caption: {
+      en: 'A clean white diagonal cutting right into rolling alpine cloud and deep blue sky — high-altitude minimalism at its purest.',
+      zh: '利落的纯白雪坡斜线切入翻涌云海与深蓝晴空之间，高海拔独有的极简构图。',
+    },
+    tag: { en: 'ALPINE SKI', zh: '云端滑雪' },
+  },
+  {
+    id: 'rockies-takakkaw-falls',
+    src: '/photos/rockies-takakkaw-falls.jpg',
+    chapter: 'rockies',
+    chapterLabel: { en: 'Rockies & Outdoors', zh: '落基山脉 · 户外' },
+    orientation: 'portrait',
+    location: { en: 'Takakkaw Falls, Yoho', zh: '幽鹤国家公园 · 塔卡考瀑布' },
+    title: { en: 'Meltwater Plunging Down Sheer Stone', zh: '从绝壁倾泻而下的冰川飞瀑' },
+    caption: {
+      en: 'One of Canada’s tallest waterfalls throwing cool mist across the valley floor before feeding into the rushing glacial river below.',
+      zh: '冰川融水从高耸岩壁纵身跃下，水雾弥漫在松林山谷之间，汇入脚下奔涌的淡蓝色河水。',
+    },
+    tag: { en: 'YOHO VALLEY', zh: '飞瀑山谷' },
+  },
+  {
+    id: 'jiangnan-leifeng-pagoda',
+    src: '/photos/jiangnan-leifeng-pagoda.jpg',
+    chapter: 'jiangnan',
+    chapterLabel: { en: 'Travels & Stillness', zh: '行旅 · 人文与静谧' },
+    orientation: 'portrait',
+    location: { en: 'West Lake, Hangzhou', zh: '杭州 · 西湖雷峰塔' },
+    title: { en: 'Pagoda Framed by Winter Willows', zh: '冬日柳梢间的西湖与雷峰塔' },
+    caption: {
+      en: 'Fine willow branches tracing ink lines across clear winter sky, framing the tiered silhouette of Leifeng Pagoda over calm water.',
+      zh: '晴冬细长的柳枝在蓝天间勾勒出轻盈线条，恰好框住湖对岸层叠错落的雷峰塔影。',
+    },
+    tag: { en: 'WEST LAKE', zh: '西湖冬韵' },
+  },
+
+  // Row 7 (3 landscape 4:3 — Travels & Heritage)
+  {
+    id: 'jiangnan-westlake-ink',
+    src: '/photos/jiangnan-westlake-ink.jpg',
+    chapter: 'jiangnan',
+    chapterLabel: { en: 'Travels & Stillness', zh: '行旅 · 人文与静谧' },
+    orientation: 'landscape',
+    location: { en: 'West Lake, Hangzhou', zh: '杭州 · 西湖' },
+    title: { en: 'Ink-Wash Twilight & Birds in Flight', zh: '如水墨长卷般的西湖黄昏' },
+    caption: {
+      en: 'Color distilled down to charcoal and silver — a distant bridge, bare dawn redwoods, and birds crossing the quiet sky.',
+      zh: '暮色褪去色彩，只剩水墨般的灰与黑——远处廊桥、挺拔水杉剪影与掠过天际的飞鸟，是东方美学最克制的留白。',
+    },
+    tag: { en: 'MINIMALISM', zh: '东方留白' },
+  },
+  {
+    id: 'jiangnan-wuzhen-canal',
+    src: '/photos/jiangnan-wuzhen-canal.jpg',
+    chapter: 'jiangnan',
+    chapterLabel: { en: 'Travels & Stillness', zh: '行旅 · 人文与静谧' },
+    orientation: 'landscape',
+    location: { en: 'Wuzhen Water Town, Zhejiang', zh: '浙江 · 乌镇水乡' },
+    title: { en: 'Timber Eaves Over Quiet Canals', zh: '枕水人家的黛瓦木阁与倒影' },
+    caption: {
+      en: 'Weathered timber facades, grey tile roofs, and soft ripples along the canal — centuries of quiet craftsmanship shaped around water.',
+      zh: '饱经岁月肌理的木构长廊与黛瓦屋檐临水而立，微风拂过水面，映出江南延续数百年的生活尺度。',
+    },
+    tag: { en: 'HERITAGE', zh: '人文建筑' },
+  },
+  {
+    id: 'jiangnan-nanjing-study',
+    src: '/photos/jiangnan-nanjing-study.jpg',
+    chapter: 'jiangnan',
+    chapterLabel: { en: 'Travels & Stillness', zh: '行旅 · 人文与静谧' },
+    orientation: 'landscape',
+    location: { en: 'Nanjing, Historic Study', zh: '南京 · 历史旧址书房' },
+    title: { en: 'Quiet Light in a Historic Room', zh: '窗纱柔光下的百年书房与墨迹' },
+    caption: {
+      en: 'Soft daylight filtering through tall curtains onto dark wood furniture and calligraphy — a quiet pause inside modern Chinese history.',
+      zh: '柔和天光透过高窗帘幕落在深色木案与「天下为公」墨迹之上，在安静空间里感受时光沉淀的重量。',
+    },
+    tag: { en: 'HISTORY & LIGHT', zh: '历史人文' },
+  },
+
+  // Row 8 (3 landscape 4:3 — Closing Horizon)
+  {
+    id: 'jiangnan-hangzhou-bluehour',
+    src: '/photos/jiangnan-hangzhou-bluehour.jpg',
+    chapter: 'jiangnan',
+    chapterLabel: { en: 'Travels & Stillness', zh: '行旅 · 人文与静谧' },
+    orientation: 'landscape',
+    location: { en: 'Hangzhou Skyline & Lake', zh: '杭州 · 蓝调时刻' },
+    title: { en: 'Blue Hour Boats Toward the City', zh: '蓝调时刻的游船与远方天际线' },
+    caption: {
+      en: 'Looking out from hillside pines across West Lake at dusk, where boats drift calmly beneath a cool blue horizon.',
+      zh: '从山坡松林间俯瞰蓝调时刻的湖面，小舟缓缓归岸，远处是静谧而克制的城市轮廓。',
+    },
+    tag: { en: 'BLUE HOUR', zh: '蓝调时刻' },
   },
   {
     id: 'rockies-winter-valley',

@@ -57,8 +57,9 @@ export function FieldJournal({
       ? PHOTO_JOURNAL
       : PHOTO_JOURNAL.filter((item) => item.chapter === activeChapter)
 
-  // Curated 6-row magazine essay structure for All (15 photos):
-  // Row 1 (2), Row 2 (3), Row 3 (2 portrait diptych), Row 4 (3), Row 5 (3), Row 6 (2)
+  // Curated 8-row magazine essay structure for All (23 photos):
+  // Row 1 (2 wide 4:3) + Row 2 (3 4:3) + Row 3 (3 vertical 3:4) + Row 4 (3 4:3 HK trilogy)
+  // + Row 5 (3 4:3 Rockies summer) + Row 6 (3 vertical 3:4) + Row 7 (3 4:3 Travels) + Row 8 (3 4:3 closing) = 23
   const isAll = activeChapter === 'all'
 
   return (
@@ -110,7 +111,7 @@ export function FieldJournal({
               ))}
             </div>
 
-            {/* Row 2: Three outdoor & alpine moments */}
+            {/* Row 2: Three Rockies winter & mountain pass frames */}
             <div className="journal-row-3">
               {PHOTO_JOURNAL.slice(2, 5).map((photo) => (
                 <PhotoFigure
@@ -123,11 +124,11 @@ export function FieldJournal({
               ))}
             </div>
 
-            {/* Row 3: Editorial Portrait Diptych — HK Skyline × Alpine Trailhead */}
+            {/* Row 3: Vertical Studies Triptych I (3:4 portraits) */}
             <div className="journal-diptych-block">
-              <div className="diptych-header">{copy.diptychLabel[lang]}</div>
-              <div className="journal-row-diptych">
-                {PHOTO_JOURNAL.slice(5, 7).map((photo) => (
+              <div className="diptych-header">{copy.triptychOneLabel[lang]}</div>
+              <div className="journal-row-triptych">
+                {PHOTO_JOURNAL.slice(5, 8).map((photo) => (
                   <PhotoFigure
                     key={photo.id}
                     photo={photo}
@@ -139,9 +140,9 @@ export function FieldJournal({
               </div>
             </div>
 
-            {/* Row 4: Harbour skies & West Lake monochrome */}
+            {/* Row 4: Hong Kong Noon · Storm · Night Trilogy */}
             <div className="journal-row-3">
-              {PHOTO_JOURNAL.slice(7, 10).map((photo) => (
+              {PHOTO_JOURNAL.slice(8, 11).map((photo) => (
                 <PhotoFigure
                   key={photo.id}
                   photo={photo}
@@ -152,9 +153,9 @@ export function FieldJournal({
               ))}
             </div>
 
-            {/* Row 5: Jiangnan & Summer Rockies */}
+            {/* Row 5: Rockies Summer Valleys & Lakes */}
             <div className="journal-row-3">
-              {PHOTO_JOURNAL.slice(10, 13).map((photo) => (
+              {PHOTO_JOURNAL.slice(11, 14).map((photo) => (
                 <PhotoFigure
                   key={photo.id}
                   photo={photo}
@@ -165,9 +166,38 @@ export function FieldJournal({
               ))}
             </div>
 
-            {/* Row 6: Two closing winter Rockies frames */}
-            <div className="journal-row-2">
-              {PHOTO_JOURNAL.slice(13, 15).map((photo) => (
+            {/* Row 6: Vertical Studies Triptych II (3:4 portraits) */}
+            <div className="journal-diptych-block">
+              <div className="diptych-header">{copy.triptychTwoLabel[lang]}</div>
+              <div className="journal-row-triptych">
+                {PHOTO_JOURNAL.slice(14, 17).map((photo) => (
+                  <PhotoFigure
+                    key={photo.id}
+                    photo={photo}
+                    lang={lang}
+                    onSelect={onSelectPhoto}
+                    aspectClass="ratio-3x4"
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Row 7: Travels, Heritage & Minimalism */}
+            <div className="journal-row-3">
+              {PHOTO_JOURNAL.slice(17, 20).map((photo) => (
+                <PhotoFigure
+                  key={photo.id}
+                  photo={photo}
+                  lang={lang}
+                  onSelect={onSelectPhoto}
+                  aspectClass="ratio-4x3"
+                />
+              ))}
+            </div>
+
+            {/* Row 8: Closing Horizon */}
+            <div className="journal-row-3">
+              {PHOTO_JOURNAL.slice(20, 23).map((photo) => (
                 <PhotoFigure
                   key={photo.id}
                   photo={photo}
