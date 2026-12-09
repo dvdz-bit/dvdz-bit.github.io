@@ -3,16 +3,15 @@ interface BrandMarkProps {
 }
 
 /**
- * Avant-garde interlocking wordmark: slanted hollow-outline "DAVID" + upright black-and-gold
- * Rockies × Hong Kong Victoria Harbour medallion + slanted solid-obsidian "ZHANG".
+ * Compact Swiss-architectural stacked lockup (~106×34px):
+ * 34px black-and-champagne-gold circular medallion (Canadian Rockies behind Hong Kong Victoria Harbour)
+ * paired 1:1 in height with a squared 5×2 stacked "DAVID / ZHANG" Outfit geometric wordmark.
  */
 export function BrandMark({ name }: BrandMarkProps) {
   return (
     <a href="#top" className="brand-mark" aria-label={name}>
-      <span className="brand-word brand-word--outline">DAVID</span>
-
       <span className="brand-emblem" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="32" height="32">
+        <svg viewBox="0 0 64 64" width="34" height="34">
           <defs>
             <clipPath id="headerMedallionClip">
               <circle cx="32" cy="32" r="28" />
@@ -114,7 +113,10 @@ export function BrandMark({ name }: BrandMarkProps) {
         </svg>
       </span>
 
-      <span className="brand-word brand-word--solid">ZHANG</span>
+      <span className="brand-stack">
+        <span className="brand-line brand-line--first">DAVID</span>
+        <span className="brand-line brand-line--last">ZHANG</span>
+      </span>
     </a>
   )
 }

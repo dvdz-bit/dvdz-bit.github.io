@@ -85,56 +85,58 @@ a {
 .brand-mark {
   display: inline-flex;
   align-items: center;
+  gap: 0.65rem;
   white-space: nowrap;
   user-select: none;
 }
 
-.brand-word {
-  position: relative;
-  z-index: 1;
-  font-family: 'Syne', var(--font-sans);
-  font-size: 1.125rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.055em;
-  display: inline-block;
-  transform: skewX(-7deg);
-  transition: transform var(--duration-base) var(--ease-editorial),
-    color var(--duration-fast) var(--ease-editorial);
-}
-
-/* Inverted polarity: DAVID = bold black stroke, pure white interior */
-.brand-word--outline {
-  color: #ffffff;
-  -webkit-text-stroke: 2.3px #111111;
-  paint-order: stroke fill;
-  margin-right: -2.5px;
-  padding-right: 1px;
-}
-
-/* ZHANG = bold solid obsidian fill */
-.brand-word--solid {
-  color: #111111;
-  margin-left: -3px;
-}
-
 .brand-emblem {
-  position: relative;
-  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
-  background: #0f0f0e;
-  box-shadow: 0 0 0 1.5px #ffffff, 0 2px 6px rgba(14, 14, 13, 0.16);
   flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(14, 14, 13, 0.14));
   transition: transform var(--duration-base) var(--ease-editorial);
 }
 
 .brand-mark:hover .brand-emblem {
-  transform: scale(1.07);
+  transform: scale(1.04);
+}
+
+/* 5×2 Swiss stacked block — exact 1:1 optical height match with the 34px circular emblem */
+.brand-stack {
+  height: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 2.5px;
+}
+
+.brand-line {
+  display: block;
+  font-family: 'Outfit', var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 0.92;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.brand-line--first {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #111111;
+}
+
+.brand-line--last {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #5a5a55;
+}
+
+.brand-mark:hover .brand-line--last {
+  color: #b08a49;
 }
 
 .header-right {
@@ -2161,24 +2163,23 @@ a {
     gap: 0.65rem;
   }
 
-  .brand-word {
-    font-size: 0.8125rem;
-    letter-spacing: -0.05em;
-  }
-
-  .brand-word--outline {
-    -webkit-text-stroke: 1.85px #111111;
-    margin-right: -2px;
-  }
-
-  .brand-word--solid {
-    margin-left: -2px;
+  .brand-mark {
+    gap: 0.55rem;
   }
 
   .brand-emblem,
   .brand-emblem svg {
-    width: 24px;
-    height: 24px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-stack {
+    height: 30px;
+    padding-block: 2px;
+  }
+
+  .brand-line {
+    font-size: 0.78125rem;
   }
 
   .mobile-menu-btn {
