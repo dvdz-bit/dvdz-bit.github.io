@@ -84,20 +84,62 @@ a {
 
 .brand-mark {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  color: var(--ink-primary);
+  align-items: center;
+  gap: 0.7rem;
   white-space: nowrap;
 }
 
-.brand-mark-sub {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--ink-muted);
+/* Hong Kong Private-Finance Black & Champagne-Gold Typographic Mark */
+.dvdz-plaque {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 31px;
+  padding: 0 0.72rem;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #181816 0%, #0b0b0a 100%);
+  border: 1px solid rgba(198, 163, 99, 0.52);
+  box-shadow: inset 0 1px 0 rgba(234, 212, 164, 0.14),
+    0 1px 2px rgba(14, 14, 13, 0.12);
+  transition: border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.brand-mark:hover .dvdz-plaque {
+  border-color: rgba(214, 181, 118, 0.85);
+}
+
+.dvdz-letters {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1;
   letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #efe0ba 0%, #cda867 52%, #b08a49 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: translateY(-0.5px);
+}
+
+.dvdz-italic {
+  font-style: italic;
+  margin-left: 0.01em;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 14px;
+  background-color: var(--border-strong);
+}
+
+.brand-name-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  color: var(--ink-primary);
 }
 
 .header-right {
@@ -302,7 +344,7 @@ a {
 }
 
 [data-lang='zh'] .hero-title {
-  font-size: clamp(2.05rem, 3.55vw, 3.1rem);
+  font-size: clamp(1.72rem, 3.55vw, 3.1rem);
   line-height: 1.28;
   letter-spacing: -0.015em;
   max-width: none;
@@ -2115,7 +2157,8 @@ a {
     display: none;
   }
 
-  .brand-mark-sub {
+  .brand-divider,
+  .brand-name-text {
     display: none;
   }
 

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { SITE_CONFIG, UI_COPY, type Lang } from '../data/content'
+import { BrandMark } from './BrandMark'
 
 interface HeaderProps {
   lang: Lang
@@ -22,9 +23,7 @@ export function Header({ lang, onChangeLang, onOpenCommand }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a href="#top" className="brand-mark">
-          <span>{SITE_CONFIG.brandName[lang]}</span>
-        </a>
+        <BrandMark name={SITE_CONFIG.brandName[lang]} />
 
         <div className="header-right">
           <nav className="header-nav" aria-label="Primary">
