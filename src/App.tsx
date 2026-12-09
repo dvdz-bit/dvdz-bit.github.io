@@ -4,6 +4,7 @@ import { Hero } from './components/Hero'
 import { SelectedWork } from './components/SelectedWork'
 import { FieldJournal, type JournalViewMode } from './components/FieldJournal'
 import { Experience } from './components/Experience'
+import { Now } from './components/Now'
 import { About } from './components/About'
 import { ContactFooter } from './components/ContactFooter'
 import { CaseStudyDrawer } from './components/CaseStudyDrawer'
@@ -74,6 +75,7 @@ export function App() {
           onSelectPhoto={setActivePhoto}
         />
         <Experience lang={lang} />
+        <Now lang={lang} />
         <About
           lang={lang}
           onOpenAboutPhoto={() => openPhotoById('jiangnan-westlake-ink')}

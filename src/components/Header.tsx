@@ -15,6 +15,7 @@ export function Header({ lang, onChangeLang, onOpenCommand }: HeaderProps) {
     { href: '#value', label: UI_COPY.nav.value[lang] },
     { href: '#journal', label: UI_COPY.nav.journal[lang] },
     { href: '#trajectory', label: UI_COPY.nav.trajectory[lang] },
+    { href: '#now', label: UI_COPY.nav.now[lang] },
     { href: '#about', label: UI_COPY.nav.about[lang] },
   ]
 

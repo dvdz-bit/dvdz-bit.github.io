@@ -67,9 +67,10 @@ export const SITE_CONFIG = {
 
 export const UI_COPY = {
   nav: {
-    value: { en: 'Perspectives', zh: '思考与方法' },
+    value: { en: 'Writing', zh: '思考与方法' },
     journal: { en: 'Field Journal', zh: '影像与生活' },
     trajectory: { en: 'Trajectory', zh: '轨迹' },
+    now: { en: 'Now', zh: '此刻' },
     about: { en: 'About', zh: '关于' },
     connect: { en: 'Connect', zh: '联系' },
   },
@@ -179,8 +180,57 @@ export const UI_COPY = {
       zh: '横跨北美与亚洲两端的轨迹，在数理推演、实体运转与跨境资本流动之间，逐步形成自己的观察尺度。',
     },
   },
-  about: {
+  now: {
     index: '04',
+    title: { en: 'Now', zh: '此刻' },
+    updated: {
+      en: 'Updated Dec 2026 · Hong Kong',
+      zh: '更新于 2026 年 12 月 · 香港',
+    },
+    asideNote: {
+      en: 'A living snapshot of what I’m focused on and exploring lately — updated as chapters evolve.',
+      zh: '记录当下的重心与生活片段，随着人生阶段慢慢更新。',
+    },
+    items: [
+      {
+        label: { en: 'Finance & Ops', zh: '当下深耕' },
+        text: {
+          en: 'Working in Hong Kong’s cross-border finance and risk space, refining liquidity and operational systems across regional markets.',
+          zh: '在香港跨境金融与风险治理一线持续打磨实务，沉淀跨市场流动性与风控架构经验。',
+        },
+      },
+      {
+        label: { en: 'Next Chapter', zh: '新的方向' },
+        text: {
+          en: 'Preparing to expand into long-term wealth protection and financial planning — combining actuarial rigor with genuine care to help more people map out their life goals.',
+          zh: '开始系统筹备并拓展长期风险保障与理财规划领域，希望用理性、克制的数理与精算视角，陪伴更多人稳健实现人生目标。',
+        },
+      },
+      {
+        label: { en: 'Toolcraft', zh: '工具与写作' },
+        text: {
+          en: 'Building calm, AI-assisted personal workflows and turning everyday observations into structured notes worth keeping.',
+          zh: '持续折腾顺手的 AI 个人效率工作流，也把零散的思考慢慢沉淀为值得留存的文字笔记。',
+        },
+      },
+      {
+        label: { en: 'Daily Rhythm', zh: '生活节拍' },
+        text: {
+          en: 'Staying consistent with training, brewing quiet cups of coffee, and catching fleeting harbour light or mountain trails on weekends.',
+          zh: '保持规律健身与日常手冲咖啡，周末在香港的山海之间走走停停，顺手记录光线。',
+        },
+      },
+      {
+        label: { en: 'Looking Ahead', zh: '一点期待' },
+        text: {
+          en: 'Counting down to the next powder run in the Rockies, and looking forward to meaningful conversations along the way.',
+          zh: '惦记着下一个雪季回到落基山脉滑一场痛快的粉雪，也期待在路上结识更多同频的朋友。',
+        },
+      },
+    ],
+  },
+  about: {
+    index: '05',
     title: { en: 'About', zh: '关于' },
     quote: {
       en: '“Structure creates space; space restores perspective.”',
