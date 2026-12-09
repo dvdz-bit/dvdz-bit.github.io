@@ -85,61 +85,45 @@ a {
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.52rem;
   white-space: nowrap;
 }
 
-/* Hong Kong Private-Finance Black & Champagne-Gold Typographic Mark */
-.dvdz-plaque {
+.brand-word {
+  font-family: 'Space Grotesk', var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.brand-word--first {
+  font-weight: 600;
+  color: #111111;
+}
+
+.brand-word--last {
+  font-weight: 400;
+  color: #52524e;
+}
+
+.brand-mark:hover .brand-word--last {
+  color: #111111;
+}
+
+.brand-emblem {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 31px;
-  padding: 0 0.72rem;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #181816 0%, #0b0b0a 100%);
-  border: 1px solid rgba(198, 163, 99, 0.52);
-  box-shadow: inset 0 1px 0 rgba(234, 212, 164, 0.14),
-    0 1px 2px rgba(14, 14, 13, 0.12);
-  transition: border-color var(--duration-fast) var(--ease-editorial),
-    transform var(--duration-fast) var(--ease-editorial);
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(14, 14, 13, 0.14));
+  transition: transform var(--duration-base) var(--ease-editorial);
 }
 
-.brand-mark:hover .dvdz-plaque {
-  border-color: rgba(214, 181, 118, 0.85);
-}
-
-.dvdz-letters {
-  display: inline-flex;
-  align-items: baseline;
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  background: linear-gradient(135deg, #efe0ba 0%, #cda867 52%, #b08a49 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  transform: translateY(-0.5px);
-}
-
-.dvdz-italic {
-  font-style: italic;
-  margin-left: 0.01em;
-}
-
-.brand-divider {
-  width: 1px;
-  height: 14px;
-  background-color: var(--border-strong);
-}
-
-.brand-name-text {
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  color: var(--ink-primary);
+.brand-mark:hover .brand-emblem {
+  transform: scale(1.06);
 }
 
 .header-right {
@@ -2157,9 +2141,19 @@ a {
     display: none;
   }
 
-  .brand-divider,
-  .brand-name-text {
-    display: none;
+  .brand-mark {
+    gap: 0.4rem;
+  }
+
+  .brand-word {
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+  }
+
+  .brand-emblem,
+  .brand-emblem svg {
+    width: 24px;
+    height: 24px;
   }
 
   .mobile-menu-btn {
