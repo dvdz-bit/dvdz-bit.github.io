@@ -85,45 +85,56 @@ a {
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 0.52rem;
   white-space: nowrap;
+  user-select: none;
 }
 
 .brand-word {
-  font-family: 'Space Grotesk', var(--font-sans);
-  font-size: 0.9375rem;
+  position: relative;
+  z-index: 1;
+  font-family: 'Syne', var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: 0.14em;
-  transition: color var(--duration-fast) var(--ease-editorial);
+  letter-spacing: -0.055em;
+  display: inline-block;
+  transform: skewX(-7deg);
+  transition: transform var(--duration-base) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
 }
 
-.brand-word--first {
-  font-weight: 600;
+/* Inverted polarity: DAVID = bold black stroke, pure white interior */
+.brand-word--outline {
+  color: #ffffff;
+  -webkit-text-stroke: 2.3px #111111;
+  paint-order: stroke fill;
+  margin-right: -2.5px;
+  padding-right: 1px;
+}
+
+/* ZHANG = bold solid obsidian fill */
+.brand-word--solid {
   color: #111111;
-}
-
-.brand-word--last {
-  font-weight: 400;
-  color: #52524e;
-}
-
-.brand-mark:hover .brand-word--last {
-  color: #111111;
+  margin-left: -3px;
 }
 
 .brand-emblem {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #0f0f0e;
+  box-shadow: 0 0 0 1.5px #ffffff, 0 2px 6px rgba(14, 14, 13, 0.16);
   flex-shrink: 0;
-  filter: drop-shadow(0 1px 2px rgba(14, 14, 13, 0.14));
   transition: transform var(--duration-base) var(--ease-editorial);
 }
 
 .brand-mark:hover .brand-emblem {
-  transform: scale(1.06);
+  transform: scale(1.07);
 }
 
 .header-right {
@@ -170,6 +181,7 @@ a {
   color: var(--ink-muted);
   padding: 0.2rem 0.1rem;
   border-bottom: 1.5px solid transparent;
+  white-space: nowrap;
   transition: color var(--duration-fast) var(--ease-editorial),
     border-color var(--duration-fast) var(--ease-editorial);
 }
@@ -2141,13 +2153,26 @@ a {
     display: none;
   }
 
-  .brand-mark {
-    gap: 0.4rem;
+  .header-inner {
+    gap: 0.65rem;
+  }
+
+  .header-controls {
+    gap: 0.65rem;
   }
 
   .brand-word {
     font-size: 0.8125rem;
-    letter-spacing: 0.1em;
+    letter-spacing: -0.05em;
+  }
+
+  .brand-word--outline {
+    -webkit-text-stroke: 1.85px #111111;
+    margin-right: -2px;
+  }
+
+  .brand-word--solid {
+    margin-left: -2px;
   }
 
   .brand-emblem,

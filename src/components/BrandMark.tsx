@@ -3,17 +3,16 @@ interface BrandMarkProps {
 }
 
 /**
- * Unified modern wordmark: "DAVID ◎ ZHANG"
- * Uses a contemporary geometric sans ("Space Grotesk") with a centered black-and-gold
- * circular medallion uniting the Canadian Rockies peaks behind Hong Kong's Victoria Harbour skyline.
+ * Avant-garde interlocking wordmark: slanted hollow-outline "DAVID" + upright black-and-gold
+ * Rockies × Hong Kong Victoria Harbour medallion + slanted solid-obsidian "ZHANG".
  */
 export function BrandMark({ name }: BrandMarkProps) {
   return (
     <a href="#top" className="brand-mark" aria-label={name}>
-      <span className="brand-word brand-word--first">DAVID</span>
+      <span className="brand-word brand-word--outline">DAVID</span>
 
       <span className="brand-emblem" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="28" height="28">
+        <svg viewBox="0 0 64 64" width="32" height="32">
           <defs>
             <clipPath id="headerMedallionClip">
               <circle cx="32" cy="32" r="28" />
@@ -28,7 +27,7 @@ export function BrandMark({ name }: BrandMarkProps) {
               <stop offset="100%" stopColor="#A88240" />
             </linearGradient>
             <linearGradient id="headerPeakGold" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#DFC48A" stopOpacity="0.62" />
+              <stop offset="0%" stopColor="#DFC48A" stopOpacity="0.65" />
               <stop offset="100%" stopColor="#9A783C" stopOpacity="0.18" />
             </linearGradient>
           </defs>
@@ -45,7 +44,7 @@ export function BrandMark({ name }: BrandMarkProps) {
               d="M 5 41 L 15 22 L 23 30 L 34 14 L 44 26 L 52 19 L 60 39"
               fill="none"
               stroke="#DFC48A"
-              strokeOpacity="0.78"
+              strokeOpacity="0.8"
               strokeWidth="1.35"
               strokeLinejoin="round"
             />
@@ -110,12 +109,12 @@ export function BrandMark({ name }: BrandMarkProps) {
             r="29.4"
             fill="none"
             stroke="url(#headerGold)"
-            strokeWidth="1.4"
+            strokeWidth="1.5"
           />
         </svg>
       </span>
 
-      <span className="brand-word brand-word--last">ZHANG</span>
+      <span className="brand-word brand-word--solid">ZHANG</span>
     </a>
   )
 }
