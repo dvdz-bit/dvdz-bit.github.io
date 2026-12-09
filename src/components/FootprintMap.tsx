@@ -395,23 +395,28 @@ export function FootprintMap({ lang, onSelectPhoto }: FootprintMapProps) {
               })}
           </svg>
 
-          {/* Bottom Coordinate Strip inside Map Column */}
-          <div className="map-stop-pills" role="list" aria-label="Locations">
-            {visibleStops.map((stop) => {
+          {/* Borderless Minimalist Coordinate Text Index */}
+          <nav className="map-index-line" aria-label="Locations">
+            {visibleStops.map((stop, idx) => {
               const isActive = stop.id === selectedStop.id
               return (
-                <button
-                  key={stop.id}
-                  type="button"
-                  className={`map-stop-chip ${isActive ? 'active' : ''}`}
-                  onClick={() => handleSelectStop(stop.id)}
-                >
-                  <span>{stop.shortName[lang]}</span>
-                  <span className="map-chip-count">{stop.photoIds.length}</span>
-                </button>
+                <span key={stop.id} className="map-index-entry">
+                  {idx > 0 && (
+                    <span className="map-index-dot" aria-hidden="true">
+                      ·
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    className={`map-index-btn ${isActive ? 'active' : ''}`}
+                    onClick={() => handleSelectStop(stop.id)}
+                  >
+                    {stop.shortName[lang]}
+                  </button>
+                </span>
               )
             })}
-          </div>
+          </nav>
         </div>
 
         {/* Right: Editorial Coordinate Inspector Card */}

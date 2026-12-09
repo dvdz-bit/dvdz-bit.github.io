@@ -23,7 +23,6 @@ export function Header({ lang, onChangeLang, onOpenCommand }: HeaderProps) {
       <div className="container header-inner">
         <a href="#top" className="brand-mark">
           <span>{SITE_CONFIG.brandName[lang]}</span>
-          <span className="brand-mark-sub">{SITE_CONFIG.brandSub[lang]}</span>
         </a>
 
         <div className="header-right">

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
 import { SITE_CONFIG, UI_COPY, type Lang } from '../data/content'
-import { DualCityClock } from './DualCityClock'
 import { Reveal } from './Reveal'
 
 interface ContactFooterProps {
@@ -32,45 +31,42 @@ export function ContactFooter({ lang, onChangeLang }: ContactFooterProps) {
     <section id="contact" className="contact-section">
       <div className="container">
         <Reveal>
-        <div className="contact-inner">
-          <h2 className="contact-heading">{copy.heading[lang]}</h2>
-          <p className="contact-note">{copy.note[lang]}</p>
+          <div className="contact-inner">
+            <h2 className="contact-heading">{copy.heading[lang]}</h2>
+            <p className="contact-note">{copy.note[lang]}</p>
 
-          <div className="contact-actions">
-            <button type="button" className="btn-primary" onClick={handleCopyEmail}>
-              {copied ? (
-                <Check size={15} strokeWidth={1.9} aria-hidden="true" />
-              ) : (
-                <Copy size={15} strokeWidth={1.7} aria-hidden="true" />
-              )}
-              <span>{copied ? copy.copied[lang] : copy.copyEmail[lang]}</span>
-            </button>
+            <div className="contact-actions">
+              <button type="button" className="btn-primary" onClick={handleCopyEmail}>
+                {copied ? (
+                  <Check size={15} strokeWidth={1.9} aria-hidden="true" />
+                ) : (
+                  <Copy size={15} strokeWidth={1.7} aria-hidden="true" />
+                )}
+                <span>{copied ? copy.copied[lang] : copy.copyEmail[lang]}</span>
+              </button>
 
-            <div className="contact-links">
-              <a href={`mailto:${SITE_CONFIG.email}`} className="contact-link">
-                <span>{SITE_CONFIG.email}</span>
-                <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
-              </a>
+              <div className="contact-links">
+                <a href={`mailto:${SITE_CONFIG.email}`} className="contact-link">
+                  <span>{SITE_CONFIG.email}</span>
+                  <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
+                </a>
 
-              <a
-                href={SITE_CONFIG.links.github}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-link"
-              >
-                <span>GitHub</span>
-                <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
-              </a>
+                <a
+                  href={SITE_CONFIG.links.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-link"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
-        </div>
         </Reveal>
 
         <footer className="site-footer">
-          <div className="footer-left">
-            <span>{copy.copyright[lang]}</span>
-            <DualCityClock lang={lang} variant="footer" />
-          </div>
+          <span>{copy.copyright[lang]}</span>
 
           <div className="footer-right">
             <div className="lang-toggle" role="group" aria-label="Footer language switcher">

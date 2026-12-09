@@ -15,12 +15,10 @@ import {
   type PhotoChapter,
   type PhotoItem,
   type ProjectItem,
-  type WorkCategory,
 } from './data/content'
 
 export function App() {
   const [lang, setLang] = useState<Lang>('zh')
-  const [activeCategory, setActiveCategory] = useState<WorkCategory>('all')
   const [activeChapter, setActiveChapter] = useState<PhotoChapter>('all')
   const [journalViewMode, setJournalViewMode] = useState<JournalViewMode>('grid')
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
@@ -66,12 +64,7 @@ export function App() {
           lang={lang}
           onOpenHeroPhoto={() => openPhotoById('hk-central-dusk')}
         />
-        <SelectedWork
-          lang={lang}
-          activeCategory={activeCategory}
-          onChangeCategory={setActiveCategory}
-          onSelectProject={setSelectedProject}
-        />
+        <SelectedWork lang={lang} onSelectProject={setSelectedProject} />
         <FieldJournal
           lang={lang}
           activeChapter={activeChapter}

@@ -123,14 +123,11 @@ export const UI_COPY = {
   },
   work: {
     index: '01',
-    title: { en: 'Perspectives & Systems', zh: '思考与方法' },
-    filters: [
-      { key: 'all' as WorkCategory, label: { en: 'All', zh: '全部' } },
-      { key: 'cross-border' as WorkCategory, label: { en: 'Global Flows', zh: '跨境流动' } },
-      { key: 'systems' as WorkCategory, label: { en: 'Risk & Ops', zh: '风控与运营' } },
-      { key: 'quant-ai' as WorkCategory, label: { en: 'Quant & AI', zh: '量化与 AI' } },
-    ],
-    readNote: { en: 'Read Essay', zh: '阅读全文' },
+    title: { en: 'Writing & Systems', zh: '思考与方法' },
+    asideNote: {
+      en: 'Notes on cross-border liquidity, calm risk boundaries, quantitative thinking, and lessons from physical operations.',
+      zh: '关于跨境流动性、克制的风控边界、概率思维与实体运转的长期笔记。',
+    },
     drawer: {
       label: { en: 'FIELD NOTE', zh: '思考笔记' },
       context: { en: 'Premise', zh: '问题意识' },
@@ -176,41 +173,11 @@ export const UI_COPY = {
   },
   trajectory: {
     index: '03',
-    title: { en: 'Trajectory', zh: '轨迹与维度' },
+    title: { en: 'Trajectory', zh: '轨迹' },
     asideNote: {
       en: 'A path shaped across two continents — moving between mathematical rigor, physical operations, and global capital flows.',
       zh: '横跨北美与亚洲两端的轨迹，在数理推演、实体运转与跨境资本流动之间，逐步形成自己的观察尺度。',
     },
-    valueHeading: {
-      en: 'Areas of Exchange',
-      zh: '交流与共创维度',
-    },
-    valuePillars: [
-      {
-        num: '01',
-        title: { en: 'Cross-Border Structure', zh: '跨境流动与市场观察' },
-        desc: {
-          en: 'Notes on multi-currency friction, liquidity timing, and navigating asymmetric market regimes with discipline.',
-          zh: '关于多币种结算摩擦、流动性节奏以及在波动市场中保持边界感的长期观察。',
-        },
-      },
-      {
-        num: '02',
-        title: { en: 'Quiet Automation & AI', zh: '轻量自动化与 AI 协作' },
-        desc: {
-          en: 'Designing calm, auditable personal tools and analytical workflows that compound judgment over time.',
-          zh: '把高频重复的分析、核对与研究工作沉淀为安静、可审计的个人工具与 AI 协作流。',
-        },
-      },
-      {
-        num: '03',
-        title: { en: 'Selective Collaborations', zh: '同频对话与长期共创' },
-        desc: {
-          en: 'Open to thoughtful dialogue, independent research exchanges, and projects where craft and substance matter.',
-          zh: '乐于与志同道合的朋友交换视角，探索注重质感与长期价值的研究、工具或商业协作。',
-        },
-      },
-    ],
   },
   about: {
     index: '04',

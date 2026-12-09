@@ -63,14 +63,6 @@ export function CaseStudyDrawer({
         </div>
 
         <div className="drawer-body">
-          <div className="drawer-plate">
-            <img
-              src={project.image}
-              alt={project.imageAlt[lang]}
-              className="editorial-photo"
-            />
-          </div>
-
           <div className="work-meta-line">{project.perspective[lang]}</div>
           <h3 id="case-study-title" className="drawer-title">
             {project.title[lang]}
