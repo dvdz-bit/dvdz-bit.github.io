@@ -94,25 +94,30 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
-  filter: drop-shadow(0 1px 2px rgba(14, 14, 13, 0.14));
   transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.brand-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-mark:hover .brand-emblem {
   transform: scale(1.04);
 }
 
-/* 5×2 Swiss stacked block — exact 1:1 optical height match with the 34px circular emblem */
+/* 5×2 Swiss stacked block — exact 1:1 optical height match with the 36px DZ emblem */
 .brand-stack {
-  height: 34px;
+  height: 36px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-block: 2.5px;
+  padding-block: 3px;
 }
 
 .brand-line {
@@ -2168,14 +2173,14 @@ a {
   }
 
   .brand-emblem,
-  .brand-emblem svg {
-    width: 30px;
-    height: 30px;
+  .brand-emblem img {
+    width: 32px;
+    height: 32px;
   }
 
   .brand-stack {
-    height: 30px;
-    padding-block: 2px;
+    height: 32px;
+    padding-block: 2.5px;
   }
 
   .brand-line {
