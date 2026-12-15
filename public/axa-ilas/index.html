@@ -547,8 +547,128 @@
       border: 1px solid rgba(255,255,255,0.06);
     }
     .tag.verified { background: rgba(34,197,94,0.14); color: #86efac; border-color: rgba(34,197,94,0.3); }
-    .tag.div { background: rgba(245,158,11,0.15); color: #fcd34d; border-color: rgba(245,158,11,0.3); }
+    .tag.div { background: rgba(245,158,11,0.15); color: #fcd34d; border-color: rgba(245,158,11,0.32); }
+    .tag.income { background: rgba(245,158,11,0.18); color: #fde68a; border-color: rgba(245,158,11,0.45); font-weight: 700; }
+    .tag.growth { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.32); }
     .tag.quad { background: rgba(167,139,250,0.14); color: #ddd6fe; border-color: rgba(167,139,250,0.28); }
+    .mini-stats.cols-5 { grid-template-columns: repeat(5, 1fr); }
+
+    /* Dividend vs Volatility Client Visualization */
+    .div-viz-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) { .div-viz-grid { grid-template-columns: 1fr; } }
+    .viz-subbox {
+      background: rgba(6, 11, 22, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .viz-subhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .decomp-list { display: grid; gap: 9px; }
+    .decomp-row {
+      display: grid;
+      grid-template-columns: 158px 1fr 118px;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(148,163,184,0.08);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .decomp-row:hover { border-color: var(--axa-sky); background: rgba(37,99,235,0.1); }
+    @media (max-width: 640px) { .decomp-row { grid-template-columns: 1fr; gap: 6px; } }
+    .decomp-name { font-size: 12px; font-weight: 600; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .decomp-meta { font-size: 10.5px; color: var(--text-3); display: flex; gap: 5px; align-items: center; margin-top: 1px; }
+    .decomp-track {
+      position: relative;
+      height: 16px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .decomp-zero {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(248,250,252,0.42);
+      z-index: 3;
+    }
+    .decomp-bar {
+      position: absolute;
+      top: 2px;
+      height: 12px;
+      border-radius: 3px;
+    }
+    .decomp-total-dot {
+      position: absolute;
+      top: 3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #fff;
+      transform: translateX(-50%);
+      z-index: 4;
+    }
+    .decomp-vals { text-align: right; font-size: 11.5px; line-height: 1.3; }
+    .div-payout-panel {
+      background: rgba(245, 158, 11, 0.06);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .div-payout-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(34px, 1fr));
+      gap: 6px;
+      align-items: end;
+      height: 82px;
+      margin-top: 10px;
+      padding-top: 6px;
+    }
+    .div-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 3px;
+    }
+    .div-bar-rect {
+      width: 100%;
+      max-width: 28px;
+      border-radius: 4px 4px 2px 2px;
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+      min-height: 8px;
+    }
+    .div-bar-amt { font-size: 9.5px; color: #fde68a; }
+    .div-bar-dt { font-size: 9.5px; color: var(--text-3); }
+    .div-disclaimer-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-3);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .mini-stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -952,6 +1072,48 @@
         <div class="picks-grid" id="top6Grid"></div>
       </div>
 
+      <!-- Dividend vs Volatility Return Decomposition Visualization -->
+      <div class="card" id="divVisualCard">
+        <div class="card-header">
+          <div>
+            <div class="card-title">💰 <span data-i18n="divVizTitle">分红派息 vs. 纯波动收益可视化（含息总回报归因对比）</span></div>
+            <div class="card-sub" data-i18n="divVizSub">直观区分「吃分红现金流」与「纯波动资本增值」基金：为什么高派息基金净值微跌，加上官方分红后总回报仍保持稳健</div>
+          </div>
+          <div class="seg" role="group" aria-label="Return Style Filter">
+            <button id="btnStyleAll" class="active" onclick="setDivVizFilter('all')" data-i18n="styleAll">全部旗舰</button>
+            <button id="btnStyleIncome" onclick="setDivVizFilter('income')" data-i18n="styleIncome">💰 吃分红高息</button>
+            <button id="btnStyleGrowth" onclick="setDivVizFilter('growth')" data-i18n="styleGrowth">📈 纯波动成长</button>
+          </div>
+        </div>
+
+        <div class="div-viz-grid">
+          <div class="viz-subbox">
+            <div class="viz-subhead">
+              <span data-i18n="decompTitle">收益拆解：纯净值涨跌 + 12M 官方分红 = 含息总回报</span>
+              <div class="legend-row" style="font-size:11px;">
+                <span><span class="legend-dot" style="background:#38bdf8;"></span><span data-i18n="legPrice">纯净值</span></span>
+                <span><span class="legend-dot" style="background:#f59e0b;"></span><span data-i18n="legDiv">分红收益</span></span>
+                <span><span class="legend-dot" style="background:#22c55e; width:8px; height:8px; border-radius:50%;"></span><span data-i18n="legTotal">含息总回报</span></span>
+              </div>
+            </div>
+            <div class="decomp-list" id="decompChartBox"></div>
+          </div>
+
+          <div class="viz-subbox">
+            <div class="viz-subhead">
+              <span data-i18n="scatterTitle">波动率 vs. 含息总回报分布（金环 = 高分红）</span>
+              <span class="mono" id="scatterHoverInfo" style="font-size:11.5px; color:#93c5fd; font-weight:600;">--</span>
+            </div>
+            <div id="scatterSvgBox" style="width:100%; height:290px;"></div>
+          </div>
+        </div>
+
+        <div class="div-disclaimer-note">
+          <span id="divSourceCitation">--</span>
+          <a id="divOfficialPdfLink" href="https://www.axa.com.hk/en/downloads/investment/polaris-investment-insurance-plan" target="_blank" rel="noopener noreferrer" data-i18n="btnOfficialDivPdf">📄 AXA 官方派息总览 PDF ↗</a>
+        </div>
+      </div>
+
       <!-- Full Fund Explorer -->
       <div class="card">
         <div class="card-header">
@@ -964,6 +1126,7 @@
         <div class="filter-bar">
           <input id="searchInput" class="search-input" type="text" placeholder="搜索基金代码 / 中英文名 / 基金公司（如 聯博、貝萊德、PIMCO、科技、派息、HKD）..." oninput="renderFundTable()" />
           <label class="check-label"><input type="checkbox" id="chkActiveOnly" checked onchange="renderFundTable()" /> <span data-i18n="chkActive">仅看在售活跃</span></label>
+          <label class="check-label"><input type="checkbox" id="chkHighDivOnly" onchange="renderFundTable()" /> <span data-i18n="chkHighDiv">仅看吃分红 (≥4%)</span></label>
           <label class="check-label"><input type="checkbox" id="chkDivOnly" onchange="renderFundTable()" /> <span data-i18n="chkDiv">仅看派息份额</span></label>
           <label class="check-label"><input type="checkbox" id="chkVerifiedOnly" onchange="renderFundTable()" /> <span data-i18n="chkVerified">仅看已真算历史</span></label>
         </div>
@@ -1139,6 +1302,8 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
         </div>
         <div id="svgChartBox" style="width:100%; height:240px;"></div>
       </div>
+
+      <div id="modalDivHistoryWrap" class="div-payout-panel" style="display:none;"></div>
 
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px; color:var(--text-3);">
         <span id="modalYearlyText">--</span>

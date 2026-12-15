@@ -57,8 +57,30 @@ const I18N = {
     wDefenseDesc: "最大回撤（MDD）控制能力与派息份额现金流保护",
     wDiversify: "⑤ 跨象限分散度",
     wDiversifyDesc: "股债/多资产低相关性，避免单一赛道追高套牢",
-    top6Sub: "默认启用「跨赛道分散约束」，并优先纳入已完成真实历史净值真算的基金（点击任意基金可现场拉取历史净值并与 Yahoo 大盘对比）",
+    top6Sub: "严格按五维综合得分由高到低同步选取 Top 6 核心精选（切换攻守均衡 / 动荡防守 / 趋势进攻实时联动），所有含息总回报与夏普均计入 AXA 官方分红",
     chkDivTop6: "跨赛道分散约束（每赛道最多 2 只）",
+    chkHighDiv: "仅看吃分红 (≥4%)",
+    divVizTitle: "分红派息 vs. 纯波动收益可视化（含息总回报归因对比）",
+    divVizSub: "直观区分「吃分红现金流」与「纯波动资本增值」基金：为什么高派息基金净值微跌，加上官方分红后总回报仍保持稳健",
+    styleAll: "全部旗舰",
+    styleIncome: "💰 吃分红高息",
+    styleGrowth: "📈 纯波动成长",
+    decompTitle: "收益拆解：纯净值涨跌 + 12M 官方分红 = 含息总回报",
+    scatterTitle: "年化波动率 vs. 1Y 含息总回报分布（金环 = 吃分红）",
+    legPrice: "纯净值",
+    legDiv: "分红收益",
+    legTotal: "含息总回报",
+    btnOfficialDivPdf: "📄 AXA 官方派息总览 PDF ↗",
+    styleTagIncome: "吃分红",
+    styleTagBalanced: "息价兼顾",
+    styleTagGrowth: "纯吃波动",
+    msTotal1y: "含息 1Y",
+    msPrice1y: "纯净值",
+    msDivYield: "年化派息",
+    kpiTotal1y: "1Y 含息总回报",
+    kpiPrice1y: "1Y 纯净值涨跌",
+    kpiDivYield: "12M 官方派息率",
+    benchNone: "不叠加大盘（看含息总回报 vs 纯净值）",
     searchPlaceholder: "搜索基金代码 / 中英文名 / 基金公司（如 聯博、貝萊德、PIMCO、科技、派息、HKD）...",
     chkActive: "仅看在售活跃",
     chkDiv: "仅看派息份额",
@@ -67,7 +89,7 @@ const I18N = {
     thName: "基金名称 / 管理人",
     thSector: "赛道 / 特征",
     thNav: "最新净值 / 估值日",
-    th1Y: "近1年 / 波动率 / 回撤",
+    th1Y: "含息1Y / 净值 / 派息率",
     thScore: "五维总分",
     thAction: "按需深拉 & 官方单张",
     scoreCap: "综合得分",
@@ -86,7 +108,6 @@ const I18N = {
     btnPull1Y: "1Y 真算",
     btnPull2Y: "2Y 真算",
     benchCompareLabel: "📉 Yahoo Finance 大盘对比：",
-    benchNone: "不叠加大盘（显示原始净值）",
     alphaLabel: "相对超额 Alpha",
     kpi30d: "近 30 日",
     kpi6m: "近 6 个月",
@@ -226,8 +247,30 @@ const I18N = {
     wDefenseDesc: "最大回撤（MDD）控制能力與派息份額現金流保護",
     wDiversify: "⑤ 跨象限分散度",
     wDiversifyDesc: "股債/多資產低相關性，避免單一賽道追高套牢",
-    top6Sub: "默認啟用「跨賽道分散約束」，並優先納入已完成真實歷史淨值真算的基金（點擊任意基金可現場拉取歷史淨值並與 Yahoo 大市對比）",
+    top6Sub: "嚴格按五維綜合得分由高到低同步選取 Top 6 核心精選（切換攻守均衡 / 動盪防守 / 趨勢進攻即時聯動），所有含息總回報與夏普均計入 AXA 官方分紅",
     chkDivTop6: "跨賽道分散約束（每賽道最多 2 隻）",
+    chkHighDiv: "僅看吃分紅 (≥4%)",
+    divVizTitle: "分紅派息 vs. 純波動收益可視化（含息總回報歸因對比）",
+    divVizSub: "直觀區分「吃分紅現金流」與「純波動資本增值」基金：點解高派息基金淨值微跌，加上官方分紅後總回報仍保持穩健",
+    styleAll: "全部旗艦",
+    styleIncome: "💰 吃分紅高息",
+    styleGrowth: "📈 純波動成長",
+    decompTitle: "收益拆解：純淨值漲跌 + 12M 官方分紅 = 含息總回報",
+    scatterTitle: "年化波動率 vs. 1Y 含息總回報分佈（金環 = 吃分紅）",
+    legPrice: "純淨值",
+    legDiv: "分紅收益",
+    legTotal: "含息總回報",
+    btnOfficialDivPdf: "📄 AXA 官方派息總覽 PDF ↗",
+    styleTagIncome: "吃分紅",
+    styleTagBalanced: "息價兼顧",
+    styleTagGrowth: "純吃波動",
+    msTotal1y: "含息 1Y",
+    msPrice1y: "純淨值",
+    msDivYield: "年化派息",
+    kpiTotal1y: "1Y 含息總回報",
+    kpiPrice1y: "1Y 純淨值漲跌",
+    kpiDivYield: "12M 官方派息率",
+    benchNone: "不疊加大市（看含息總回報 vs 純淨值）",
     searchPlaceholder: "搜尋基金代號 / 中英文名 / 基金公司（如 聯博、貝萊德、PIMCO、科技、派息、HKD）...",
     chkActive: "僅看在售活躍",
     chkDiv: "僅看派息份額",
@@ -236,7 +279,7 @@ const I18N = {
     thName: "基金名稱 / 管理人",
     thSector: "賽道 / 特徵",
     thNav: "最新淨值 / 估值日",
-    th1Y: "近1年 / 波動率 / 回撤",
+    th1Y: "含息1Y / 淨值 / 派息率",
     thScore: "五維總分",
     thAction: "按需深拉 & 官方單張",
     scoreCap: "綜合得分",
@@ -255,7 +298,6 @@ const I18N = {
     btnPull1Y: "1Y 真算",
     btnPull2Y: "2Y 真算",
     benchCompareLabel: "📉 Yahoo Finance 大市對比：",
-    benchNone: "不疊加大市（顯示原始淨值）",
     alphaLabel: "相對超額 Alpha",
     kpi30d: "近 30 日",
     kpi6m: "近 6 個月",
@@ -395,8 +437,30 @@ const I18N = {
     wDefenseDesc: "Maximum drawdown (MDD) resilience and dividend share-class cashflow",
     wDiversify: "⑤ Cross-Asset Diversification",
     wDiversifyDesc: "Low cross-quadrant correlation to prevent single-sector crowding",
-    top6Sub: "Cross-sector diversification cap enabled by default, prioritizing funds with verified daily NAV history (click any fund to pull history & compare vs. Yahoo Finance benchmarks)",
+    top6Sub: "Strictly displays the top 6 highest-scoring funds dynamically across Balanced / Defensive / Growth presets, with AXA official dividends included in Total Return & Sharpe",
     chkDivTop6: "Sector Diversity Cap (Max 2 per Sector)",
+    chkHighDiv: "Income-Driven (≥4% Yield)",
+    divVizTitle: "Dividend Income vs. Price Volatility Attribution (Total Return Decomposition)",
+    divVizSub: "Visually separate cash-yielding income funds from pure capital-appreciation funds — see how official AXA dividends offset ex-dividend NAV drops",
+    styleAll: "All Flagships",
+    styleIncome: "💰 Income-Driven",
+    styleGrowth: "📈 Pure Volatility",
+    decompTitle: "Return Decomposition: Price Change + 12M Official Dividends = Total Return",
+    scatterTitle: "Ann. Volatility vs. 1Y Total Return (Gold Ring = High Dividend)",
+    legPrice: "Price Return",
+    legDiv: "Dividend",
+    legTotal: "Total Return",
+    btnOfficialDivPdf: "📄 Official AXA Dividend Summary PDF ↗",
+    styleTagIncome: "Income-Driven",
+    styleTagBalanced: "Div + Growth",
+    styleTagGrowth: "Price-Driven",
+    msTotal1y: "1Y Total",
+    msPrice1y: "1Y Price",
+    msDivYield: "Div Yield",
+    kpiTotal1y: "1Y Total Return",
+    kpiPrice1y: "1Y Price Return",
+    kpiDivYield: "12M Official Yield",
+    benchNone: "None (Total Return vs. Price Only)",
     searchPlaceholder: "Search code, fund name, manager, sector, currency (e.g. BlackRock, PIMCO, Tech, Dis, USD)...",
     chkActive: "Active Only",
     chkDiv: "Dividend Classes Only",
@@ -405,7 +469,7 @@ const I18N = {
     thName: "Fund Name / Manager",
     thSector: "Sector / Tags",
     thNav: "Latest NAV / Date",
-    th1Y: "1Y / Ann. Vol / MDD",
+    th1Y: "1Y Total / Price / Yield",
     thScore: "5D Score",
     thAction: "Deep Quant & Factsheet",
     scoreCap: "5D Score",
@@ -424,7 +488,6 @@ const I18N = {
     btnPull1Y: "1Y Quant",
     btnPull2Y: "2Y Quant",
     benchCompareLabel: "📉 Yahoo Finance Benchmark Overlay:",
-    benchNone: "None (Raw Fund NAV)",
     alphaLabel: "Relative Alpha",
     kpi30d: "30-Day Return",
     kpi6m: "6-Month Return",
@@ -542,6 +605,7 @@ const state = {
   publicMode: false,
   currentPlan: "RP6W",
   sectorFilter: "all",
+  divVizFilter: "all",
   marketGroup: "all",
   marketHorizon: "1d",
   channel: "wechat",
@@ -551,6 +615,7 @@ const state = {
   histories: {},
   market: { items: [], fetched_iso: "--" },
   marketHistories: {},
+  dividendSummary: {},
   verification: {},
   generatedAt: "--",
   modalFund: null,
@@ -657,6 +722,7 @@ async function initApp() {
   state.histories = data.histories || {};
   state.market = data.market || { items: [] };
   state.marketHistories = data.market_histories || {};
+  state.dividendSummary = data.dividend_summary || {};
   state.verification = data.verification || {};
   state.generatedAt = data.generated_at || "--";
   state.currentPlan = data.default_plan || "RP6W";
@@ -1295,19 +1361,27 @@ function getCurrentPlanFundsScored() {
     .sort((a, b) => b.total_score - a.total_score);
 }
 
+function getReturnStyleBadge(f) {
+  const m = f.metrics || {};
+  const yld = m.div_yield_12m ?? f.div_yield_12m ?? 0;
+  const style = m.return_style || f.return_style || (yld >= 4.0 ? "income" : (yld >= 0.5 || f.is_dividend ? "balanced_div" : "growth"));
+  if (style === "income" || yld >= 4.0) {
+    return `<span class="tag income">💰 ${t("styleTagIncome")} ${yld > 0 ? yld.toFixed(1) + "%" : ""}</span>`;
+  }
+  if (style === "balanced_div" && (yld > 0 || f.is_dividend)) {
+    return `<span class="tag div">⚖️ ${t("styleTagBalanced")}${yld > 0 ? " " + yld.toFixed(1) + "%" : ""}</span>`;
+  }
+  return `<span class="tag growth">📈 ${t("styleTagGrowth")}</span>`;
+}
+
 function getTop6Funds() {
+  // Strictly sort by highest 5D composite score first so Top 6 ALWAYS matches the top scores under every preset!
   const scored = getCurrentPlanFundsScored().filter(f => f.is_active && f.nav !== null);
   const diversify = document.getElementById("chkDiversifyTop6")?.checked ?? true;
-  const sorted = [...scored].sort((a, b) => {
-    const av = a.metrics && a.metrics.verified_history ? 1 : 0;
-    const bv = b.metrics && b.metrics.verified_history ? 1 : 0;
-    if (av !== bv) return bv - av;
-    return b.total_score - a.total_score;
-  });
-  if (!diversify) return sorted.slice(0, 6);
+  if (!diversify) return scored.slice(0, 6);
   const picks = [];
   const secCount = {};
-  for (const f of sorted) {
+  for (const f of scored) {
     const sc = f.sector_code || "other";
     if ((secCount[sc] || 0) >= 2) continue;
     picks.push(f);
@@ -1315,6 +1389,187 @@ function getTop6Funds() {
     if (picks.length >= 6) break;
   }
   return picks;
+}
+
+function setDivVizFilter(mode) {
+  state.divVizFilter = mode;
+  ["All", "Income", "Growth"].forEach(k => {
+    const el = document.getElementById("btnStyle" + k);
+    if (el) el.classList.toggle("active", k.toLowerCase() === mode);
+  });
+  renderDividendVisuals();
+}
+
+function renderDividendVisuals() {
+  const decompBox = document.getElementById("decompChartBox");
+  const scatterBox = document.getElementById("scatterSvgBox");
+  const citeEl = document.getElementById("divSourceCitation");
+  const pdfEl = document.getElementById("divOfficialPdfLink");
+  if (!decompBox || !scatterBox) return;
+
+  const allVerified = getCurrentPlanFundsScored().filter(
+    f => f.is_active && f.metrics && f.metrics.verified_history && f.metrics.ret_1y !== null
+  );
+
+  const ds = state.dividendSummary || {};
+  const asOf = ds.as_of || (allVerified.find(f => f.div_as_of)?.div_as_of) || "2026-10-31";
+  const pdfUrl = ds.source_url || (allVerified.find(f => f.div_source_url)?.div_source_url) || "https://www.axa.com.hk/en/downloads/investment/polaris-investment-insurance-plan";
+  if (pdfEl) pdfEl.href = pdfUrl;
+  if (citeEl) {
+    citeEl.textContent = pick({
+      sc: `官方派息数据来源：AXA 香港《股息分派投资选择派息总览》（截至 ${asOf}）｜提示：正派息率并不代表正回报，股息可能从资本中拨付。`,
+      tc: `官方派息數據來源：AXA 香港《股息分派投資選擇派息總覽》（截至 ${asOf}）｜提示：正派息率並不代表正回報，股息可能從資本中撥付。`,
+      en: `Official Dividend Source: AXA HK Dividend Payout Summary (as of ${asOf}) | Note: Positive distribution yield does not imply positive return; dividends may be paid out of capital.`
+    });
+  }
+
+  let items = allVerified;
+  if (state.divVizFilter === "income") {
+    items = allVerified.filter(f => (f.metrics.div_yield_12m ?? f.div_yield_12m ?? 0) >= 4.0);
+  } else if (state.divVizFilter === "growth") {
+    items = allVerified.filter(f => (f.metrics.div_yield_12m ?? f.div_yield_12m ?? 0) < 1.0);
+  }
+
+  if (!items.length) {
+    decompBox.innerHTML = `<div class="muted" style="padding:20px; text-align:center; font-size:13px;">${t("noEnoughPts")}</div>`;
+    scatterBox.innerHTML = `<div class="muted" style="height:280px; display:grid; place-items:center; font-size:13px;">${t("noEnoughPts")}</div>`;
+    return;
+  }
+
+  // Pick up to 10 most illustrative funds (balanced between top dividend & top total return in 'all' mode)
+  let shown = [...items];
+  if (state.divVizFilter === "all" && shown.length > 10) {
+    const topIncome = shown.filter(f => (f.metrics.div_yield_12m || 0) >= 4.0).sort((a, b) => (b.metrics.ret_1y || 0) - (a.metrics.ret_1y || 0)).slice(0, 5);
+    const topGrowth = shown.filter(f => (f.metrics.div_yield_12m || 0) < 1.0).sort((a, b) => (b.metrics.ret_1y || 0) - (a.metrics.ret_1y || 0)).slice(0, 5);
+    const seen = new Set([...topIncome, ...topGrowth].map(x => x.fund_id));
+    shown = [...topIncome, ...topGrowth, ...shown.filter(x => !seen.has(x.fund_id))].slice(0, 10);
+  } else {
+    shown = shown.sort((a, b) => (b.metrics.ret_1y || 0) - (a.metrics.ret_1y || 0)).slice(0, 10);
+  }
+
+  // Compute shared horizontal scale across Price, Div, and Total
+  const extremes = shown.flatMap(f => {
+    const m = f.metrics;
+    const pr = m.ret_1y_price ?? m.ret_1y ?? 0;
+    const dv = m.ret_1y_div ?? 0;
+    const tot = m.ret_1y ?? pr;
+    return [pr, tot, pr + dv, dv, 0];
+  });
+  const minVal = Math.min(-12, ...extremes);
+  const maxVal = Math.max(14, ...extremes);
+  const range = Math.max(10, maxVal - minVal);
+  const pctX = v => Math.max(0, Math.min(100, ((v - minVal) / range) * 100));
+  const zeroPct = pctX(0);
+
+  decompBox.innerHTML = shown.map(f => {
+    const m = f.metrics;
+    const pr = m.ret_1y_price ?? m.ret_1y ?? 0;
+    const dv = m.ret_1y_div ?? 0;
+    const tot = m.ret_1y ?? pr;
+    const yld = m.div_yield_12m ?? f.div_yield_12m ?? 0;
+    const nm = getFundPrimaryName(f);
+
+    const pLeft = Math.min(zeroPct, pctX(pr));
+    const pWidth = Math.max(0.8, Math.abs(pctX(pr) - zeroPct));
+    const pCol = pr >= 0 ? "#38bdf8" : "#fb7185";
+
+    // Dividend bar starts from max(0, pr) when pr >= 0, or overlays upward from 0 so its positive cashflow contribution is unmistakably visible!
+    const dStart = pr >= 0 ? pctX(pr) : zeroPct;
+    const dEnd = pr >= 0 ? pctX(pr + dv) : pctX(dv);
+    const dWidth = dv > 0 ? Math.max(1.2, Math.abs(dEnd - dStart)) : 0;
+    const totX = pctX(tot);
+    const styleMini = yld >= 4.0
+      ? `<span style="color:#fcd34d; font-weight:700;">💰 ${yld.toFixed(1)}%</span>`
+      : `<span style="color:#7dd3fc;">📈 ${t("styleTagGrowth")}</span>`;
+
+    return `
+      <div class="decomp-row" onclick="openFundModal('${f.fund_id}')" title="${escHtml(nm)}">
+        <div style="min-width:0;">
+          <div class="decomp-name">${escHtml(nm)}</div>
+          <div class="decomp-meta mono"><span>${escHtml(f.fund_id)}</span><span>·</span>${styleMini}</div>
+        </div>
+        <div class="decomp-track">
+          <div class="decomp-zero" style="left:${zeroPct.toFixed(1)}%;"></div>
+          <div class="decomp-bar" style="left:${pLeft.toFixed(1)}%; width:${pWidth.toFixed(1)}%; background:${pCol}; opacity:0.88;"></div>
+          ${dv > 0 ? `<div class="decomp-bar" style="left:${dStart.toFixed(1)}%; width:${dWidth.toFixed(1)}%; background:linear-gradient(90deg,#f59e0b,#fbbf24); top:4px; height:8px; z-index:2;"></div>` : ""}
+          <div class="decomp-total-dot" style="left:${totX.toFixed(1)}%; background:${tot >= 0 ? "#22c55e" : "#f43f5e"};"></div>
+        </div>
+        <div class="decomp-vals mono">
+          <div style="font-weight:800; color:${tot >= 0 ? "var(--up)" : "var(--down)"};">${fmtPct(tot)}</div>
+          <div class="muted" style="font-size:10px;">${pick({ sc: "价", tc: "價", en: "P" })}${fmtPct(pr)} ${dv > 0 ? `<span style="color:#fcd34d;">+${dv.toFixed(1)}%</span>` : ""}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Right panel: Interactive SVG Scatter Plot (X = Ann. Vol %, Y = 1Y Total Return %)
+  const pts = items.filter(f => f.metrics.ann_vol !== null && f.metrics.ret_1y !== null);
+  const W = 520, H = 282, padL = 46, padR = 18, padT = 18, padB = 34;
+  const maxVol = Math.max(20, ...pts.map(f => f.metrics.ann_vol)) * 1.08;
+  const minR = Math.min(-10, ...pts.map(f => f.metrics.ret_1y)) - 3;
+  const maxR = Math.max(12, ...pts.map(f => f.metrics.ret_1y)) + 3;
+  const xAt = v => padL + (v / maxVol) * (W - padL - padR);
+  const yAt = r => padT + (1 - (r - minR) / Math.max(1, maxR - minR)) * (H - padT - padB);
+  const zeroY = yAt(0);
+
+  const gridY = [minR, 0, maxR].map(r => {
+    const y = yAt(r);
+    return `
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${r === 0 ? "rgba(255,255,255,0.28)" : "rgba(148,163,184,0.14)"}" ${r === 0 ? "" : 'stroke-dasharray="4 4"'}/>
+      <text x="${padL - 7}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="10.5" font-family="monospace">${r > 0 ? "+" : ""}${Math.round(r)}%</text>
+    `;
+  }).join("");
+
+  const gridX = [0, 0.33, 0.66, 1].map(k => {
+    const v = maxVol * k;
+    const x = xAt(v);
+    return `
+      <line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="rgba(148,163,184,0.1)" stroke-dasharray="3 3"/>
+      <text x="${x}" y="${H - 14}" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="monospace">${Math.round(v)}%</text>
+    `;
+  }).join("");
+
+  const xLabel = pick({ sc: "年化波动率 (风险 →)", tc: "年化波動率 (風險 →)", en: "Ann. Volatility (Risk →)" });
+  const circles = pts.map((f, idx) => {
+    const m = f.metrics;
+    const cx = xAt(m.ann_vol).toFixed(1);
+    const cy = yAt(m.ret_1y).toFixed(1);
+    const yld = m.div_yield_12m ?? f.div_yield_12m ?? 0;
+    const isInc = yld >= 4.0;
+    const r = isInc ? Math.min(11, 6 + yld * 0.42).toFixed(1) : "6";
+    const fill = isInc ? "#f59e0b" : "#38bdf8";
+    const ring = isInc ? `<circle cx="${cx}" cy="${cy}" r="${(Number(r) + 3.5).toFixed(1)}" fill="none" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>` : "";
+    return `
+      <g class="sc-pt" data-idx="${idx}" style="cursor:pointer;" onclick="openFundModal('${f.fund_id}')">
+        ${ring}
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity="0.88" stroke="#fff" stroke-width="1.2"/>
+      </g>
+    `;
+  }).join("");
+
+  scatterBox.innerHTML = `
+    <svg id="divScatterSvg" viewBox="0 0 ${W} ${H}" style="width:100%; height:290px; display:block;">
+      ${gridY}
+      ${gridX}
+      <text x="${(padL + W - padR) / 2}" y="${H - 2}" text-anchor="middle" fill="#64748b" font-size="10">${escHtml(xLabel)}</text>
+      ${circles}
+    </svg>
+  `;
+
+  const hoverEl = document.getElementById("scatterHoverInfo");
+  const defaultPt = pts[0];
+  const fmtHover = f => {
+    const m = f.metrics;
+    const yld = m.div_yield_12m ?? f.div_yield_12m ?? 0;
+    return `${f.fund_id} · ${t("msTotal1y")} ${fmtPct(m.ret_1y)} | ${t("msPrice1y")} ${fmtPct(m.ret_1y_price ?? m.ret_1y)} | ${t("msDivYield")} ${yld.toFixed(1)}% | Vol ${m.ann_vol}%`;
+  };
+  if (hoverEl && defaultPt) hoverEl.textContent = fmtHover(defaultPt);
+  scatterBox.querySelectorAll(".sc-pt").forEach(g => {
+    g.addEventListener("mouseenter", () => {
+      const f = pts[Number(g.dataset.idx)];
+      if (f && hoverEl) hoverEl.textContent = fmtHover(f);
+    });
+  });
 }
 
 function renderFundsView() {
@@ -1341,11 +1596,14 @@ function renderFundsView() {
     const secLabel = getSectorName(f);
     const quadLabel = verified && m.quadrant ? qMap[m.quadrant] : t("lightScreen");
     const docUrl = getDocUrl(f);
-    const r1y = verified ? fmtPct(m.ret_1y) : t("clickCompute");
+    const r1yTot = verified ? fmtPct(m.ret_1y) : t("clickCompute");
+    const r1yPr = verified ? fmtPct(m.ret_1y_price ?? m.ret_1y) : "--";
+    const divYldVal = (m && m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
+    const divYldStr = divYldVal > 0 ? `${divYldVal.toFixed(1)}%` : "0%";
     const vol = verified && m.ann_vol !== null ? `${m.ann_vol}%` : "--";
     const mdd = verified && m.max_dd !== null ? `${m.max_dd}%` : "--";
-    const shp = verified && m.sharpe !== null ? `${m.sharpe}` : "--";
     const r1yCls = verified && m.ret_1y !== null ? (m.ret_1y >= 0 ? "text-up" : "text-down") : "muted";
+    const prCls = verified && (m.ret_1y_price ?? m.ret_1y) !== null ? ((m.ret_1y_price ?? m.ret_1y) >= 0 ? "text-up" : "text-down") : "muted";
     const primaryNm = getFundPrimaryName(f);
     const subNm = state.lang === "en" ? getManagerName(f) : f.name_en;
 
@@ -1363,17 +1621,18 @@ function renderFundsView() {
           <div class="pick-en">${escHtml(subNm)}</div>
           <div class="tag-row">
             <span class="tag">${escHtml(secLabel)}</span>
+            ${getReturnStyleBadge(f)}
             <span class="tag mono">${escHtml(f.ccy)} · NAV ${f.nav ?? "--"}</span>
-            ${f.is_dividend ? `<span class="tag div">${t("divTag")}</span>` : ""}
             <span class="tag ${verified ? "verified" : "quad"}">${verified ? "✓ " : ""}${escHtml(quadLabel)}</span>
           </div>
         </div>
 
-        <div class="mini-stats">
-          <div><div class="ms-k">${t("ms1y")}</div><div class="ms-v mono ${r1yCls}">${r1y}</div></div>
+        <div class="mini-stats cols-5">
+          <div><div class="ms-k">${t("msTotal1y")}</div><div class="ms-v mono ${r1yCls}">${r1yTot}</div></div>
+          <div><div class="ms-k">${t("msPrice1y")}</div><div class="ms-v mono ${prCls}">${r1yPr}</div></div>
+          <div><div class="ms-k">${t("msDivYield")}</div><div class="ms-v mono" style="color:${divYldVal >= 4 ? "#fcd34d" : "var(--text-2)"};">${divYldStr}</div></div>
           <div><div class="ms-k">${t("msVol")}</div><div class="ms-v mono">${vol}</div></div>
           <div><div class="ms-k">${t("msMdd")}</div><div class="ms-v mono text-down">${mdd}</div></div>
-          <div><div class="ms-k">${t("msSharpe")}</div><div class="ms-v mono">${shp}</div></div>
         </div>
 
         <div class="pick-actions">
@@ -1384,18 +1643,21 @@ function renderFundsView() {
     `;
   }).join("");
 
+  renderDividendVisuals();
   renderFundTable();
 }
 
 function renderFundTable() {
   const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
   const activeOnly = document.getElementById("chkActiveOnly").checked;
+  const highDivOnly = document.getElementById("chkHighDivOnly")?.checked ?? false;
   const divOnly = document.getElementById("chkDivOnly").checked;
   const verifiedOnly = document.getElementById("chkVerifiedOnly").checked;
 
   const all = getCurrentPlanFundsScored();
   const filtered = all.filter(f => {
     if (activeOnly && !f.is_active) return false;
+    if (highDivOnly && ((f.metrics?.div_yield_12m ?? f.div_yield_12m ?? 0) < 4.0)) return false;
     if (divOnly && !f.is_dividend) return false;
     if (verifiedOnly && !(f.metrics && f.metrics.verified_history)) return false;
     if (state.sectorFilter !== "all" && f.sector_code !== state.sectorFilter) return false;
@@ -1408,10 +1670,11 @@ function renderFundTable() {
 
   const activeCnt = all.filter(x => x.is_active).length;
   const verifiedCnt = all.filter(f => f.metrics && f.metrics.verified_history).length;
+  const divMatchedCnt = all.filter(f => (f.div_yield_12m || 0) > 0).length;
   document.getElementById("explorerMeta").textContent = pick({
-    sc: `共 ${all.length} 只基金（在售活跃 ${activeCnt} 只 · 已真算历史净值 ${verifiedCnt} 只）· 当前筛选显示 ${filtered.length} 只`,
-    tc: `共 ${all.length} 隻基金（在售活躍 ${activeCnt} 隻 · 已真算歷史淨值 ${verifiedCnt} 隻）· 當前篩選顯示 ${filtered.length} 隻`,
-    en: `${all.length} total funds (${activeCnt} active · ${verifiedCnt} with verified NAV history) · Showing ${filtered.length} matches`
+    sc: `共 ${all.length} 只基金（在售 ${activeCnt} 只 · 已真算含息历史 ${verifiedCnt} 只 · 含官方派息记录 ${divMatchedCnt} 只）· 当前筛选显示 ${filtered.length} 只`,
+    tc: `共 ${all.length} 隻基金（在售 ${activeCnt} 隻 · 已真算含息歷史 ${verifiedCnt} 隻 · 含官方派息記錄 ${divMatchedCnt} 隻）· 當前篩選顯示 ${filtered.length} 隻`,
+    en: `${all.length} total funds (${activeCnt} active · ${verifiedCnt} verified Total Return · ${divMatchedCnt} official dividend feeds) · Showing ${filtered.length}`
   });
 
   const tbody = document.getElementById("fundTableBody");
@@ -1422,10 +1685,11 @@ function renderFundTable() {
     const docUrl = getDocUrl(f);
     const primaryNm = getFundPrimaryName(f);
     const subLine = state.lang === "en" ? getManagerName(f) : `${f.name_en} · ${getManagerName(f)}`;
+    const yld = (m && m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
     const quantCell = verified
-      ? `<span class="mono ${m.ret_1y >= 0 ? "text-up" : "text-down"}" style="font-weight:700;">${fmtPct(m.ret_1y)}</span>
-         <div class="muted mono" style="font-size:11px;">Vol ${m.ann_vol}% · MDD ${m.max_dd}%</div>`
-      : `<span class="muted" style="font-size:12px;">${t("clickComputeLong")}</span>`;
+      ? `<span class="mono ${m.ret_1y >= 0 ? "text-up" : "text-down"}" style="font-weight:700;">${t("msTotal1y")} ${fmtPct(m.ret_1y)}</span>
+         <div class="muted mono" style="font-size:11px;">${pick({ sc: "净值", tc: "淨值", en: "Px" })} ${fmtPct(m.ret_1y_price ?? m.ret_1y)} · ${yld > 0 ? `<span style="color:#fcd34d;">${pick({ sc: "息", tc: "息", en: "Div" })} ${yld.toFixed(1)}%</span>` : pick({ sc: "0%息", tc: "0%息", en: "0% Div" })} · Vol ${m.ann_vol}%</div>`
+      : `${yld > 0 ? `<span class="mono" style="color:#fcd34d; font-weight:700;">💰 ${yld.toFixed(1)}%</span><div class="muted" style="font-size:11px;">${t("clickComputeLong")}</div>` : `<span class="muted" style="font-size:12px;">${t("clickComputeLong")}</span>`}`;
 
     return `
       <tr>
@@ -1438,8 +1702,10 @@ function renderFundTable() {
           <div class="muted" style="font-size:11.5px;">${escHtml(subLine)}</div>
         </td>
         <td>
-          <span class="tag">${escHtml(sec)}</span>
-          ${f.is_dividend ? `<span class="tag div" style="margin-left:4px;">${t("divShort")}</span>` : ""}
+          <div style="display:flex; flex-wrap:wrap; gap:4px;">
+            <span class="tag">${escHtml(sec)}</span>
+            ${getReturnStyleBadge(f)}
+          </div>
         </td>
         <td class="td-num">
           <div class="mono" style="font-weight:700;">${escHtml(f.ccy)} ${f.nav !== null ? fmtNum(f.nav, 4) : "--"}</div>
@@ -1464,12 +1730,13 @@ async function openFundModal(fundId) {
   const fund = funds.find(x => x.fund_id === fundId);
   if (!fund) return;
   state.modalFund = fund;
-  // Auto-select sensible default Yahoo Finance benchmark matching sector if none chosen yet
+  const hasDiv = (fund.div_payouts_12m || 0) > 0 || (fund.metrics && (fund.metrics.div_payouts_12m || 0) > 0);
+  // For dividend funds, default to "" so clients immediately see the dramatic Gold Total Return vs Blue Price-Only dual-curve!
   const defaultBenchBySector = {
     tech: "^NDX", us_eq: "^GSPC", global_eq: "URTH", apac_em: "^HSI",
     europe: "^STOXX50E", real_assets: "GC=F", bond: "", multi: "^GSPC", cash: ""
   };
-  state.modalBenchmark = defaultBenchBySector[fund.sector_code] ?? "^GSPC";
+  state.modalBenchmark = hasDiv ? "" : (defaultBenchBySector[fund.sector_code] ?? "^GSPC");
   populateBenchSelect();
   document.getElementById("fundModal").classList.add("open");
   renderModalSkeleton(fund);
@@ -1494,9 +1761,11 @@ function renderModalSkeleton(fund) {
   document.getElementById("modalTags").innerHTML = `
     <span class="tag mono">${escHtml(fund.fund_id)}</span>
     <span class="tag">${escHtml(getSectorName(fund))}</span>
+    ${getReturnStyleBadge(fund)}
     <span class="tag mono">${escHtml(fund.ccy)} · NAV ${fund.nav ?? "--"} (${fund.valuation_date || "--"})</span>
-    ${fund.is_dividend ? `<span class="tag div">${t("divTag")}</span>` : ""}
   `;
+  const divWrap = document.getElementById("modalDivHistoryWrap");
+  if (divWrap) divWrap.style.display = "none";
   const docUrl = getDocUrl(fund) || "https://www.axa.com.hk/en/fund-prices";
   document.getElementById("modalDocLink").href = docUrl;
   document.getElementById("modalKpis").innerHTML = `
@@ -1592,16 +1861,24 @@ async function fetchBenchmarkSeries(symbol, years = 1) {
 async function renderModalHistory(fund, hist) {
   const m = hist.metrics || {};
   const series = hist.series || [];
+  const payouts = hist.dividends || [];
   const clr = v => v === null || v === undefined ? "muted" : (v >= 0 ? "text-up" : "text-down");
+  const yld = m.div_yield_12m ?? fund.div_yield_12m ?? 0;
+  const pr1y = m.ret_1y_price ?? m.ret_1y;
+  const divSubTxt = payouts.length
+    ? `${yld.toFixed(2)}% <span class="muted" style="font-size:11px;">(${payouts.length}×)</span>`
+    : `<span class="muted">0.00%</span>`;
 
   document.getElementById("modalKpis").innerHTML = `
-    <div class="kpi-box"><div class="kpi-label">${t("kpi30d")}</div><div class="kpi-value mono ${clr(m.ret_30d)}">${fmtPct(m.ret_30d)}</div></div>
-    <div class="kpi-box"><div class="kpi-label">${t("kpi6m")}</div><div class="kpi-value mono ${clr(m.ret_6m)}">${fmtPct(m.ret_6m)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpiTotal1y")}</div><div class="kpi-value mono ${clr(m.ret_1y)}">${fmtPct(m.ret_1y)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpiPrice1y")}</div><div class="kpi-value mono ${clr(pr1y)}">${fmtPct(pr1y)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpiDivYield")}</div><div class="kpi-value mono" style="color:${yld >= 4 ? "#fcd34d" : "var(--text-1)"};">${divSubTxt}</div></div>
     <div class="kpi-box"><div class="kpi-label">${t("kpiYtd")}</div><div class="kpi-value mono ${clr(m.ret_ytd)}">${fmtPct(m.ret_ytd)}</div></div>
-    <div class="kpi-box"><div class="kpi-label">${t("kpi1y")}</div><div class="kpi-value mono ${clr(m.ret_1y)}">${fmtPct(m.ret_1y)}</div></div>
     <div class="kpi-box"><div class="kpi-label">${t("kpiVol")}</div><div class="kpi-value mono">${m.ann_vol !== null ? m.ann_vol + "%" : "--"}</div></div>
     <div class="kpi-box"><div class="kpi-label">${t("kpiMddSharpe")}</div><div class="kpi-value mono"><span class="text-down">${m.max_dd ?? "--"}%</span> <span class="muted">/</span> ${m.sharpe ?? "--"}</div></div>
   `;
+
+  renderModalDividendPanel(fund, hist, m, payouts);
 
   const yrs = m.yearly_returns || {};
   const yrStr = Object.keys(yrs).sort().map(y => `${y}: ${fmtPct(yrs[y])}`).join("  |  ");
@@ -1623,14 +1900,178 @@ async function renderModalHistory(fund, hist) {
     }
   }
 
+  // If dividend payouts exist on the series, render the flagship Dual-Curve: Gold Total Return vs Blue Dashed Price Return!
+  const hasTrDivergence = series.some(pt => pt.div && pt.div > 0) || payouts.length > 0;
+  if (hasTrDivergence && series.length >= 3) {
+    drawTotalReturnVsPriceChart(series, fund, m);
+    return;
+  }
+
   alphaPill.style.display = "none";
-  legendEl.innerHTML = `<span><span class="legend-dot" style="background:#38bdf8;"></span>${escHtml(fund.fund_id)} (${escHtml(fund.ccy)} NAV)</span>`;
+  legendEl.innerHTML = `<span><span class="legend-dot" style="background:#38bdf8;"></span>${escHtml(fund.fund_id)} (${escHtml(fund.ccy)} NAV · ${t("styleTagGrowth")})</span>`;
   drawGenericSvgChart({
     containerId: "svgChartBox",
     hoverElId: "chartHoverVal",
     series,
     unitLabel: fund.ccy,
     digits: 4
+  });
+}
+
+function renderModalDividendPanel(fund, hist, m, payouts) {
+  const wrap = document.getElementById("modalDivHistoryWrap");
+  if (!wrap) return;
+  if (!payouts || !payouts.length) {
+    wrap.style.display = "block";
+    wrap.style.background = "rgba(56, 189, 248, 0.06)";
+    wrap.style.borderColor = "rgba(56, 189, 248, 0.25)";
+    wrap.innerHTML = `<div style="font-size:12.5px; color:var(--text-2);">📈 <strong>${t("styleTagGrowth")}</strong> — ${pick({
+      sc: "该基金为无现金派息份额（累积型/成长型），所有收益均体现在每日净值波动与资本增值中。",
+      tc: "該基金為無現金派息份額（累積型/成長型），所有回報均體現在每日淨值波動與資本增值中。",
+      en: "This option does not distribute cash dividends (accumulating / capital-growth class). 100% of returns come from NAV appreciation and price volatility."
+    })}</div>`;
+    return;
+  }
+
+  wrap.style.display = "block";
+  wrap.style.background = "rgba(245, 158, 11, 0.06)";
+  wrap.style.borderColor = "rgba(245, 158, 11, 0.28)";
+  const maxAmt = Math.max(...payouts.map(p => p.amount), 0.0001);
+  const sum12m = m.div_12m_sum ?? payouts.reduce((a, b) => a + b.amount, 0);
+  const yld = m.div_yield_12m ?? fund.div_yield_12m ?? 0;
+  const asOf = hist.div_as_of || m.div_as_of || "2026-10-31";
+  const pdfUrl = hist.div_source_url || fund.div_source_url || "https://www.axa.com.hk/en/downloads/investment/polaris-investment-insurance-plan";
+
+  const barsHtml = payouts.slice(-12).map(p => {
+    const hPct = Math.max(18, Math.round((p.amount / maxAmt) * 100));
+    const ym = p.date.slice(2, 7);
+    return `
+      <div class="div-bar-col" title="${p.date}: ${fund.ccy} ${p.amount.toFixed(4)}">
+        <div class="div-bar-amt mono">${p.amount >= 1 ? p.amount.toFixed(2) : p.amount.toFixed(4)}</div>
+        <div class="div-bar-rect" style="height:${hPct}%;"></div>
+        <div class="div-bar-dt mono">${ym}</div>
+      </div>
+    `;
+  }).join("");
+
+  wrap.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12.5px;">
+      <div style="color:#fde68a; font-weight:700;">
+        💰 ${pick({
+          sc: `AXA 官方过去 12 个月派息明细（共 ${payouts.length} 次 · 累计 ${fund.ccy} ${Number(sum12m).toFixed(4)}/单位 · 年化派息率 ${yld.toFixed(2)}%）`,
+          tc: `AXA 官方過去 12 個月派息明細（共 ${payouts.length} 次 · 累計 ${fund.ccy} ${Number(sum12m).toFixed(4)}/單位 · 年化派息率 ${yld.toFixed(2)}%）`,
+          en: `Official AXA 12M Dividend Payouts (${payouts.length} payouts · Total ${fund.ccy} ${Number(sum12m).toFixed(4)}/unit · Trailing Yield ${yld.toFixed(2)}%)`
+        })}
+      </div>
+      <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px; color:#fcd34d;">${pick({ sc: `官方记录截至 ${asOf} ↗`, tc: `官方記錄截至 ${asOf} ↗`, en: `Official PDF as of ${asOf} ↗` })}</a>
+    </div>
+    <div class="div-payout-bars">${barsHtml}</div>
+  `;
+}
+
+function drawTotalReturnVsPriceChart(series, fund, m) {
+  const box = document.getElementById("svgChartBox");
+  const alphaPill = document.getElementById("benchAlphaPill");
+  const legendEl = document.getElementById("modalLegend");
+
+  const p0 = series[0].price;
+  const tr0 = series[0].tr || p0;
+  let cumDiv = 0;
+  const pts = series.map(s => {
+    if (s.div) cumDiv += s.div;
+    return {
+      date: s.date,
+      price: s.price,
+      pRet: (s.price / p0 - 1) * 100,
+      tRet: ((s.tr || s.price) / tr0 - 1) * 100,
+      div: s.div || 0,
+      cumDivPct: (cumDiv / p0) * 100
+    };
+  });
+  const last = pts[pts.length - 1];
+  const divLift = last.tRet - last.pRet;
+
+  alphaPill.style.display = "inline-flex";
+  alphaPill.className = "pill live";
+  alphaPill.innerHTML = `${pick({ sc: "分红增厚", tc: "分紅增厚", en: "Dividend Boost" })}: <strong class="mono">+${divLift.toFixed(2)}%</strong>`;
+
+  legendEl.innerHTML = `
+    <span><span class="legend-dot" style="background:#f59e0b;"></span>${t("legTotal")} (${fmtPct(last.tRet)})</span>
+    <span><span class="legend-dot" style="background:#38bdf8;"></span>${t("legPrice")} (${fmtPct(last.pRet)})</span>
+  `;
+
+  const W = 800, H = 230, padL = 56, padR = 14, padT = 16, padB = 28;
+  const allVals = pts.flatMap(p => [p.pRet, p.tRet]);
+  const minV = Math.min(...allVals, 0);
+  const maxV = Math.max(...allVals, 0);
+  const span = Math.max(0.5, maxV - minV);
+  const xAt = i => padL + (i / (pts.length - 1)) * (W - padL - padR);
+  const yAt = v => padT + (1 - (v - minV) / span) * (H - padT - padB);
+
+  const trLine = pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.tRet).toFixed(1)}`).join(" ");
+  const prLine = pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.pRet).toFixed(1)}`).join(" ");
+  const gapPoly = [
+    ...pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.tRet).toFixed(1)}`),
+    ...[...pts].reverse().map((p, ri) => `${xAt(pts.length - 1 - ri).toFixed(1)},${yAt(p.pRet).toFixed(1)}`)
+  ].join(" ");
+  const divDots = pts.map((p, i) => p.div > 0
+    ? `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(p.tRet).toFixed(1)}" r="3.4" fill="#fbbf24" stroke="#0b1222" stroke-width="1.2"/>`
+    : ""
+  ).join("");
+  const zeroY = yAt(0);
+
+  const gridY = [0, 0.5, 1].map(r => {
+    const v = maxV - r * span;
+    const y = padT + r * (H - padT - padB);
+    return `
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>
+      <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="monospace">${v >= 0 ? "+" : ""}${v.toFixed(1)}%</text>
+    `;
+  }).join("");
+
+  const xTicks = [0, Math.floor(pts.length / 2), pts.length - 1].map(i => `
+    <text x="${xAt(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"}" fill="#94a3b8" font-size="11" font-family="monospace">${pts[i].date}</text>
+  `).join("");
+
+  box.innerHTML = `
+    <svg id="trSvg" viewBox="0 0 ${W} ${H}" style="width:100%; height:240px; display:block; cursor:crosshair;">
+      ${gridY}
+      <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <polygon points="${gapPoly}" fill="rgba(245,158,11,0.16)" />
+      <polyline points="${prLine}" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+      <polyline points="${trLine}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
+      ${divDots}
+      ${xTicks}
+      <line id="trCross" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="rgba(255,255,255,0.45)" stroke-dasharray="3 3" visibility="hidden"/>
+      <circle id="trDotT" cx="0" cy="0" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.8" visibility="hidden"/>
+      <circle id="trDotP" cx="0" cy="0" r="4" fill="#38bdf8" stroke="#fff" stroke-width="1.5" visibility="hidden"/>
+    </svg>
+  `;
+
+  const svg = document.getElementById("trSvg");
+  const cross = document.getElementById("trCross");
+  const dotT = document.getElementById("trDotT");
+  const dotP = document.getElementById("trDotP");
+  const hoverVal = document.getElementById("chartHoverVal");
+  const fmtPt = p => `${p.date} · ${t("legTotal")} ${fmtPct(p.tRet)} | ${t("legPrice")} ${fmtPct(p.pRet)} | ${t("legDiv")} +${p.cumDivPct.toFixed(2)}%${p.div > 0 ? ` (💰 ${fund.ccy} ${p.div.toFixed(4)})` : ""}`;
+  hoverVal.textContent = fmtPt(last);
+
+  svg.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const rx = (e.clientX - rect.left) / rect.width * W;
+    const ratio = Math.max(0, Math.min(1, (rx - padL) / (W - padL - padR)));
+    const idx = Math.round(ratio * (pts.length - 1));
+    const p = pts[idx];
+    const cx = xAt(idx);
+    cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+    dotT.setAttribute("cx", cx); dotT.setAttribute("cy", yAt(p.tRet)); dotT.setAttribute("visibility", "visible");
+    dotP.setAttribute("cx", cx); dotP.setAttribute("cy", yAt(p.pRet)); dotP.setAttribute("visibility", "visible");
+    hoverVal.textContent = fmtPt(p);
+  });
+  svg.addEventListener("mouseleave", () => {
+    cross.setAttribute("visibility", "hidden");
+    dotT.setAttribute("visibility", "hidden");
+    dotP.setAttribute("visibility", "hidden");
   });
 }
 
@@ -1646,7 +2087,8 @@ function drawComparisonSvgChart(fundSeries, benchSeries, fund, benchData) {
   for (const pt of fundSeries) {
     while (bi + 1 < bSorted.length && bSorted[bi + 1].date <= pt.date) bi++;
     if (bSorted[bi].date <= pt.date) {
-      aligned.push({ date: pt.date, fundPrice: pt.price, benchPrice: bSorted[bi].price });
+      // Compare fund's Dividend-Reinvested Total Return (tr) vs Yahoo Finance Benchmark for true Alpha!
+      aligned.push({ date: pt.date, fundPrice: pt.tr || pt.price, benchPrice: bSorted[bi].price });
     }
   }
 
