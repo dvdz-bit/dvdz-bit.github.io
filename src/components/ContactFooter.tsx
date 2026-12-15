@@ -52,6 +52,14 @@ export function ContactFooter({ lang, onChangeLang }: ContactFooterProps) {
                 </a>
 
                 <a
+                  href={`/axa-ilas/?lang=${lang === 'en' ? 'en' : 'sc'}`}
+                  className="contact-link"
+                >
+                  <span>{lang === 'zh' ? 'AXA 投连险投研台' : 'AXA ILAS Research'}</span>
+                  <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
+                </a>
+
+                <a
                   href={SITE_CONFIG.links.github}
                   target="_blank"
                   rel="noreferrer"

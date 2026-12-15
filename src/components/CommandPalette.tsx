@@ -186,6 +186,18 @@ export function CommandPalette({
 
     const actionCommands: PaletteCommand[] = [
       {
+        id: 'act-axa-ilas',
+        group: 'actions',
+        kind: 'external',
+        title: lang === 'zh' ? '打开 AXA 安盛投连险量化投研台' : 'Open AXA HK ILAS Research Desk',
+        subtitle: '/axa-ilas/ · Yahoo Finance + 5D Quant',
+        keywords: 'axa ilas fund quant yahoo market 投连险 安盛 基金 量化 大盘',
+        run: () => {
+          window.location.href = `/axa-ilas/?lang=${lang === 'en' ? 'en' : 'sc'}`
+          onClose()
+        },
+      },
+      {
         id: 'act-lang',
         group: 'actions',
         kind: 'action',

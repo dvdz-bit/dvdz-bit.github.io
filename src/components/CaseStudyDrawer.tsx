@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { PROJECTS, UI_COPY, type Lang, type ProjectItem } from '../data/content'
 
 interface CaseStudyDrawerProps {
@@ -77,6 +77,19 @@ export function CaseStudyDrawer({
               </div>
             ))}
           </div>
+
+          {project.liveUrl && (
+            <div style={{ margin: '18px 0 6px' }}>
+              <a
+                href={`${project.liveUrl.href}?lang=${lang === 'en' ? 'en' : 'sc'}`}
+                className="btn-primary"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', textDecoration: 'none' }}
+              >
+                <span>{project.liveUrl.label[lang]}</span>
+                <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+              </a>
+            </div>
+          )}
 
           <div className="drawer-section">
             <h4>{copy.context[lang]}</h4>

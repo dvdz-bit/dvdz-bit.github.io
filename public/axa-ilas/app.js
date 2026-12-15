@@ -1,0 +1,1989 @@
+/* AXA Hong Kong ILAS Research Hub - Trilingual (SC / TC / EN) + Live Yahoo Finance Engine */
+
+const I18N = {
+  sc: {
+    htmlLang: "zh-CN",
+    pageTitle: "张稷 David Zhang | AXA 安盛香港投连险量化投研台",
+    brandPerson: "张稷 David Zhang",
+    brandPractice: "AXA 安盛投连投研",
+    appTitle: "张稷 David Zhang | AXA 安盛投连投研",
+    appSub: "香港安盛投连险全量公开数据库直连 × Yahoo Finance 全球大盘 × CIO 五维量化筛选 × 客户合规发文智库",
+    footerCredit: "张稷 David Zhang · 独立量化投研与香港投连险（ILAS）分析台（仅供研究参考，非投资建议或保单招揽）",
+    footerPersonalSite: "🌐 访问 David Zhang 个人主页 ↗",
+    btnRefresh: "↻ 刷新实时数据",
+    btnRefreshMarket: "↻ 刷新 Yahoo 大盘",
+    btnBackHome: "← David Zhang 主页",
+    tabSourcesPublic: "数据源与量化方法论",
+    connPublic: "已同步最新公开数据",
+    yahooPublicPill: "Yahoo Finance 全球大盘（点击任意卡片看 1M–1Y 交互走势）",
+    statusSnapshot: "已同步",
+    methodTitle: "量化指标与五维打分方法论",
+    methodSub: "基于 AXA 香港官网公开历史日净值与 Yahoo Finance 全球基准序列真算",
+    publicNoHist: "该冷门基金暂未纳入在线版预热历史池（当前已展示最新官方 NAV 与基础评估）。<br/>您可直接点击右下角查看 <b>AXA 官网官方基金单张 PDF</b>，或体验 Top 6 核心精选及已标记 ✓ 的旗舰基金交互走势与大盘 Alpha 对比。",
+    heroTitle: "AXA 香港 20+ 投连险计划全量直连 × Yahoo Finance 大盘 × CIO 量化投研台",
+    heroDesc: "直接对接安盛香港官网公开基金接口（getLatestFundPrice 全量净值表 + getHistoricalFundPrice 日频历史净值）与 Yahoo Finance 全球实时大盘行情。支持任意基金按需深拉历史净值、大盘相对收益（Alpha）对比、实时真算年化波动率 / 夏普比率 / 最大回撤，并自动生成简/繁/英三语香港合规客户文案。",
+    verifyTitle: "AXA 香港官网公开接口实测验证",
+    planPolaris: "星耀 (Polaris)",
+    planPulsar2: "隽宇 II (Pulsar II)",
+    planOrion2: "盛域 II (Orion II)",
+    planSig3: "盛名 III (Signature III)",
+    totalPlans: "覆盖 AXA 计划",
+    dataSyncTime: "最新同步",
+    unitFund: "只",
+    unitPlan: "个计划",
+    tabMarket: "Yahoo 全球大盘",
+    tabFunds: "AXA 全量基金 & 五维打分",
+    tabCopy: "投连险客户高频发文",
+    tabSources: "数据源、定时同步与研报箱",
+    connLive: "实时直连服务已就绪",
+    connOffline: "离线快照模式（双击 start.command 开启实时直连）",
+    yahooLivePill: "Yahoo Finance 实时大盘（点击卡片看交互走势）",
+    yahooOfflinePill: "Yahoo Finance 快照行情（启动 server.py 可实时刷新）",
+    macroPulseTitle: "今日全球大盘速读脉络（基于 Yahoo Finance 实时收盘自动生成）",
+    assetStrengthTitle: "全球大类资产涨跌幅强弱对比",
+    assetStrengthSub: "绿色走强 · 红色承压 · 随上方 1D / 1M / YTD / 1Y 周期联动",
+    cioTitle: "CIO 买方投研五维量化打分模型（满分 100 分）",
+    cioSub: "拖动下方权重滑块或切换场景，实时重算当前 AXA 计划全量基金评分与 Top 6 核心精选",
+    preBalanced: "⚖️ 攻守均衡",
+    preDefense: "🛡️ 动荡防守（重抗跌/派息）",
+    preGrowth: "🚀 趋势进攻（重动量/弹性）",
+    wMacro: "① 宏观顺风",
+    wMacroDesc: "近 30D/6M/1Y 真实动量与当前宏观赛道顺风契合度",
+    wSharpe: "② 夏普收益效率",
+    wSharpeDesc: "单位波动率带来的超额回报（相对无风险利率真算）",
+    wMoat: "③ 资管与赛道护城河",
+    wMoatDesc: "国际一线基金公司品牌、净值稳定性与运作延续性",
+    wDefense: "④ 下行抗跌与派息",
+    wDefenseDesc: "最大回撤（MDD）控制能力与派息份额现金流保护",
+    wDiversify: "⑤ 跨象限分散度",
+    wDiversifyDesc: "股债/多资产低相关性，避免单一赛道追高套牢",
+    top6Sub: "默认启用「跨赛道分散约束」，并优先纳入已完成真实历史净值真算的基金（点击任意基金可现场拉取历史净值并与 Yahoo 大盘对比）",
+    chkDivTop6: "跨赛道分散约束（每赛道最多 2 只）",
+    searchPlaceholder: "搜索基金代码 / 中英文名 / 基金公司（如 聯博、貝萊德、PIMCO、科技、派息、HKD）...",
+    chkActive: "仅看在售活跃",
+    chkDiv: "仅看派息份额",
+    chkVerified: "仅看已真算历史",
+    thCode: "代码",
+    thName: "基金名称 / 管理人",
+    thSector: "赛道 / 特征",
+    thNav: "最新净值 / 估值日",
+    th1Y: "近1年 / 波动率 / 回撤",
+    thScore: "五维总分",
+    thAction: "按需深拉 & 官方单张",
+    scoreCap: "综合得分",
+    divTag: "派息份额",
+    divShort: "派息",
+    lightScreen: "轻索引初筛",
+    clickCompute: "点击真算",
+    clickComputeLong: "按需点击真算",
+    statusActive: "在售",
+    statusClosed: "暂停新投",
+    btnDeepChart: "深度走势 & 真算",
+    btnDeepShort: "深度真算",
+    btnFactsheetShort: "官网单张",
+    btnFactsheet: "📄 查看 AXA 官网官方基金单张 ↗",
+    btnOpenYahoo: "📈 在 Yahoo Finance 查看 ↗",
+    btnPull1Y: "1Y 真算",
+    btnPull2Y: "2Y 真算",
+    benchCompareLabel: "📉 Yahoo Finance 大盘对比：",
+    benchNone: "不叠加大盘（显示原始净值）",
+    alphaLabel: "相对超额 Alpha",
+    kpi30d: "近 30 日",
+    kpi6m: "近 6 个月",
+    kpiYtd: "年初至今 YTD",
+    kpi1y: "近 1 年回报",
+    kpiVol: "年化波动率",
+    kpiMddSharpe: "最大回撤 / 夏普",
+    mkpi1d: "日涨跌",
+    mkpi1m: "近 1 个月",
+    mkpi3m: "近 3 个月",
+    mkpiYtd: "年初至今 YTD",
+    mkpi1y: "近 1 年",
+    mkpiVolMdd: "年化波动 / 最大回撤",
+    ms1y: "近1年",
+    msVol: "年化波动",
+    msMdd: "最大回撤",
+    msSharpe: "夏普",
+    yearlyPerfLabel: "区间历年表现",
+    tradingDaysUnit: "个交易日真算",
+    loadingHistory: "正在直连 AXA 香港官网拉取真实日频净值序列（约 3~6 秒）...",
+    loadingMarketHistory: "正在直连 Yahoo Finance 拉取历史大盘走势...",
+    offlineNoHist: "当前为离线预览模式，该基金尚未预热历史净值。<br/>请双击项目目录下的 <b>start.command</b> 启动本地实时服务，即可现场秒拉 AXA 官网全部 20+ 计划任意基金的历史净值！",
+    offlineNoMarketHist: "当前为离线模式，暂无该周期历史缓存。请运行 start.command 启动本地服务即可实时拉取 Yahoo Finance 任意周期历史走势。",
+    noEnoughPts: "暂无足够历史数据点",
+    copyStudioTitle: "香港安盛投连险 · 客户高频发文智库",
+    copyStudioSub: "自动注入 Yahoo Finance 今日真实大盘行情 + 当前选中 AXA 计划及 Top 精选基金真实净值数据，内置香港合规声明",
+    btnRegen: "重新生成",
+    btnCopyText: "一键复制全文",
+    chWechat: "💬 微信朋友圈速评",
+    chWechatSub: "克制专业、有记忆点，适合午间或晚间发圈",
+    chWhatsapp: "📱 WhatsApp 客户跟进",
+    chWhatsappSub: "适合港人/跨境客户一对一问候与组合检视邀约",
+    chArticle: "📰 小红书 / 公众号深度长文",
+    chArticleSub: "宏观大盘 + AXA 投连险五维筛选逻辑 + 风险教育",
+    chVip: "💎 VIP 持仓检视私信",
+    chVipSub: "针对已持有星耀/隽宇II保单客户的再平衡建议",
+    srcTitle: "AXA 香港官网公开数据接口 & Yahoo Finance 大盘架构",
+    srcSub: "零第三方库依赖 · 纯 Python 标准库直连 · 本地磁盘持久化缓存",
+    btnCheckStatus: "检测接口状态",
+    srcCol1: "数据源模块",
+    srcCol2: "公开接口地址 (Endpoint)",
+    srcCol3: "用途说明",
+    srcCol4: "状态",
+    cronTitle: "每周一 / 三 / 五 自动同步配置 (macOS)",
+    cronSub: "自动更新 data/snapshot.json 与 web/initial_data.js",
+    btnCopyCmd: "复制命令",
+    inboxTitle: "本地研报与晨星 PDF 投喂箱 (inbox/)",
+    inboxSub: "放入 ~/Documents/AXA-ILAS-Research/inbox/ 的资料将在此显示",
+    statusConnected: "已连通",
+    statusNeedServer: "需启动 server.py",
+    updatedLabel: "更新时间",
+    compliance: "【香港投连险合规免责声明】以上资讯及量化指标仅供内部研究与一般市场资讯参考，并不构成任何投资建议、要约、招揽或保证回报。投资相连寿险计划（ILAS）由安盛保险（百慕达）有限公司承保，涉及投资风险及费用，投资选择之价格可升亦可跌，过往表现并非未来业绩之指引。作出任何投资决定前，请细阅相关产品小册子、产品资料概要及投资选择小册子，并结合个人风险承受能力审慎评估。",
+    quadMap: {
+      core_alpha: "高夏普核心进攻",
+      defensive_yield: "稳健抗跌防线",
+      high_beta: "高弹性动量",
+      watch: "观察 / 逆向区"
+    },
+    marketGroups: [
+      { code: "all", label: "全部 12 项大盘" },
+      { code: "equity", label: "全球股指" },
+      { code: "rates_vol", label: "利率 & 恐慌" },
+      { code: "comm_fx", label: "黄金 / 原油 / 汇率" }
+    ],
+    sourceRows: [
+      ["AXA 计划目录", "https://www.axa.com.hk/fund-prices/getCategoryList", "获取 AXA 香港全部 20+ 个投连险计划编码与三语名称"],
+      ["AXA 最新净值表", "https://www.axa.com.hk/fund-prices/getLatestFundPrice?planName=RP6W", "按计划拉取全部 150~196 只基金最新 NAV / 买入卖出价 / 估值日"],
+      ["AXA 日频历史净值", "https://www.axa.com.hk/fund-prices/getHistoricalFundPrice", "按需拉取任意基金真实日频历史价格，用于真算波动率、夏普与最大回撤"],
+      ["AXA 基金档案与单张", "https://www.axa.com.hk/fund-prices/getFundList & getFundInfoList", "获取在售活跃状态、派息标志、成立日与官方中英文基金单张直达链接"],
+      ["Yahoo Finance 全球大盘", "https://query1.finance.yahoo.com/v8/finance/chart/ (+ query2 备援)", "直连拉取标普 500、纳指 100、道指、恒指、上证、日经、欧股、10Y 美债、VIX、黄金、原油、USD/HKD 及历史走势与 Alpha 对比"]
+    ],
+    toastNoSnap: "未找到快照数据，请先运行 python3 server.py 或 scripts/sync_axa_cache.py",
+    toastCopied: "已复制全文（含香港合规免责声明）",
+    toastCronCopied: "已复制同步与定时任务命令",
+    toastOfflineRefresh: "当前为离线快照模式；双击 start.command 启动本地服务即可一键实时刷新",
+    toastRefreshingAll: "正在实时直连 AXA 官网 & Yahoo Finance 刷新数据...",
+    toastRefreshingMarket: "正在直连 Yahoo Finance 刷新全球大盘...",
+    toastMarketRefreshed: "Yahoo Finance 全球大盘已更新",
+    toastPlanOffline: "该计划未预热，请运行 start.command 启动实时服务以拉取全部 20+ 计划",
+    toastOfflineHistHint: "离线模式展示已预热 1Y 历史；启动 start.command 可实时拉取任意基金多年净值",
+    toastOfflineStatus: "离线快照模式：双击 start.command 启动本地服务即可开启全部实时接口"
+  },
+
+  tc: {
+    htmlLang: "zh-HK",
+    pageTitle: "張稷 David Zhang | AXA 安盛香港投連險量化投研台",
+    brandPerson: "張稷 David Zhang",
+    brandPractice: "AXA 安盛投連投研",
+    appTitle: "張稷 David Zhang | AXA 安盛投連投研",
+    appSub: "香港安盛投連險全量公開數據庫直連 × Yahoo Finance 環球大市 × CIO 五維量化篩選 × 客戶合規發文智庫",
+    footerCredit: "張稷 David Zhang · 獨立量化投研與香港投連險（ILAS）分析台（僅供研究參考，非投資建議或保單招攬）",
+    footerPersonalSite: "🌐 瀏覽 David Zhang 個人主頁 ↗",
+    btnRefresh: "↻ 刷新即時數據",
+    btnRefreshMarket: "↻ 刷新 Yahoo 大市",
+    btnBackHome: "← David Zhang 主頁",
+    tabSourcesPublic: "數據源與量化方法論",
+    connPublic: "已同步最新公開數據",
+    yahooPublicPill: "Yahoo Finance 環球大市（點擊任意卡片看 1M–1Y 互動走勢）",
+    statusSnapshot: "已同步",
+    methodTitle: "量化指標與五維打分方法論",
+    methodSub: "基於 AXA 香港官網公開歷史日淨值與 Yahoo Finance 環球基準序列真算",
+    publicNoHist: "該基金暫未納入在線版預熱歷史池（當前已展示最新官方 NAV 與基礎評估）。<br/>您可直接點擊右下角查閱 <b>AXA 官網官方基金單張 PDF</b>，或體驗 Top 6 核心精選及已標記 ✓ 的旗艦基金互動走勢與大市 Alpha 對比。",
+    heroTitle: "AXA 香港 20+ 投連險計劃全量直連 × Yahoo Finance 大市 × CIO 量化投研台",
+    heroDesc: "直接對接安盛香港官網公開基金接口（getLatestFundPrice 全量淨值表 + getHistoricalFundPrice 日頻歷史淨值）與 Yahoo Finance 環球即時大市行情。支援按需秒拉任意基金歷史淨值、大市相對回報（Alpha）對比、即時真算年化波動率 / 夏普比率 / 最大回撤，並自動生成簡/繁/英三語香港合規客戶文案。",
+    verifyTitle: "AXA 香港官網公開接口實測驗證",
+    planPolaris: "星耀 (Polaris)",
+    planPulsar2: "雋宇 II (Pulsar II)",
+    planOrion2: "盛域 II (Orion II)",
+    planSig3: "盛名 III (Signature III)",
+    totalPlans: "覆蓋 AXA 計劃",
+    dataSyncTime: "最新同步",
+    unitFund: "隻",
+    unitPlan: "個計劃",
+    tabMarket: "Yahoo 環球大市",
+    tabFunds: "AXA 全量基金 & 五維打分",
+    tabCopy: "投連險客戶高頻發文",
+    tabSources: "數據源、定時同步與研報箱",
+    connLive: "即時直連服務已就緒",
+    connOffline: "離線快照模式（雙擊 start.command 開啟即時直連）",
+    yahooLivePill: "Yahoo Finance 即時大市（點擊卡片查閱互動走勢）",
+    yahooOfflinePill: "Yahoo Finance 快照行情（啟動 server.py 可即時刷新）",
+    macroPulseTitle: "今日環球大市速讀脈絡（基於 Yahoo Finance 即時收盤自動生成）",
+    assetStrengthTitle: "環球大類資產漲跌幅強弱對比",
+    assetStrengthSub: "綠色走強 · 紅色承壓 · 隨上方 1D / 1M / YTD / 1Y 週期聯動",
+    cioTitle: "CIO 買方投研五維量化打分模型（滿分 100 分）",
+    cioSub: "拖動下方權重滑塊或切換場景，即時重算當前 AXA 計劃全量基金評分與 Top 6 核心精選",
+    preBalanced: "⚖️ 攻守均衡",
+    preDefense: "🛡️ 動盪防守（重抗跌/派息）",
+    preGrowth: "🚀 趨勢進攻（重動量/彈性）",
+    wMacro: "① 宏觀順風",
+    wMacroDesc: "近 30D/6M/1Y 真實動量與當前宏觀賽道順風契合度",
+    wSharpe: "② 夏普收益效率",
+    wSharpeDesc: "單位波動率帶來的超額回報（相對無風險利率真算）",
+    wMoat: "③ 資管與賽道護城河",
+    wMoatDesc: "國際一線基金公司品牌、淨值穩定性與運作延續性",
+    wDefense: "④ 下行抗跌與派息",
+    wDefenseDesc: "最大回撤（MDD）控制能力與派息份額現金流保護",
+    wDiversify: "⑤ 跨象限分散度",
+    wDiversifyDesc: "股債/多資產低相關性，避免單一賽道追高套牢",
+    top6Sub: "默認啟用「跨賽道分散約束」，並優先納入已完成真實歷史淨值真算的基金（點擊任意基金可現場拉取歷史淨值並與 Yahoo 大市對比）",
+    chkDivTop6: "跨賽道分散約束（每賽道最多 2 隻）",
+    searchPlaceholder: "搜尋基金代號 / 中英文名 / 基金公司（如 聯博、貝萊德、PIMCO、科技、派息、HKD）...",
+    chkActive: "僅看在售活躍",
+    chkDiv: "僅看派息份額",
+    chkVerified: "僅看已真算歷史",
+    thCode: "代號",
+    thName: "基金名稱 / 管理人",
+    thSector: "賽道 / 特徵",
+    thNav: "最新淨值 / 估值日",
+    th1Y: "近1年 / 波動率 / 回撤",
+    thScore: "五維總分",
+    thAction: "按需深拉 & 官方單張",
+    scoreCap: "綜合得分",
+    divTag: "派息份額",
+    divShort: "派息",
+    lightScreen: "輕索引初篩",
+    clickCompute: "點擊真算",
+    clickComputeLong: "按需點擊真算",
+    statusActive: "在售",
+    statusClosed: "暫停新投",
+    btnDeepChart: "深度走勢 & 真算",
+    btnDeepShort: "深度真算",
+    btnFactsheetShort: "官網單張",
+    btnFactsheet: "📄 查看 AXA 官網官方基金單張 ↗",
+    btnOpenYahoo: "📈 在 Yahoo Finance 查看 ↗",
+    btnPull1Y: "1Y 真算",
+    btnPull2Y: "2Y 真算",
+    benchCompareLabel: "📉 Yahoo Finance 大市對比：",
+    benchNone: "不疊加大市（顯示原始淨值）",
+    alphaLabel: "相對超額 Alpha",
+    kpi30d: "近 30 日",
+    kpi6m: "近 6 個月",
+    kpiYtd: "年初至今 YTD",
+    kpi1y: "近 1 年回報",
+    kpiVol: "年化波動率",
+    kpiMddSharpe: "最大回撤 / 夏普",
+    mkpi1d: "日漲跌",
+    mkpi1m: "近 1 個月",
+    mkpi3m: "近 3 個月",
+    mkpiYtd: "年初至今 YTD",
+    mkpi1y: "近 1 年",
+    mkpiVolMdd: "年化波動 / 最大回撤",
+    ms1y: "近1年",
+    msVol: "年化波動",
+    msMdd: "最大回撤",
+    msSharpe: "夏普",
+    yearlyPerfLabel: "區間歷年表現",
+    tradingDaysUnit: "個交易日真算",
+    loadingHistory: "正在直連 AXA 香港官網拉取真實日頻淨值序列（約 3~6 秒）...",
+    loadingMarketHistory: "正在直連 Yahoo Finance 拉取歷史大市走勢...",
+    offlineNoHist: "當前為離線預覽模式，該基金尚未預熱歷史淨值。<br/>請雙擊項目目錄下的 <b>start.command</b> 啟動本地即時服務，即可現場秒拉 AXA 官網全部 20+ 計劃任意基金的歷史淨值！",
+    offlineNoMarketHist: "當前為離線模式，暫無該週期歷史緩存。請運行 start.command 啟動本地服務即可即時拉取 Yahoo Finance 任意週期歷史走勢。",
+    noEnoughPts: "暫無足夠歷史數據點",
+    copyStudioTitle: "香港安盛投連險 · 客戶高頻發文智庫",
+    copyStudioSub: "自動注入 Yahoo Finance 今日真實大市行情 + 當前選中 AXA 計劃及 Top 精選基金真實淨值數據，內置香港合規聲明",
+    btnRegen: "重新生成",
+    btnCopyText: "一鍵複製全文",
+    chWechat: "💬 微信朋友圈速評",
+    chWechatSub: "克制專業、有記憶點，適合午間或晚間發圈",
+    chWhatsapp: "📱 WhatsApp 客戶跟進",
+    chWhatsappSub: "適合港人/跨境客戶一對一問候與組合檢視邀約",
+    chArticle: "📰 小紅書 / 公眾號深度長文",
+    chArticleSub: "宏觀大市 + AXA 投連險五維篩選邏輯 + 風險教育",
+    chVip: "💎 VIP 持倉檢視私訊",
+    chVipSub: "針對已持有星耀/雋宇II保單客戶的再平衡建議",
+    srcTitle: "AXA 香港官網公開數據接口 & Yahoo Finance 大市架構",
+    srcSub: "零第三方庫依賴 · 純 Python 標準庫直連 · 本地磁盤持久化緩存",
+    btnCheckStatus: "檢測接口狀態",
+    srcCol1: "數據源模塊",
+    srcCol2: "公開接口地址 (Endpoint)",
+    srcCol3: "用途說明",
+    srcCol4: "狀態",
+    cronTitle: "每周一 / 三 / 五 自動同步配置 (macOS)",
+    cronSub: "自動更新 data/snapshot.json 與 web/initial_data.js",
+    btnCopyCmd: "複製命令",
+    inboxTitle: "本地研報與晨星 PDF 投餵箱 (inbox/)",
+    inboxSub: "放入 ~/Documents/AXA-ILAS-Research/inbox/ 的資料將在此顯示",
+    statusConnected: "已連通",
+    statusNeedServer: "需啟動 server.py",
+    updatedLabel: "更新時間",
+    compliance: "【香港投連險合規免責聲明】以上資訊及量化指標僅供內部研究與一般市場資訊參考，並不構成任何投資建議、要約、招攬或保證回報。投資相連壽險計劃（ILAS）由安盛保險（百慕達）有限公司承保，涉及投資風險及費用，投資選擇之價格可升亦可跌，過往表現並非未來業績之指引。作出任何投資決定前，請細閱相關產品小冊子、產品資料概要及投資選擇小冊子，並結合個人風險承受能力審慎評估。",
+    quadMap: {
+      core_alpha: "高夏普核心進攻",
+      defensive_yield: "穩健抗跌防線",
+      high_beta: "高彈性動量",
+      watch: "觀察 / 逆向區"
+    },
+    marketGroups: [
+      { code: "all", label: "全部 12 項大市" },
+      { code: "equity", label: "環球股指" },
+      { code: "rates_vol", label: "利率 & 恐慌" },
+      { code: "comm_fx", label: "黃金 / 原油 / 匯率" }
+    ],
+    sourceRows: [
+      ["AXA 計劃目錄", "https://www.axa.com.hk/fund-prices/getCategoryList", "獲取 AXA 香港全部 20+ 個投連險計劃編碼與三語名稱"],
+      ["AXA 最新淨值表", "https://www.axa.com.hk/fund-prices/getLatestFundPrice?planName=RP6W", "按計劃拉取全部 150~196 隻基金最新 NAV / 買入賣出價 / 估值日"],
+      ["AXA 日頻歷史淨值", "https://www.axa.com.hk/fund-prices/getHistoricalFundPrice", "按需拉取任意基金真實日頻歷史價格，用於真算波動率、夏普與最大回撤"],
+      ["AXA 基金檔案與單張", "https://www.axa.com.hk/fund-prices/getFundList & getFundInfoList", "獲取在售活躍狀態、派息標誌、成立日與官方中英文基金單張直達連結"],
+      ["Yahoo Finance 環球大市", "https://query1.finance.yahoo.com/v8/finance/chart/ (+ query2 備援)", "直連拉取標普 500、納指 100、道指、恆指、上證、日經、歐股、10Y 美債、VIX、黃金、原油、USD/HKD 及歷史走勢與 Alpha 對比"]
+    ],
+    toastNoSnap: "未找到快照數據，請先運行 python3 server.py 或 scripts/sync_axa_cache.py",
+    toastCopied: "已複製全文（含香港合規免責聲明）",
+    toastCronCopied: "已複製同步與定時任務命令",
+    toastOfflineRefresh: "當前為離線快照模式；雙擊 start.command 啟動本地服務即可一鍵即時刷新",
+    toastRefreshingAll: "正在即時直連 AXA 官網 & Yahoo Finance 刷新數據...",
+    toastRefreshingMarket: "正在直連 Yahoo Finance 刷新環球大市...",
+    toastMarketRefreshed: "Yahoo Finance 環球大市已更新",
+    toastPlanOffline: "該計劃未預熱，請運行 start.command 啟動即時服務以拉取全部 20+ 計劃",
+    toastOfflineHistHint: "離線模式展示已預熱 1Y 歷史；啟動 start.command 可即時拉取任意基金多年淨值",
+    toastOfflineStatus: "離線快照模式：雙擊 start.command 啟動本地服務即可開啟全部即時接口"
+  },
+
+  en: {
+    htmlLang: "en",
+    pageTitle: "David Zhang | AXA HK ILAS Quantitative Research Desk",
+    brandPerson: "David Zhang",
+    brandPractice: "AXA ILAS Research",
+    appTitle: "David Zhang | AXA ILAS Research",
+    appSub: "Direct AXA HK Public Fund Feeds × Live Yahoo Finance Markets × CIO 5D Quant Engine × HK-Compliant Client Studio",
+    footerCredit: "David Zhang · Independent Quantitative Research & HK ILAS Analytics Desk (For research only; not investment advice or solicitation)",
+    footerPersonalSite: "🌐 Visit David Zhang's Personal Website ↗",
+    btnRefresh: "↻ Refresh Live Data",
+    btnRefreshMarket: "↻ Refresh Yahoo Markets",
+    btnBackHome: "← David Zhang Home",
+    tabSourcesPublic: "Data & Methodology",
+    connPublic: "Verified Public Snapshot",
+    yahooPublicPill: "Yahoo Finance Global Markets (Click any card for 1M–1Y interactive chart)",
+    statusSnapshot: "Synced",
+    methodTitle: "Quantitative Metrics & 5D Scoring Methodology",
+    methodSub: "Computed directly from public AXA HK daily NAV series and Yahoo Finance global benchmarks",
+    publicNoHist: "Daily NAV history is not pre-cached in this static demo for this niche option (latest official NAV is shown above).<br/>Click the button below to view the <b>official AXA HK Factsheet PDF</b>, or explore any ✓ verified flagship fund for interactive 1Y NAV & Yahoo Finance Alpha overlays.",
+    heroTitle: "AXA HK 20+ ILAS Plans Direct Feed × Yahoo Finance Markets × CIO Quant Workbench",
+    heroDesc: "Connects directly to AXA Hong Kong's public fund-price endpoints (getLatestFundPrice + getHistoricalFundPrice) and live Yahoo Finance global market indices. Pull real daily NAV history on demand, benchmark any fund against Yahoo Finance indices for Alpha, compute true volatility / Sharpe / max drawdown, and generate trilingual (SC / TC / EN) HK-compliant client notes.",
+    verifyTitle: "AXA HK Public API Verification",
+    planPolaris: "Polaris",
+    planPulsar2: "Pulsar II",
+    planOrion2: "Orion II",
+    planSig3: "Signature III",
+    totalPlans: "AXA Plans Covered",
+    dataSyncTime: "Last Synced",
+    unitFund: "funds",
+    unitPlan: "plans",
+    tabMarket: "Yahoo Global Markets",
+    tabFunds: "AXA Fund Explorer & 5D Quant",
+    tabCopy: "Client Copywriting Studio",
+    tabSources: "Data Sources, Cron & Inbox",
+    connLive: "Live Local Server Connected",
+    connOffline: "Offline Snapshot Mode (Run start.command for Live Feeds)",
+    yahooLivePill: "Yahoo Finance Live Markets (Click any card for interactive chart)",
+    yahooOfflinePill: "Yahoo Finance Snapshot (Start server.py for live refresh)",
+    macroPulseTitle: "Daily Global Market Pulse (Auto-Generated from Live Yahoo Finance Closes)",
+    assetStrengthTitle: "Global Asset Class Performance Comparison",
+    assetStrengthSub: "Green = Outperforming · Red = Underperforming · Synced with 1D / 1M / YTD / 1Y selector",
+    cioTitle: "CIO Buy-Side 5D Quantitative Scoring Model (Out of 100)",
+    cioSub: "Adjust factor weights or switch regime presets to recalculate full-plan scores and Top 6 core picks in real time",
+    preBalanced: "⚖️ Core Balanced",
+    preDefense: "🛡️ Defensive / Income",
+    preGrowth: "🚀 Momentum / Growth",
+    wMacro: "① Macro Tailwind",
+    wMacroDesc: "Realized 30D/6M/1Y momentum and alignment with macro regime",
+    wSharpe: "② Sharpe Efficiency",
+    wSharpeDesc: "Excess return per unit of annualized volatility vs. risk-free rate",
+    wMoat: "③ Manager & Moat",
+    wMoatDesc: "Top-tier global asset manager pedigree, stability, and track record",
+    wDefense: "④ Downside & Yield",
+    wDefenseDesc: "Maximum drawdown (MDD) resilience and dividend share-class cashflow",
+    wDiversify: "⑤ Cross-Asset Diversification",
+    wDiversifyDesc: "Low cross-quadrant correlation to prevent single-sector crowding",
+    top6Sub: "Cross-sector diversification cap enabled by default, prioritizing funds with verified daily NAV history (click any fund to pull history & compare vs. Yahoo Finance benchmarks)",
+    chkDivTop6: "Sector Diversity Cap (Max 2 per Sector)",
+    searchPlaceholder: "Search code, fund name, manager, sector, currency (e.g. BlackRock, PIMCO, Tech, Dis, USD)...",
+    chkActive: "Active Only",
+    chkDiv: "Dividend Classes Only",
+    chkVerified: "Verified History Only",
+    thCode: "Code",
+    thName: "Fund Name / Manager",
+    thSector: "Sector / Tags",
+    thNav: "Latest NAV / Date",
+    th1Y: "1Y / Ann. Vol / MDD",
+    thScore: "5D Score",
+    thAction: "Deep Quant & Factsheet",
+    scoreCap: "5D Score",
+    divTag: "Dividend",
+    divShort: "Div",
+    lightScreen: "Light Index",
+    clickCompute: "Run Quant",
+    clickComputeLong: "Click to compute",
+    statusActive: "Active",
+    statusClosed: "Closed",
+    btnDeepChart: "Deep Chart & Quant",
+    btnDeepShort: "Deep Quant",
+    btnFactsheetShort: "Factsheet",
+    btnFactsheet: "📄 View Official AXA Factsheet ↗",
+    btnOpenYahoo: "📈 View on Yahoo Finance ↗",
+    btnPull1Y: "1Y Quant",
+    btnPull2Y: "2Y Quant",
+    benchCompareLabel: "📉 Yahoo Finance Benchmark Overlay:",
+    benchNone: "None (Raw Fund NAV)",
+    alphaLabel: "Relative Alpha",
+    kpi30d: "30-Day Return",
+    kpi6m: "6-Month Return",
+    kpiYtd: "YTD Return",
+    kpi1y: "1-Year Return",
+    kpiVol: "Ann. Volatility",
+    kpiMddSharpe: "Max DD / Sharpe",
+    mkpi1d: "1-Day Chg",
+    mkpi1m: "1-Month",
+    mkpi3m: "3-Month",
+    mkpiYtd: "YTD",
+    mkpi1y: "1-Year",
+    mkpiVolMdd: "Ann. Vol / Max DD",
+    ms1y: "1Y Ret",
+    msVol: "Ann. Vol",
+    msMdd: "Max DD",
+    msSharpe: "Sharpe",
+    yearlyPerfLabel: "Calendar Year Returns",
+    tradingDaysUnit: "trading days verified",
+    loadingHistory: "Fetching live daily NAV series from AXA Hong Kong (3–6s)...",
+    loadingMarketHistory: "Fetching live historical market chart from Yahoo Finance...",
+    offlineNoHist: "Offline preview mode: historical NAV has not been pre-warmed for this fund.<br/>Double-click <b>start.command</b> to run the local live server and fetch daily NAV history for any fund across all 20+ AXA plans.",
+    offlineNoMarketHist: "Offline mode: historical series for this range is not cached locally. Run start.command to fetch live Yahoo Finance charts across all ranges.",
+    noEnoughPts: "Insufficient historical data points",
+    copyStudioTitle: "AXA HK ILAS · Client Copywriting Studio",
+    copyStudioSub: "Auto-injects live Yahoo Finance market closes, active AXA plan, and Top 3 quant-screened funds with HK-compliant ILAS disclosures",
+    btnRegen: "Regenerate",
+    btnCopyText: "Copy Full Draft",
+    chWechat: "💬 Social / LinkedIn / Moments Brief",
+    chWechatSub: "Concise, institutional-tone daily market & ILAS note",
+    chWhatsapp: "📱 WhatsApp Client Check-In",
+    chWhatsappSub: "Warm 1-on-1 message for HK & cross-border portfolio reviews",
+    chArticle: "📰 Deep-Dive Research Note / Blog",
+    chArticleSub: "Macro backdrop + 5D ILAS fund selection discipline + risk framing",
+    chVip: "💎 VIP Policy Rebalancing Note",
+    chVipSub: "Tailored check-in for Polaris / Pulsar II policyholders",
+    srcTitle: "AXA HK Public Endpoints & Yahoo Finance Market Architecture",
+    srcSub: "Zero third-party dependencies · Pure Python stdlib · Persistent local disk cache",
+    btnCheckStatus: "Check Endpoints",
+    srcCol1: "Data Module",
+    srcCol2: "Public Endpoint",
+    srcCol3: "Purpose",
+    srcCol4: "Status",
+    cronTitle: "Automated Mon / Wed / Fri Sync Setup (macOS)",
+    cronSub: "Automatically updates data/snapshot.json and web/initial_data.js",
+    btnCopyCmd: "Copy Commands",
+    inboxTitle: "Local Research & Morningstar PDF Inbox (inbox/)",
+    inboxSub: "Files placed in ~/Documents/AXA-ILAS-Research/inbox/ will appear here",
+    statusConnected: "Connected",
+    statusNeedServer: "Start server.py",
+    updatedLabel: "Updated",
+    compliance: "[Hong Kong ILAS Regulatory Disclaimer] The above market commentary and quantitative metrics are provided strictly for internal research and general information purposes only, and do not constitute investment advice, an offer, solicitation, or guarantee of returns. Investment-Linked Assurance Schemes (ILAS) are underwritten by AXA China Region Insurance Company (Bermuda) Limited and involve investment risks, fees, and charges. Prices of investment options may go down as well as up, and past performance is not indicative of future performance. Before making any investment decision, please read the Principal Brochure, Product Key Facts Statement, and Investment Options Leaflet carefully and assess your personal risk tolerance.",
+    quadMap: {
+      core_alpha: "Core Alpha",
+      defensive_yield: "Defensive Yield",
+      high_beta: "High-Beta Momentum",
+      watch: "Watch / Contrarian"
+    },
+    marketGroups: [
+      { code: "all", label: "All 12 Benchmarks" },
+      { code: "equity", label: "Global Equities" },
+      { code: "rates_vol", label: "Rates & Volatility" },
+      { code: "comm_fx", label: "Gold / Oil / FX" }
+    ],
+    sourceRows: [
+      ["AXA Plan Directory", "https://www.axa.com.hk/fund-prices/getCategoryList", "Fetches all 20+ AXA HK ILAS plan codes and multilingual names"],
+      ["AXA Latest NAV Table", "https://www.axa.com.hk/fund-prices/getLatestFundPrice?planName=RP6W", "Fetches latest NAV, bid/offer prices, and valuation date for 150–196 funds per plan"],
+      ["AXA Daily NAV History", "https://www.axa.com.hk/fund-prices/getHistoricalFundPrice", "On-demand daily historical NAV series for true volatility, Sharpe, and MDD calculation"],
+      ["AXA Fund Metadata & PDFs", "https://www.axa.com.hk/fund-prices/getFundList & getFundInfoList", "Fetches active status, dividend flags, inception dates, and official EN/TC factsheet links"],
+      ["Yahoo Finance Live Markets", "https://query1.finance.yahoo.com/v8/finance/chart/ (+ query2 failover)", "Live quotes, sparklines, multi-horizon returns & Alpha overlays for S&P 500, Nasdaq 100, Dow, HSI, SSE, Nikkei, Euro Stoxx 50, US 10Y, VIX, Gold, Brent, USD/HKD"]
+    ],
+    toastNoSnap: "No snapshot found. Please run python3 server.py or scripts/sync_axa_cache.py first.",
+    toastCopied: "Copied full text (with HK ILAS disclaimer)",
+    toastCronCopied: "Copied sync & crontab commands",
+    toastOfflineRefresh: "Offline snapshot mode: double-click start.command to enable live one-click refresh",
+    toastRefreshingAll: "Refreshing live data from AXA HK & Yahoo Finance...",
+    toastRefreshingMarket: "Fetching live global market quotes from Yahoo Finance...",
+    toastMarketRefreshed: "Yahoo Finance global market quotes updated",
+    toastPlanOffline: "This plan is not pre-warmed. Run start.command to fetch all 20+ AXA plans live.",
+    toastOfflineHistHint: "Offline mode shows pre-warmed 1Y history; start start.command to pull multi-year live history",
+    toastOfflineStatus: "Offline snapshot mode: run start.command to enable all live endpoints"
+  }
+};
+
+const SECTORS = [
+  { code: "all", sc: "全部赛道", tc: "全部賽道", en: "All Sectors" },
+  { code: "tech", sc: "科技 / 主题成长", tc: "科技 / 主題成長", en: "Tech / Growth" },
+  { code: "us_eq", sc: "美股核心", tc: "美股核心", en: "US Core Equity" },
+  { code: "global_eq", sc: "环球股票", tc: "環球股票", en: "Global Equity" },
+  { code: "apac_em", sc: "亚太 / 大中华", tc: "亞太 / 大中華", en: "APAC / China / EM" },
+  { code: "europe", sc: "欧洲股票", tc: "歐洲股票", en: "Europe Equity" },
+  { code: "bond", sc: "美元债 / 派息", tc: "美元債 / 派息", en: "USD Bonds / Income" },
+  { code: "multi", sc: "多元平衡", tc: "多元平衡", en: "Multi-Asset" },
+  { code: "real_assets", sc: "黄金 / 资源", tc: "黃金 / 資源", en: "Gold / Real Assets" },
+  { code: "cash", sc: "货币 / 防守", tc: "貨幣 / 防守", en: "Cash / Defensive" }
+];
+
+const BENCHMARKS = [
+  { symbol: "^GSPC", sc: "标普 500 (^GSPC)", tc: "標普 500 (^GSPC)", en: "S&P 500 (^GSPC)" },
+  { symbol: "^NDX", sc: "纳斯达克 100 (^NDX)", tc: "納斯達克 100 (^NDX)", en: "Nasdaq 100 (^NDX)" },
+  { symbol: "^HSI", sc: "恒生指数 (^HSI)", tc: "恆生指數 (^HSI)", en: "Hang Seng Index (^HSI)" },
+  { symbol: "000001.SS", sc: "上证综指 (000001.SS)", tc: "上證綜指 (000001.SS)", en: "SSE Composite (000001.SS)" },
+  { symbol: "^N225", sc: "日经 225 (^N225)", tc: "日經 225 (^N225)", en: "Nikkei 225 (^N225)" },
+  { symbol: "^STOXX50E", sc: "欧洲斯托克 50 (^STOXX50E)", tc: "歐洲斯托克 50 (^STOXX50E)", en: "Euro Stoxx 50 (^STOXX50E)" },
+  { symbol: "URTH", sc: "MSCI 全球指数 ETF (URTH)", tc: "MSCI 環球指數 ETF (URTH)", en: "MSCI World ETF (URTH)" },
+  { symbol: "GC=F", sc: "现货黄金 (GC=F)", tc: "現貨黃金 (GC=F)", en: "Spot Gold (GC=F)" }
+];
+
+const SECTOR_EN_FALLBACK = Object.fromEntries(SECTORS.map(s => [s.code, s.en]));
+
+const _urlLang = new URLSearchParams(window.location.search).get("lang");
+const state = {
+  lang: (["sc", "tc", "en"].includes(_urlLang) ? _urlLang : localStorage.getItem("axa_ilas_lang")) || "sc",
+  liveServer: false,
+  publicMode: false,
+  currentPlan: "RP6W",
+  sectorFilter: "all",
+  marketGroup: "all",
+  marketHorizon: "1d",
+  channel: "wechat",
+  weights: { macro: 22, sharpe: 22, moat: 18, defense: 24, diversify: 14 },
+  plans: [],
+  plansFunds: {},
+  histories: {},
+  market: { items: [], fetched_iso: "--" },
+  marketHistories: {},
+  verification: {},
+  generatedAt: "--",
+  modalFund: null,
+  modalBenchmark: "",
+  marketModalItem: null,
+  marketModalRange: "1y",
+  statusInfo: null
+};
+
+if (!["sc", "tc", "en"].includes(state.lang)) state.lang = "sc";
+
+const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.sc[k] || k;
+const pick = (obj) => obj[state.lang] ?? obj.sc ?? obj.en ?? "";
+
+function getPlanName(p) {
+  if (!p) return "";
+  if (state.lang === "en") return p.name_en || p.name_tc || p.plan_id;
+  if (state.lang === "sc") return p.name_sc || p.name_tc || p.name_en || p.plan_id;
+  return p.name_tc || p.name_en || p.plan_id;
+}
+
+function getFundPrimaryName(f) {
+  if (!f) return "";
+  if (state.lang === "en") return f.name_en || f.name_tc || f.fund_id;
+  return f.name_tc || f.name_en || f.fund_id;
+}
+
+function getManagerName(f) {
+  if (!f) return "";
+  if (state.lang === "en") return f.manager_en || (f.manager || "").replace(/\s*\([^)]*\)\s*$/, "") || "Global Manager";
+  if (state.lang === "tc") return f.manager_tc || f.manager || "";
+  return f.manager_sc || f.manager || "";
+}
+
+function getSectorName(f) {
+  if (!f) return "";
+  if (state.lang === "en") return f.sector_en || SECTOR_EN_FALLBACK[f.sector_code] || "Global Equity";
+  if (state.lang === "tc") return f.sector_tc || f.sector_sc || "";
+  return f.sector_sc || f.sector_tc || "";
+}
+
+function getDocUrl(f) {
+  if (!f) return "";
+  if (state.lang === "en") return f.doc_en || f.doc_tc || "";
+  return f.doc_tc || f.doc_en || "";
+}
+
+function getTickerName(item) {
+  if (!item) return "";
+  if (state.lang === "en") return item.name_en || item.symbol;
+  if (state.lang === "tc") return item.name_tc || item.name_en || item.symbol;
+  return item.name_sc || item.name_tc || item.name_en || item.symbol;
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+function fmtPct(v, showPlus = true) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return "--";
+  const num = Number(v);
+  const sign = showPlus && num > 0 ? "+" : "";
+  return `${sign}${num.toFixed(2)}%`;
+}
+
+function fmtNum(v, digits = 2) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return "--";
+  return Number(v).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+
+function escHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+}
+
+async function initApp() {
+  let data = null;
+  if (window.location.protocol.startsWith("http")) {
+    try {
+      const r = await fetch("/api/bootstrap");
+      if (r.ok) {
+        data = await r.json();
+        state.liveServer = true;
+      }
+    } catch (e) {
+      console.warn("Local API unavailable, fallback to offline snapshot.", e);
+    }
+  }
+  if (!data && window.__AXA_INITIAL_DATA__) {
+    data = window.__AXA_INITIAL_DATA__;
+    state.liveServer = false;
+  }
+
+  if (!data) {
+    showToast(t("toastNoSnap"));
+    return;
+  }
+
+  state.plans = data.plans || [];
+  state.plansFunds = data.plans_funds || {};
+  state.histories = data.histories || {};
+  state.market = data.market || { items: [] };
+  state.marketHistories = data.market_histories || {};
+  state.verification = data.verification || {};
+  state.generatedAt = data.generated_at || "--";
+  state.currentPlan = data.default_plan || "RP6W";
+
+  const forcedPublic = new URLSearchParams(window.location.search).get("mode") === "public";
+  state.publicMode = forcedPublic || (!state.liveServer && window.location.protocol.startsWith("http"));
+  applyModeLayout();
+
+  setLang(state.lang, true);
+  if (state.liveServer && !forcedPublic) {
+    checkServerStatus(true);
+    // Proactively pull live Yahoo Finance quotes in background so Tab 1 is always fresh
+    refreshMarketLive(true);
+  }
+}
+
+function applyModeLayout() {
+  const pub = state.publicMode;
+  const setDisp = (id, show, disp = "") => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = show ? disp : "none";
+  };
+  setDisp("btnRefresh", !pub);
+  setDisp("btnBackHome", pub, "inline-flex");
+  setDisp("btnRefreshMarket", !pub);
+  setDisp("navTabCopy", !pub);
+  setDisp("btnCheckStatus", !pub);
+  setDisp("localAdminGrid", !pub);
+  setDisp("publicMethodCard", pub, "block");
+  setDisp("btnPull2Y", !pub);
+  const btn2y = document.querySelector('#mRangeSeg button[data-range="2y"]');
+  if (btn2y) btn2y.style.display = pub ? "none" : "";
+}
+
+function updateConnPill() {
+  const pill = document.getElementById("connPill");
+  const text = document.getElementById("connText");
+  if (state.liveServer && !state.publicMode) {
+    pill.className = "pill live";
+    text.textContent = t("connLive");
+  } else if (state.publicMode) {
+    pill.className = "pill live";
+    text.textContent = `${t("connPublic")} · ${(state.generatedAt || "").slice(5, 10)}`;
+  } else {
+    pill.className = "pill offline";
+    text.textContent = t("connOffline");
+  }
+}
+
+function populatePlanSelect() {
+  const sel = document.getElementById("planSelect");
+  sel.innerHTML = "";
+  state.plans.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p.plan_id;
+    const cnt = state.plansFunds[p.plan_id] ? state.plansFunds[p.plan_id].length : (p.fund_count || "");
+    const cntStr = cnt ? ` (${cnt}${state.lang === "en" ? " " : ""}${t("unitFund")})` : "";
+    opt.textContent = `${getPlanName(p)} · ${p.plan_id}${cntStr}`;
+    if (p.plan_id === state.currentPlan) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+function populateBenchSelect() {
+  const sel = document.getElementById("benchSelect");
+  if (!sel) return;
+  const prev = state.modalBenchmark || "";
+  sel.innerHTML = `<option value="">${escHtml(t("benchNone"))}</option>` +
+    BENCHMARKS.map(b => `<option value="${b.symbol}">${escHtml(b[state.lang] || b.en)}</option>`).join("");
+  sel.value = prev;
+}
+
+function renderVerifyBox() {
+  const v = state.verification || {};
+  const u = t("unitFund");
+  const sep = state.lang === "en" ? " " : " ";
+  document.getElementById("vPolaris").textContent = (v.polaris_count || (state.plansFunds.RP6W || []).length || "--") + sep + u;
+  document.getElementById("vPulsar2").textContent = (v.pulsar2_count || (state.plansFunds.PU2W || []).length || "--") + sep + u;
+  document.getElementById("vOrion2").textContent = (v.orion2_count || (state.plansFunds.OR2W || []).length || "--") + sep + u;
+  document.getElementById("vSig3").textContent = (v.signature3_count || (state.plansFunds.RP3W || []).length || "--") + sep + u;
+  document.getElementById("vTotalPlans").textContent = `${state.plans.length} ${t("unitPlan")}`;
+  document.getElementById("vSyncTime").textContent = (state.generatedAt || "--").slice(5, 16);
+}
+
+function setLang(lang, isInit = false) {
+  if (!I18N[lang]) lang = "sc";
+  state.lang = lang;
+  try { localStorage.setItem("axa_ilas_lang", lang); } catch (_) {}
+
+  document.documentElement.lang = t("htmlLang");
+  document.title = t("pageTitle");
+  document.getElementById("btnLangSC").classList.toggle("active", lang === "sc");
+  document.getElementById("btnLangTC").classList.toggle("active", lang === "tc");
+  document.getElementById("btnLangEN").classList.toggle("active", lang === "en");
+
+  applyI18n();
+  updateConnPill();
+  populatePlanSelect();
+  populateBenchSelect();
+  renderVerifyBox();
+  renderMarketGroupChips();
+  renderMarket();
+  renderSectorChips();
+  renderFundsView();
+  regenerateCopy();
+  renderSourcesTab();
+
+  // Re-render open modals in the newly selected language
+  if (!isInit && document.getElementById("fundModal").classList.contains("open") && state.modalFund) {
+    const key = `${state.currentPlan}:${state.modalFund.fund_id}`;
+    renderModalSkeleton(state.modalFund);
+    if (state.histories[key]) renderModalHistory(state.modalFund, state.histories[key]);
+  }
+  if (!isInit && document.getElementById("marketModal").classList.contains("open") && state.marketModalItem) {
+    const mKey = `${state.marketModalItem.symbol}:${state.marketModalRange}`;
+    if (state.marketHistories[mKey]) renderMarketModalData(state.marketModalItem, state.marketHistories[mKey]);
+  }
+}
+
+function applyI18n() {
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+  });
+  const searchEl = document.getElementById("searchInput");
+  if (searchEl) searchEl.placeholder = t("searchPlaceholder");
+  const srcTabLbl = document.getElementById("tabSourcesLabel");
+  if (srcTabLbl && state.publicMode) srcTabLbl.textContent = t("tabSourcesPublic");
+  document.getElementById("complianceBox").textContent = t("compliance");
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
+  document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === `tab-${tabId}`));
+}
+
+async function onPlanChange(planId) {
+  state.currentPlan = planId;
+  if (!state.plansFunds[planId]) {
+    if (!state.liveServer || state.publicMode) {
+      showToast(state.publicMode ? pick({
+        sc: "在线展示版已预载 6 大主流旗舰计划（星耀、隽宇 II、盛域 II、盛名 III、骏岭、骏富），请优先切换这 6 个计划浏览。",
+        tc: "在線展示版已預載 6 大主流旗艦計劃（星耀、雋宇 II、盛域 II、盛名 III、駿嶺、駿富），請優先切換這 6 個計劃瀏覽。",
+        en: "The public showcase pre-loads all 6 flagship plans (Polaris, Pulsar II, Orion II, Signature III, Apex, Apex Select)."
+      }) : t("toastPlanOffline"));
+      return;
+    }
+    showToast(pick({
+      sc: `正在直连 AXA 官网拉取 ${planId} 全量基金...`,
+      tc: `正在直連 AXA 官網拉取 ${planId} 全量基金...`,
+      en: `Fetching live fund universe for ${planId} from AXA HK...`
+    }));
+    try {
+      const r = await fetch(`/api/funds?plan=${encodeURIComponent(planId)}`);
+      const j = await r.json();
+      if (j.ok) {
+        state.plansFunds[planId] = j.funds;
+        populatePlanSelect();
+        showToast(pick({
+          sc: `已拉取 ${planId}：${j.count} 只真实基金`,
+          tc: `已拉取 ${planId}：${j.count} 隻真實基金`,
+          en: `Loaded ${planId}: ${j.count} live AXA funds`
+        }));
+      } else {
+        showToast(pick({ sc: "拉取失败：", tc: "拉取失敗：", en: "Fetch failed: " }) + j.error);
+      }
+    } catch (e) {
+      showToast(pick({ sc: "请求异常：", tc: "請求異常：", en: "Request error: " }) + e.message);
+    }
+  }
+  renderFundsView();
+  regenerateCopy();
+}
+
+async function refreshAllLive() {
+  if (!state.liveServer) {
+    showToast(t("toastOfflineRefresh"));
+    return;
+  }
+  const btn = document.getElementById("btnRefresh");
+  btn.disabled = true;
+  showToast(t("toastRefreshingAll"));
+  try {
+    const r = await fetch("/api/refresh", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ plan: state.currentPlan })
+    });
+    const j = await r.json();
+    if (j.ok) {
+      state.plansFunds[state.currentPlan] = j.funds;
+      state.market = j.market;
+      state.generatedAt = j.refreshed_at;
+      renderVerifyBox();
+      renderMarket();
+      renderFundsView();
+      regenerateCopy();
+      showToast(pick({
+        sc: `实时刷新完成 (${j.refreshed_at}) · ${j.funds_count} 只基金`,
+        tc: `即時刷新完成 (${j.refreshed_at}) · ${j.funds_count} 隻基金`,
+        en: `Live refresh complete (${j.refreshed_at}) · ${j.funds_count} funds`
+      }));
+    } else {
+      showToast(pick({ sc: "刷新失败：", tc: "刷新失敗：", en: "Refresh failed: " }) + j.error);
+    }
+  } catch (e) {
+    showToast(pick({ sc: "刷新异常：", tc: "刷新異常：", en: "Refresh error: " }) + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function refreshMarketLive(silent = false) {
+  if (!state.liveServer) {
+    if (!silent) showToast(t("toastOfflineRefresh"));
+    return;
+  }
+  const btn = document.getElementById("btnRefreshMarket");
+  if (btn) btn.disabled = true;
+  if (!silent) showToast(t("toastRefreshingMarket"));
+  try {
+    const r = await fetch(`/api/market?force=${silent ? "0" : "1"}`);
+    const j = await r.json();
+    if (j.ok && Array.isArray(j.items) && j.items.length) {
+      state.market = j;
+      renderMarket();
+      regenerateCopy();
+      renderSourcesTab();
+      if (!silent) showToast(`${t("toastMarketRefreshed")} (${j.fetched_iso})`);
+    } else if (!silent) {
+      showToast(pick({ sc: "Yahoo 刷新失败：", tc: "Yahoo 刷新失敗：", en: "Yahoo refresh failed: " }) + (j.error || "Unknown"));
+    }
+  } catch (e) {
+    if (!silent) showToast(pick({ sc: "Yahoo 请求异常：", tc: "Yahoo 請求異常：", en: "Yahoo request error: " }) + e.message);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+/* ---------------- TAB 1: YAHOO FINANCE GLOBAL MARKETS ---------------- */
+function renderMarketGroupChips() {
+  const wrap = document.getElementById("marketGroupChips");
+  if (!wrap) return;
+  const groups = I18N[state.lang].marketGroups;
+  wrap.innerHTML = groups.map(g => `
+    <button class="chip ${state.marketGroup === g.code ? "active" : ""}" onclick="setMarketGroup('${g.code}')">${escHtml(g.label)}</button>
+  `).join("");
+}
+
+function setMarketGroup(code) {
+  state.marketGroup = code;
+  renderMarketGroupChips();
+  renderMarket();
+}
+
+function setMarketHorizon(h) {
+  state.marketHorizon = h;
+  ["1d", "1m", "ytd", "1y"].forEach(k => {
+    const id = "btnHorizon" + (k === "1d" ? "1d" : k === "1m" ? "1m" : k === "ytd" ? "Ytd" : "1y");
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("active", k === h);
+  });
+  renderMarket();
+}
+
+function getHorizonMetric(item, horizon) {
+  if (horizon === "1m") return item.ret_1m ?? item.chg_pct ?? 0;
+  if (horizon === "ytd") return item.ret_ytd ?? item.chg_pct ?? 0;
+  if (horizon === "1y") return item.ret_1y ?? item.chg_pct ?? 0;
+  return item.chg_pct ?? 0;
+}
+
+function buildSparklineSvg(points) {
+  if (!Array.isArray(points) || points.length < 2) return "";
+  const W = 82, H = 28, pad = 2;
+  const min = Math.min(...points), max = Math.max(...points);
+  const span = Math.max(1e-6, max - min);
+  const coords = points.map((v, i) => {
+    const x = pad + (i / (points.length - 1)) * (W - pad * 2);
+    const y = pad + (1 - (v - min) / span) * (H - pad * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
+  const up = points[points.length - 1] >= points[0];
+  const color = up ? "#22c55e" : "#f43f5e";
+  return `<svg class="m-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${coords}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+function renderMarket() {
+  const allItems = (state.market && state.market.items) || [];
+  const items = allItems.filter(item => {
+    if (state.marketGroup === "all") return true;
+    if (state.marketGroup === "equity") return item.group === "equity";
+    if (state.marketGroup === "rates_vol") return item.group === "rates" || item.group === "volatility";
+    if (state.marketGroup === "comm_fx") return item.group === "commodity" || item.group === "fx";
+    return true;
+  });
+
+  const yfPill = document.getElementById("yahooStatusPill");
+  const yfText = document.getElementById("yahooStatusText");
+  const anyLive = allItems.some(x => x.live);
+  if (yfPill && yfText) {
+    if (state.liveServer && anyLive && !state.publicMode) {
+      yfPill.className = "pill live";
+      yfText.textContent = t("yahooLivePill");
+    } else if (state.publicMode) {
+      yfPill.className = "pill live";
+      yfText.textContent = t("yahooPublicPill");
+    } else {
+      yfPill.className = "pill offline";
+      yfText.textContent = t("yahooOfflinePill");
+    }
+  }
+
+  const grid = document.getElementById("marketGrid");
+  grid.innerHTML = "";
+  const h = state.marketHorizon;
+  const hTag = h.toUpperCase();
+
+  items.forEach(item => {
+    const name = getTickerName(item);
+    const val = getHorizonMetric(item, h);
+    const isUp = val > 0;
+    const isDown = val < 0;
+    const badgeCls = isUp ? "badge-up" : (isDown ? "badge-down" : "badge-flat");
+    let chgText = fmtPct(val);
+    if (h === "1d" && item.id === "us10y" && item.chg_bps !== null && item.chg_bps !== undefined) {
+      chgText = `${item.chg_bps > 0 ? "+" : ""}${item.chg_bps} bps`;
+    } else if (h !== "1d") {
+      chgText = `${hTag} ${fmtPct(val)}`;
+    }
+    const secMetric = h === "1d"
+      ? (item.ret_ytd !== null && item.ret_ytd !== undefined ? `YTD ${fmtPct(item.ret_ytd)}` : "")
+      : `1D ${fmtPct(item.chg_pct)}`;
+
+    const digits = item.id === "usdhkd" ? 4 : 2;
+    const priceStr = item.price !== null && item.price !== undefined ? `${fmtNum(item.price, digits)}${item.unit || ""}` : "--";
+    const yfUrl = item.yahoo_url || `https://finance.yahoo.com/quote/${encodeURIComponent(item.symbol)}`;
+
+    const div = document.createElement("div");
+    div.className = "m-card";
+    div.onclick = () => openMarketModal(item.symbol);
+    div.innerHTML = `
+      <div class="m-top">
+        <span class="m-name" title="${escHtml(name)}">${escHtml(name)}</span>
+        <span class="m-sym mono">${escHtml(item.symbol)}</span>
+      </div>
+      <div class="m-mid">
+        <div class="m-price mono">${priceStr}</div>
+        ${buildSparklineSvg(item.sparkline)}
+      </div>
+      <div class="m-foot">
+        <div class="m-foot-left">
+          <span class="${badgeCls} mono">${chgText}</span>
+          ${secMetric ? `<span class="m-sub-pill mono">${secMetric}</span>` : ""}
+        </div>
+        <div style="display:flex; align-items:center; gap:4px;">
+          <span class="muted mono">${item.trade_date ? item.trade_date.slice(5) : "--"}</span>
+          <a class="m-yf-link" href="${yfUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Yahoo Finance">↗</a>
+        </div>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+
+  document.getElementById("marketSourceMeta").textContent =
+    `${state.market.source || "Yahoo Finance"} · ${t("updatedLabel")}: ${state.market.fetched_iso || state.generatedAt}`;
+
+  // Dynamic Macro Commentary in 3 languages
+  const byId = Object.fromEntries(allItems.map(x => [x.id, x]));
+  const sp = byId.sp500, ndx = byId.ndx, hsi = byId.hsi, ssec = byId.ssec, tn = byId.us10y, vix = byId.vix, gold = byId.gold, oil = byId.brent;
+  const lines = [];
+  if (sp && ndx) {
+    const techLead = (ndx.chg_pct ?? 0) >= (sp.chg_pct ?? 0);
+    const tone = techLead
+      ? pick({ sc: "科技成长领跑美股大盘", tc: "科技成長領跑美股大市", en: "tech and growth are leading US equities" })
+      : pick({ sc: "大盘价值风格相对占优", tc: "大市價值風格相對佔優", en: "broad value/defensive sectors are relatively firmer" });
+    lines.push(pick({
+      sc: `• <strong>美股风向</strong>：标普 500 报 <span class="mono">${fmtNum(sp.price)}</span>（1D ${fmtPct(sp.chg_pct)} / YTD ${fmtPct(sp.ret_ytd)}），纳指 100 报 <span class="mono">${fmtNum(ndx.price)}</span>（1D ${fmtPct(ndx.chg_pct)} / YTD ${fmtPct(ndx.ret_ytd)}），${tone}。投连险进攻仓可继续围绕美股核心与全球科技赛道筛选高夏普标的。`,
+      tc: `• <strong>美股風向</strong>：標普 500 報 <span class="mono">${fmtNum(sp.price)}</span>（1D ${fmtPct(sp.chg_pct)} / YTD ${fmtPct(sp.ret_ytd)}），納指 100 報 <span class="mono">${fmtNum(ndx.price)}</span>（1D ${fmtPct(ndx.chg_pct)} / YTD ${fmtPct(ndx.ret_ytd)}），${tone}。投連險進攻倉可繼續圍繞美股核心與環球科技賽道篩選高夏普標的。`,
+      en: `• <strong>US Equities</strong>: S&P 500 closed at <span class="mono">${fmtNum(sp.price)}</span> (1D ${fmtPct(sp.chg_pct)} / YTD ${fmtPct(sp.ret_ytd)}) and Nasdaq 100 at <span class="mono">${fmtNum(ndx.price)}</span> (1D ${fmtPct(ndx.chg_pct)} / YTD ${fmtPct(ndx.ret_ytd)}), indicating ${tone}. Growth sleeves in ILAS portfolios can remain focused on high-Sharpe US core and global tech funds.`
+    }));
+  }
+  if (tn) {
+    const rateDown = (tn.chg_pct ?? 0) < 0;
+    const rateNote = rateDown
+      ? pick({ sc: "长端美债收益率回落，利好美元投资级债及高息债估值修复", tc: "長端美債收益率回落，利好美元投資級債及高息債估值修復", en: "easing long-end yields support valuation recovery in USD investment-grade and income bonds" })
+      : pick({ sc: "长端收益率维持高位震荡，优先关注中短久期及月派息美元收益债", tc: "長端收益率維持高位震盪，優先關注中短久期及月派息美元收益債", en: "elevated yields favor short-to-intermediate duration and monthly-dividend USD income bond funds" });
+    const vixStr = vix && vix.price !== null ? ` · VIX <span class="mono">${fmtNum(vix.price)}</span>` : "";
+    lines.push(pick({
+      sc: `• <strong>利率与波动率</strong>：10 年期美债收益率报 <span class="mono">${fmtNum(tn.price)}%</span>（${tn.chg_bps > 0 ? "+" : ""}${tn.chg_bps ?? 0} bps）${vixStr}，${rateNote}。`,
+      tc: `• <strong>利率與波動率</strong>：10 年期美債收益率報 <span class="mono">${fmtNum(tn.price)}%</span>（${tn.chg_bps > 0 ? "+" : ""}${tn.chg_bps ?? 0} bps）${vixStr}，${rateNote}。`,
+      en: `• <strong>Rates & Volatility</strong>: US 10Y Treasury yield sits at <span class="mono">${fmtNum(tn.price)}%</span> (${tn.chg_bps > 0 ? "+" : ""}${tn.chg_bps ?? 0} bps)${vixStr}; ${rateNote}.`
+    }));
+  }
+  if (hsi && gold && oil) {
+    const ssecText = ssec && ssec.price !== null
+      ? pick({
+          sc: `；上证综指报 <span class="mono">${fmtNum(ssec.price)}</span>（${fmtPct(ssec.chg_pct)}）`,
+          tc: `；上證綜指報 <span class="mono">${fmtNum(ssec.price)}</span>（${fmtPct(ssec.chg_pct)}）`,
+          en: `; SSE Composite at <span class="mono">${fmtNum(ssec.price)}</span> (${fmtPct(ssec.chg_pct)})`
+        })
+      : "";
+    lines.push(pick({
+      sc: `• <strong>中港大盘与商品</strong>：恒指报 <span class="mono">${fmtNum(hsi.price)}</span>（${fmtPct(hsi.chg_pct)}）${ssecText}；现货黄金报 <span class="mono">${fmtNum(gold.price)}</span>（${fmtPct(gold.chg_pct)}）；布伦特原油报 <span class="mono">${fmtNum(oil.price)}</span>（${fmtPct(oil.chg_pct)}）。建议在 AXA 组合中保持「核心股 + 美元派息债 + 黄金/多元平衡」的跨象限配置纪律。`,
+      tc: `• <strong>中港大市與商品</strong>：恆指報 <span class="mono">${fmtNum(hsi.price)}</span>（${fmtPct(hsi.chg_pct)}）${ssecText}；現貨黃金報 <span class="mono">${fmtNum(gold.price)}</span>（${fmtPct(gold.chg_pct)}）；布蘭特原油報 <span class="mono">${fmtNum(oil.price)}</span>（${fmtPct(oil.chg_pct)}）。建議在 AXA 組合中保持「核心股 + 美元派息債 + 黃金/多元平衡」的跨象限配置紀律。`,
+      en: `• <strong>Greater China & Commodities</strong>: Hang Seng Index closed at <span class="mono">${fmtNum(hsi.price)}</span> (${fmtPct(hsi.chg_pct)})${ssecText}; Spot Gold at <span class="mono">${fmtNum(gold.price)}</span> (${fmtPct(gold.chg_pct)}); Brent Crude at <span class="mono">${fmtNum(oil.price)}</span> (${fmtPct(oil.chg_pct)}). Maintain cross-quadrant discipline across core equities, USD dividend bonds, and gold/multi-asset sleeves.`
+    }));
+  }
+  document.getElementById("macroCommentary").innerHTML = lines.join("");
+
+  // Strength bars synced with active horizon
+  const barItems = allItems
+    .filter(x => x.id !== "usdhkd" && x.id !== "vix")
+    .map(x => ({ ...x, _val: getHorizonMetric(x, h) }))
+    .sort((a, b) => (b._val || 0) - (a._val || 0));
+  const maxAbs = Math.max(1.5, ...barItems.map(x => Math.abs(x._val || 0)));
+  const bars = document.getElementById("strengthBars");
+  bars.innerHTML = barItems.map(x => {
+    const w = Math.min(100, Math.round(Math.abs(x._val || 0) / maxAbs * 100));
+    const col = (x._val || 0) >= 0 ? "var(--up)" : "var(--down)";
+    const nm = getTickerName(x);
+    return `
+      <div class="bar-row" style="cursor:pointer;" onclick="openMarketModal('${x.symbol}')">
+        <span style="color:var(--text-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escHtml(nm)}">${escHtml(nm)}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${w}%; background:${col};"></div></div>
+        <span class="mono" style="text-align:right; color:${col}; font-weight:700;">${fmtPct(x._val)}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+/* ---------------- YAHOO FINANCE MARKET CHART MODAL ---------------- */
+async function openMarketModal(symbol) {
+  const item = ((state.market && state.market.items) || []).find(x => x.symbol === symbol) || { symbol, name_en: symbol, name_sc: symbol, name_tc: symbol };
+  state.marketModalItem = item;
+  state.marketModalRange = "1y";
+  document.getElementById("marketModal").classList.add("open");
+  updateMarketRangeButtons("1y");
+  await loadMarketModalRange("1y");
+}
+
+function closeMarketModal() {
+  document.getElementById("marketModal").classList.remove("open");
+}
+
+function updateMarketRangeButtons(rng) {
+  document.querySelectorAll("#mRangeSeg button").forEach(b => {
+    b.classList.toggle("active", b.dataset.range === rng);
+  });
+}
+
+function sliceMarketSeries(fullHist, rangeStr) {
+  const all = fullHist.series || [];
+  if (!all.length || rangeStr === "1y") return { ...fullHist, range: rangeStr };
+  const lastDate = all[all.length - 1].date;
+  const endDt = new Date(lastDate + "T00:00:00Z");
+  let cutStr = all[0].date;
+  if (rangeStr === "ytd") {
+    cutStr = `${endDt.getUTCFullYear()}-01-01`;
+  } else {
+    const days = rangeStr === "1mo" ? 31 : rangeStr === "3mo" ? 92 : rangeStr === "6mo" ? 183 : 366;
+    const startDt = new Date(endDt.getTime() - days * 86400000);
+    cutStr = startDt.toISOString().slice(0, 10);
+  }
+  const sliced = all.filter(pt => pt.date >= cutStr);
+  const series = sliced.length >= 2 ? sliced : all.slice(-22);
+  const prices = series.map(p => p.price);
+  return {
+    ...fullHist,
+    range: rangeStr,
+    series,
+    metrics: {
+      ...(fullHist.metrics || {}),
+      high: Math.max(...prices),
+      low: Math.min(...prices)
+    }
+  };
+}
+
+async function loadMarketModalRange(rangeStr) {
+  const item = state.marketModalItem;
+  if (!item) return;
+  state.marketModalRange = rangeStr;
+  updateMarketRangeButtons(rangeStr);
+
+  const sym = item.symbol;
+  const yfUrl = item.yahoo_url || `https://finance.yahoo.com/quote/${encodeURIComponent(sym)}`;
+  document.getElementById("mModalTitle").textContent = getTickerName(item);
+  document.getElementById("mModalSub").textContent = `${sym}${item.exchange ? " · " + item.exchange : ""}${item.currency ? " · " + item.currency : ""} · Yahoo Finance`;
+  document.getElementById("mModalTags").innerHTML = `
+    <span class="tag mono">${escHtml(sym)}</span>
+    <span class="tag verified">Yahoo Finance</span>
+    <span class="tag mono">${item.price !== null && item.price !== undefined ? fmtNum(item.price, item.id === "usdhkd" ? 4 : 2) + (item.unit || "") : "--"}</span>
+  `;
+  document.getElementById("mModalYahooLink").href = yfUrl;
+
+  const cacheKey = `${sym}:${rangeStr}`;
+  if (state.marketHistories[cacheKey] && (state.marketHistories[cacheKey].series || []).length > 2) {
+    renderMarketModalData(item, state.marketHistories[cacheKey]);
+    return;
+  }
+  // Client-side slicing from 1Y cached Yahoo series when in static/public mode
+  if (!state.liveServer || state.publicMode) {
+    const snap1y = state.marketHistories[`${sym}:1y`] || state.marketHistories[sym];
+    if (snap1y && (snap1y.series || []).length > 2) {
+      renderMarketModalData(item, sliceMarketSeries(snap1y, rangeStr));
+      return;
+    }
+    document.getElementById("mSvgChartBox").innerHTML =
+      `<div style="height:240px; display:grid; place-items:center; color:#fcd34d; font-size:13px; text-align:center; padding:20px;">${t("offlineNoMarketHist")}</div>`;
+    return;
+  }
+
+  document.getElementById("mSvgChartBox").innerHTML =
+    `<div style="height:240px; display:grid; place-items:center; color:#93c5fd; font-size:13px;">${t("loadingMarketHistory")}</div>`;
+  try {
+    const r = await fetch(`/api/market-history?symbol=${encodeURIComponent(sym)}&range=${encodeURIComponent(rangeStr)}`);
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "API error");
+    state.marketHistories[cacheKey] = j;
+    renderMarketModalData(item, j);
+  } catch (e) {
+    document.getElementById("mSvgChartBox").innerHTML =
+      `<div style="height:240px; display:grid; place-items:center; color:var(--down); font-size:13px;">${escHtml(e.message)}</div>`;
+  }
+}
+
+function renderMarketModalData(item, hist) {
+  const m = hist.metrics || {};
+  const series = hist.series || [];
+  const clr = v => v === null || v === undefined ? "muted" : (v >= 0 ? "text-up" : "text-down");
+  const d1 = item.id === "us10y" && hist.chg_bps !== null && hist.chg_bps !== undefined
+    ? `${hist.chg_bps > 0 ? "+" : ""}${hist.chg_bps} bps`
+    : fmtPct(hist.chg_pct);
+
+  document.getElementById("mModalKpis").innerHTML = `
+    <div class="kpi-box"><div class="kpi-label">${t("mkpi1d")}</div><div class="kpi-value mono ${clr(hist.chg_pct)}">${d1}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("mkpi1m")}</div><div class="kpi-value mono ${clr(m.ret_1m)}">${fmtPct(m.ret_1m)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("mkpi3m")}</div><div class="kpi-value mono ${clr(m.ret_3m)}">${fmtPct(m.ret_3m)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("mkpiYtd")}</div><div class="kpi-value mono ${clr(m.ret_ytd)}">${fmtPct(m.ret_ytd)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("mkpi1y")}</div><div class="kpi-value mono ${clr(m.ret_1y)}">${fmtPct(m.ret_1y)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("mkpiVolMdd")}</div><div class="kpi-value mono">${m.ann_vol !== null ? m.ann_vol + "%" : "--"} <span class="muted">/</span> <span class="text-down">${m.max_dd ?? "--"}%</span></div></div>
+  `;
+
+  document.getElementById("mChartRangeInfo").textContent =
+    series.length ? `${series[0].date} → ${series[series.length - 1].date} (${series.length} pts · ${hist.range.toUpperCase()})` : "--";
+  document.getElementById("mModalFooterText").textContent =
+    `Range High: ${fmtNum(m.high, item.id === "usdhkd" ? 4 : 2)}  |  Range Low: ${fmtNum(m.low, item.id === "usdhkd" ? 4 : 2)}  ·  Yahoo Finance (${hist.fetched_iso || "--"})`;
+
+  drawGenericSvgChart({
+    containerId: "mSvgChartBox",
+    hoverElId: "mChartHoverVal",
+    series,
+    unitLabel: hist.currency || item.unit || "",
+    digits: item.id === "usdhkd" ? 4 : 2
+  });
+}
+
+/* ---------------- TAB 2: CIO 5D SCORING & FUNDS ---------------- */
+function getNormalizedWeights() {
+  const w = state.weights;
+  const sum = Math.max(1, w.macro + w.sharpe + w.moat + w.defense + w.diversify);
+  return {
+    macro: w.macro / sum,
+    sharpe: w.sharpe / sum,
+    moat: w.moat / sum,
+    defense: w.defense / sum,
+    diversify: w.diversify / sum
+  };
+}
+
+function scoreFund(fund) {
+  const nw = getNormalizedWeights();
+  const f = fund.factors || { macro: 65, sharpe: 65, moat: 75, defense: 65, diversify: 75 };
+  const raw = f.macro * nw.macro + f.sharpe * nw.sharpe + f.moat * nw.moat + f.defense * nw.defense + f.diversify * nw.diversify;
+  const bonus = fund.metrics && fund.metrics.verified_history ? 1.5 : 0;
+  return Math.min(99.5, Number((raw + bonus).toFixed(1)));
+}
+
+function applyPreset(name) {
+  const map = {
+    balanced: { macro: 22, sharpe: 22, moat: 18, defense: 24, diversify: 14 },
+    defense:  { macro: 12, sharpe: 18, moat: 18, defense: 38, diversify: 14 },
+    growth:   { macro: 34, sharpe: 28, moat: 16, defense: 10, diversify: 12 }
+  };
+  state.weights = { ...map[name] };
+  document.getElementById("slMacro").value = state.weights.macro;
+  document.getElementById("slSharpe").value = state.weights.sharpe;
+  document.getElementById("slMoat").value = state.weights.moat;
+  document.getElementById("slDefense").value = state.weights.defense;
+  document.getElementById("slDiversify").value = state.weights.diversify;
+  ["preBalanced", "preDefense", "preGrowth"].forEach(id => document.getElementById(id).classList.remove("active"));
+  document.getElementById(name === "balanced" ? "preBalanced" : name === "defense" ? "preDefense" : "preGrowth").classList.add("active");
+  onWeightChange(false);
+}
+
+function onWeightChange(clearPreset = true) {
+  if (clearPreset) {
+    ["preBalanced", "preDefense", "preGrowth"].forEach(id => document.getElementById(id).classList.remove("active"));
+  }
+  state.weights = {
+    macro: Number(document.getElementById("slMacro").value),
+    sharpe: Number(document.getElementById("slSharpe").value),
+    moat: Number(document.getElementById("slMoat").value),
+    defense: Number(document.getElementById("slDefense").value),
+    diversify: Number(document.getElementById("slDiversify").value)
+  };
+  const nw = getNormalizedWeights();
+  document.getElementById("valMacro").textContent = Math.round(nw.macro * 100) + "%";
+  document.getElementById("valSharpe").textContent = Math.round(nw.sharpe * 100) + "%";
+  document.getElementById("valMoat").textContent = Math.round(nw.moat * 100) + "%";
+  document.getElementById("valDefense").textContent = Math.round(nw.defense * 100) + "%";
+  document.getElementById("valDiversify").textContent = Math.round(nw.diversify * 100) + "%";
+  renderFundsView();
+  regenerateCopy();
+}
+
+function renderSectorChips() {
+  const wrap = document.getElementById("sectorChips");
+  wrap.innerHTML = SECTORS.map(s => `
+    <button class="chip ${state.sectorFilter === s.code ? "active" : ""}" onclick="setSector('${s.code}')">
+      ${escHtml(s[state.lang] || s.en)}
+    </button>
+  `).join("");
+}
+
+function setSector(code) {
+  state.sectorFilter = code;
+  renderSectorChips();
+  renderFundTable();
+}
+
+function getCurrentPlanFundsScored() {
+  const funds = state.plansFunds[state.currentPlan] || [];
+  return funds.map(f => ({ ...f, total_score: scoreFund(f) }))
+    .sort((a, b) => b.total_score - a.total_score);
+}
+
+function getTop6Funds() {
+  const scored = getCurrentPlanFundsScored().filter(f => f.is_active && f.nav !== null);
+  const diversify = document.getElementById("chkDiversifyTop6")?.checked ?? true;
+  const sorted = [...scored].sort((a, b) => {
+    const av = a.metrics && a.metrics.verified_history ? 1 : 0;
+    const bv = b.metrics && b.metrics.verified_history ? 1 : 0;
+    if (av !== bv) return bv - av;
+    return b.total_score - a.total_score;
+  });
+  if (!diversify) return sorted.slice(0, 6);
+  const picks = [];
+  const secCount = {};
+  for (const f of sorted) {
+    const sc = f.sector_code || "other";
+    if ((secCount[sc] || 0) >= 2) continue;
+    picks.push(f);
+    secCount[sc] = (secCount[sc] || 0) + 1;
+    if (picks.length >= 6) break;
+  }
+  return picks;
+}
+
+function renderFundsView() {
+  const planObj = state.plans.find(p => p.plan_id === state.currentPlan);
+  const planLabel = planObj ? getPlanName(planObj) : state.currentPlan;
+  document.getElementById("top6Title").textContent = pick({
+    sc: `${planLabel} (${state.currentPlan}) · Top 6 核心精选`,
+    tc: `${planLabel} (${state.currentPlan}) · Top 6 核心精選`,
+    en: `${planLabel} (${state.currentPlan}) · Top 6 Core Picks`
+  });
+  document.getElementById("explorerTitle").textContent = pick({
+    sc: `${planLabel} · AXA 官网全量基金库`,
+    tc: `${planLabel} · AXA 官網全量基金庫`,
+    en: `${planLabel} · Full AXA HK Fund Universe`
+  });
+
+  const top6 = getTop6Funds();
+  const grid = document.getElementById("top6Grid");
+  const qMap = I18N[state.lang].quadMap;
+
+  grid.innerHTML = top6.map((f, idx) => {
+    const m = f.metrics;
+    const verified = m && m.verified_history;
+    const secLabel = getSectorName(f);
+    const quadLabel = verified && m.quadrant ? qMap[m.quadrant] : t("lightScreen");
+    const docUrl = getDocUrl(f);
+    const r1y = verified ? fmtPct(m.ret_1y) : t("clickCompute");
+    const vol = verified && m.ann_vol !== null ? `${m.ann_vol}%` : "--";
+    const mdd = verified && m.max_dd !== null ? `${m.max_dd}%` : "--";
+    const shp = verified && m.sharpe !== null ? `${m.sharpe}` : "--";
+    const r1yCls = verified && m.ret_1y !== null ? (m.ret_1y >= 0 ? "text-up" : "text-down") : "muted";
+    const primaryNm = getFundPrimaryName(f);
+    const subNm = state.lang === "en" ? getManagerName(f) : f.name_en;
+
+    return `
+      <div class="pick-card">
+        <div>
+          <div class="pick-top">
+            <span class="rank-badge">TOP ${idx + 1} · ${escHtml(f.fund_id)}</span>
+            <div class="score-ring">
+              <div class="score-num mono">${f.total_score}</div>
+              <div class="score-cap">${t("scoreCap")}</div>
+            </div>
+          </div>
+          <div class="pick-name">${escHtml(primaryNm)}</div>
+          <div class="pick-en">${escHtml(subNm)}</div>
+          <div class="tag-row">
+            <span class="tag">${escHtml(secLabel)}</span>
+            <span class="tag mono">${escHtml(f.ccy)} · NAV ${f.nav ?? "--"}</span>
+            ${f.is_dividend ? `<span class="tag div">${t("divTag")}</span>` : ""}
+            <span class="tag ${verified ? "verified" : "quad"}">${verified ? "✓ " : ""}${escHtml(quadLabel)}</span>
+          </div>
+        </div>
+
+        <div class="mini-stats">
+          <div><div class="ms-k">${t("ms1y")}</div><div class="ms-v mono ${r1yCls}">${r1y}</div></div>
+          <div><div class="ms-k">${t("msVol")}</div><div class="ms-v mono">${vol}</div></div>
+          <div><div class="ms-k">${t("msMdd")}</div><div class="ms-v mono text-down">${mdd}</div></div>
+          <div><div class="ms-k">${t("msSharpe")}</div><div class="ms-v mono">${shp}</div></div>
+        </div>
+
+        <div class="pick-actions">
+          <button class="btn sm primary" onclick="openFundModal('${f.fund_id}')">📈 ${t("btnDeepChart")}</button>
+          ${docUrl ? `<a class="btn sm" href="${docUrl}" target="_blank" rel="noopener noreferrer">📄 ${t("btnFactsheetShort")}</a>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  renderFundTable();
+}
+
+function renderFundTable() {
+  const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const activeOnly = document.getElementById("chkActiveOnly").checked;
+  const divOnly = document.getElementById("chkDivOnly").checked;
+  const verifiedOnly = document.getElementById("chkVerifiedOnly").checked;
+
+  const all = getCurrentPlanFundsScored();
+  const filtered = all.filter(f => {
+    if (activeOnly && !f.is_active) return false;
+    if (divOnly && !f.is_dividend) return false;
+    if (verifiedOnly && !(f.metrics && f.metrics.verified_history)) return false;
+    if (state.sectorFilter !== "all" && f.sector_code !== state.sectorFilter) return false;
+    if (q) {
+      const hay = `${f.fund_id} ${f.name_en} ${f.name_tc} ${f.manager} ${f.manager_en || ""} ${f.manager_tc || ""} ${f.ccy} ${f.sector_sc} ${f.sector_tc} ${f.sector_en || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const activeCnt = all.filter(x => x.is_active).length;
+  const verifiedCnt = all.filter(f => f.metrics && f.metrics.verified_history).length;
+  document.getElementById("explorerMeta").textContent = pick({
+    sc: `共 ${all.length} 只基金（在售活跃 ${activeCnt} 只 · 已真算历史净值 ${verifiedCnt} 只）· 当前筛选显示 ${filtered.length} 只`,
+    tc: `共 ${all.length} 隻基金（在售活躍 ${activeCnt} 隻 · 已真算歷史淨值 ${verifiedCnt} 隻）· 當前篩選顯示 ${filtered.length} 隻`,
+    en: `${all.length} total funds (${activeCnt} active · ${verifiedCnt} with verified NAV history) · Showing ${filtered.length} matches`
+  });
+
+  const tbody = document.getElementById("fundTableBody");
+  tbody.innerHTML = filtered.slice(0, 220).map(f => {
+    const m = f.metrics;
+    const verified = m && m.verified_history;
+    const sec = getSectorName(f);
+    const docUrl = getDocUrl(f);
+    const primaryNm = getFundPrimaryName(f);
+    const subLine = state.lang === "en" ? getManagerName(f) : `${f.name_en} · ${getManagerName(f)}`;
+    const quantCell = verified
+      ? `<span class="mono ${m.ret_1y >= 0 ? "text-up" : "text-down"}" style="font-weight:700;">${fmtPct(m.ret_1y)}</span>
+         <div class="muted mono" style="font-size:11px;">Vol ${m.ann_vol}% · MDD ${m.max_dd}%</div>`
+      : `<span class="muted" style="font-size:12px;">${t("clickComputeLong")}</span>`;
+
+    return `
+      <tr>
+        <td class="mono" style="font-weight:700; color:#93c5fd;">
+          ${escHtml(f.fund_id)}
+          <div style="font-size:10.5px; color:${f.is_active ? "#86efac" : "#94a3b8"};">${f.is_active ? t("statusActive") : t("statusClosed")}</div>
+        </td>
+        <td>
+          <div style="font-weight:600; color:#fff;">${escHtml(primaryNm)}</div>
+          <div class="muted" style="font-size:11.5px;">${escHtml(subLine)}</div>
+        </td>
+        <td>
+          <span class="tag">${escHtml(sec)}</span>
+          ${f.is_dividend ? `<span class="tag div" style="margin-left:4px;">${t("divShort")}</span>` : ""}
+        </td>
+        <td class="td-num">
+          <div class="mono" style="font-weight:700;">${escHtml(f.ccy)} ${f.nav !== null ? fmtNum(f.nav, 4) : "--"}</div>
+          <div class="muted mono" style="font-size:11px;">${f.valuation_date || "--"}</div>
+        </td>
+        <td class="td-num">${quantCell}</td>
+        <td class="td-num">
+          <span class="mono" style="font-size:15px; font-weight:800; color:${verified ? "#86efac" : "#f8fafc"};">${f.total_score}</span>
+        </td>
+        <td class="td-num" style="white-space:nowrap;">
+          <button class="btn sm primary" onclick="openFundModal('${f.fund_id}')">+ ${t("btnDeepShort")}</button>
+          ${docUrl ? `<a class="btn sm" style="margin-left:5px;" href="${docUrl}" target="_blank" rel="noopener noreferrer">PDF</a>` : ""}
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+/* ---------------- MODAL: DEEP QUANT + YAHOO FINANCE BENCHMARK OVERLAY ---------------- */
+async function openFundModal(fundId) {
+  const funds = state.plansFunds[state.currentPlan] || [];
+  const fund = funds.find(x => x.fund_id === fundId);
+  if (!fund) return;
+  state.modalFund = fund;
+  // Auto-select sensible default Yahoo Finance benchmark matching sector if none chosen yet
+  const defaultBenchBySector = {
+    tech: "^NDX", us_eq: "^GSPC", global_eq: "URTH", apac_em: "^HSI",
+    europe: "^STOXX50E", real_assets: "GC=F", bond: "", multi: "^GSPC", cash: ""
+  };
+  state.modalBenchmark = defaultBenchBySector[fund.sector_code] ?? "^GSPC";
+  populateBenchSelect();
+  document.getElementById("fundModal").classList.add("open");
+  renderModalSkeleton(fund);
+
+  const key = `${state.currentPlan}:${fundId}`;
+  if (state.histories[key] && state.histories[key].series && state.histories[key].series.length > 2) {
+    await renderModalHistory(fund, state.histories[key]);
+  } else {
+    await pullModalHistory(1);
+  }
+}
+
+function closeModal() {
+  document.getElementById("fundModal").classList.remove("open");
+}
+
+function renderModalSkeleton(fund) {
+  document.getElementById("modalTitle").textContent = getFundPrimaryName(fund);
+  document.getElementById("modalSub").textContent = state.lang === "en"
+    ? `${getManagerName(fund)} · ${state.currentPlan} / ${fund.fund_id}`
+    : `${fund.name_en} · ${getManagerName(fund)} · ${state.currentPlan} / ${fund.fund_id}`;
+  document.getElementById("modalTags").innerHTML = `
+    <span class="tag mono">${escHtml(fund.fund_id)}</span>
+    <span class="tag">${escHtml(getSectorName(fund))}</span>
+    <span class="tag mono">${escHtml(fund.ccy)} · NAV ${fund.nav ?? "--"} (${fund.valuation_date || "--"})</span>
+    ${fund.is_dividend ? `<span class="tag div">${t("divTag")}</span>` : ""}
+  `;
+  const docUrl = getDocUrl(fund) || "https://www.axa.com.hk/en/fund-prices";
+  document.getElementById("modalDocLink").href = docUrl;
+  document.getElementById("modalKpis").innerHTML = `
+    <div class="kpi-box"><div class="kpi-label">${t("kpi30d")}</div><div class="kpi-value mono muted">...</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpi6m")}</div><div class="kpi-value mono muted">...</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpiYtd")}</div><div class="kpi-value mono muted">...</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpi1y")}</div><div class="kpi-value mono muted">...</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpiVol")}</div><div class="kpi-value mono muted">...</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpiMddSharpe")}</div><div class="kpi-value mono muted">...</div></div>
+  `;
+  document.getElementById("svgChartBox").innerHTML =
+    `<div style="height:240px; display:grid; place-items:center; color:var(--text-3); font-size:13px;">${t("loadingHistory")}</div>`;
+}
+
+async function pullModalHistory(years = 1) {
+  const fund = state.modalFund;
+  if (!fund) return;
+  const key = `${state.currentPlan}:${fund.fund_id}`;
+  if (!state.liveServer || state.publicMode) {
+    if (state.histories[key]) {
+      await renderModalHistory(fund, state.histories[key]);
+      if (!state.publicMode) showToast(t("toastOfflineHistHint"));
+    } else {
+      document.getElementById("svgChartBox").innerHTML =
+        `<div style="height:240px; display:grid; place-items:center; color:#fcd34d; font-size:13.5px; text-align:center; padding:20px; line-height:1.7;">${state.publicMode ? t("publicNoHist") : t("offlineNoHist")}</div>`;
+    }
+    return;
+  }
+
+  document.getElementById("btnPull1Y").disabled = true;
+  document.getElementById("btnPull2Y").disabled = true;
+  document.getElementById("svgChartBox").innerHTML =
+    `<div style="height:240px; display:grid; place-items:center; color:#93c5fd; font-size:13px;">${pick({
+      sc: `正在直连 AXA 官网 getHistoricalFundPrice 拉取 ${years} 年日频净值...`,
+      tc: `正在直連 AXA 官網 getHistoricalFundPrice 拉取 ${years} 年日頻淨值...`,
+      en: `Fetching ${years}Y daily NAV history from AXA HK getHistoricalFundPrice...`
+    })}</div>`;
+
+  try {
+    const r = await fetch(`/api/fund-history?plan=${encodeURIComponent(state.currentPlan)}&fund=${encodeURIComponent(fund.fund_id)}&years=${years}`);
+    const hist = await r.json();
+    if (!hist.ok) throw new Error(hist.error || "API error");
+    state.histories[key] = hist;
+    fund.metrics = hist.metrics;
+    fund.factors = hist.metrics.factors;
+    await renderModalHistory(fund, hist);
+    renderFundsView();
+    showToast(pick({
+      sc: `真算完成：${fund.fund_id}（${hist.metrics.points_count} 个交易日）`,
+      tc: `真算完成：${fund.fund_id}（${hist.metrics.points_count} 個交易日）`,
+      en: `Quant verified: ${fund.fund_id} (${hist.metrics.points_count} trading days)`
+    }));
+  } catch (e) {
+    document.getElementById("svgChartBox").innerHTML =
+      `<div style="height:240px; display:grid; place-items:center; color:var(--down); font-size:13px;">${escHtml(e.message)}</div>`;
+  } finally {
+    document.getElementById("btnPull1Y").disabled = false;
+    document.getElementById("btnPull2Y").disabled = false;
+  }
+}
+
+async function onBenchmarkChange(sym) {
+  state.modalBenchmark = sym;
+  const fund = state.modalFund;
+  if (!fund) return;
+  const key = `${state.currentPlan}:${fund.fund_id}`;
+  if (state.histories[key]) {
+    await renderModalHistory(fund, state.histories[key]);
+  }
+}
+
+async function fetchBenchmarkSeries(symbol, years = 1) {
+  if (!symbol) return null;
+  const rng = years >= 2 ? "2y" : "1y";
+  const cacheKey = `${symbol}:${rng}`;
+  if (state.marketHistories[cacheKey] && (state.marketHistories[cacheKey].series || []).length > 2) {
+    return state.marketHistories[cacheKey];
+  }
+  if (!state.liveServer) {
+    return state.marketHistories[`${symbol}:1y`] || state.marketHistories[symbol] || null;
+  }
+  try {
+    const r = await fetch(`/api/market-history?symbol=${encodeURIComponent(symbol)}&range=${rng}`);
+    const j = await r.json();
+    if (j.ok && j.series && j.series.length > 2) {
+      state.marketHistories[cacheKey] = j;
+      return j;
+    }
+  } catch (_) {}
+  return state.marketHistories[`${symbol}:1y`] || state.marketHistories[symbol] || null;
+}
+
+async function renderModalHistory(fund, hist) {
+  const m = hist.metrics || {};
+  const series = hist.series || [];
+  const clr = v => v === null || v === undefined ? "muted" : (v >= 0 ? "text-up" : "text-down");
+
+  document.getElementById("modalKpis").innerHTML = `
+    <div class="kpi-box"><div class="kpi-label">${t("kpi30d")}</div><div class="kpi-value mono ${clr(m.ret_30d)}">${fmtPct(m.ret_30d)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpi6m")}</div><div class="kpi-value mono ${clr(m.ret_6m)}">${fmtPct(m.ret_6m)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpiYtd")}</div><div class="kpi-value mono ${clr(m.ret_ytd)}">${fmtPct(m.ret_ytd)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpi1y")}</div><div class="kpi-value mono ${clr(m.ret_1y)}">${fmtPct(m.ret_1y)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpiVol")}</div><div class="kpi-value mono">${m.ann_vol !== null ? m.ann_vol + "%" : "--"}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpiMddSharpe")}</div><div class="kpi-value mono"><span class="text-down">${m.max_dd ?? "--"}%</span> <span class="muted">/</span> ${m.sharpe ?? "--"}</div></div>
+  `;
+
+  const yrs = m.yearly_returns || {};
+  const yrStr = Object.keys(yrs).sort().map(y => `${y}: ${fmtPct(yrs[y])}`).join("  |  ");
+  document.getElementById("modalYearlyText").textContent =
+    `${t("yearlyPerfLabel")}: ${yrStr || "--"}  (${m.points_count || 0} ${t("tradingDaysUnit")})`;
+
+  document.getElementById("chartRangeInfo").textContent =
+    series.length ? `${series[0].date}  →  ${series[series.length - 1].date}  (${series.length} pts · ${fund.ccy})` : "--";
+
+  const benchSym = state.modalBenchmark;
+  const alphaPill = document.getElementById("benchAlphaPill");
+  const legendEl = document.getElementById("modalLegend");
+
+  if (benchSym && series.length >= 5) {
+    const benchData = await fetchBenchmarkSeries(benchSym, hist.years || 1);
+    if (benchData && benchData.series && benchData.series.length >= 5) {
+      drawComparisonSvgChart(series, benchData.series, fund, benchData);
+      return;
+    }
+  }
+
+  alphaPill.style.display = "none";
+  legendEl.innerHTML = `<span><span class="legend-dot" style="background:#38bdf8;"></span>${escHtml(fund.fund_id)} (${escHtml(fund.ccy)} NAV)</span>`;
+  drawGenericSvgChart({
+    containerId: "svgChartBox",
+    hoverElId: "chartHoverVal",
+    series,
+    unitLabel: fund.ccy,
+    digits: 4
+  });
+}
+
+function drawComparisonSvgChart(fundSeries, benchSeries, fund, benchData) {
+  const box = document.getElementById("svgChartBox");
+  const alphaPill = document.getElementById("benchAlphaPill");
+  const legendEl = document.getElementById("modalLegend");
+
+  // Align benchmark prices onto each fund date using carry-forward lookup
+  const bSorted = [...benchSeries].sort((a, b) => a.date.localeCompare(b.date));
+  const aligned = [];
+  let bi = 0;
+  for (const pt of fundSeries) {
+    while (bi + 1 < bSorted.length && bSorted[bi + 1].date <= pt.date) bi++;
+    if (bSorted[bi].date <= pt.date) {
+      aligned.push({ date: pt.date, fundPrice: pt.price, benchPrice: bSorted[bi].price });
+    }
+  }
+
+  if (aligned.length < 3) {
+    alphaPill.style.display = "none";
+    drawGenericSvgChart({ containerId: "svgChartBox", hoverElId: "chartHoverVal", series: fundSeries, unitLabel: fund.ccy, digits: 4 });
+    return;
+  }
+
+  const f0 = aligned[0].fundPrice, b0 = aligned[0].benchPrice;
+  const pts = aligned.map(x => ({
+    date: x.date,
+    fRet: (x.fundPrice / f0 - 1) * 100,
+    bRet: (x.benchPrice / b0 - 1) * 100,
+    fundPrice: x.fundPrice,
+    benchPrice: x.benchPrice
+  }));
+
+  const last = pts[pts.length - 1];
+  const alpha = last.fRet - last.bRet;
+  const benchName = getTickerName(benchData);
+
+  alphaPill.style.display = "inline-flex";
+  alphaPill.className = `pill ${alpha >= 0 ? "live" : "offline"}`;
+  alphaPill.innerHTML = `${t("alphaLabel")}: <strong class="mono">${fmtPct(alpha)}</strong>`;
+
+  legendEl.innerHTML = `
+    <span><span class="legend-dot" style="background:#38bdf8;"></span>${escHtml(fund.fund_id)} (${fmtPct(last.fRet)})</span>
+    <span><span class="legend-dot" style="background:#f59e0b;"></span>${escHtml(benchName)} (${fmtPct(last.bRet)})</span>
+  `;
+
+  const W = 800, H = 230, padL = 56, padR = 14, padT = 16, padB = 28;
+  const allVals = pts.flatMap(p => [p.fRet, p.bRet]);
+  const minV = Math.min(...allVals, 0);
+  const maxV = Math.max(...allVals, 0);
+  const span = Math.max(0.5, maxV - minV);
+  const xAt = i => padL + (i / (pts.length - 1)) * (W - padL - padR);
+  const yAt = v => padT + (1 - (v - minV) / span) * (H - padT - padB);
+
+  const fLine = pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.fRet).toFixed(1)}`).join(" ");
+  const bLine = pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.bRet).toFixed(1)}`).join(" ");
+  const zeroY = yAt(0);
+
+  const gridY = [0, 0.5, 1].map(r => {
+    const v = maxV - r * span;
+    const y = padT + r * (H - padT - padB);
+    return `
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>
+      <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="monospace">${v >= 0 ? "+" : ""}${v.toFixed(1)}%</text>
+    `;
+  }).join("");
+
+  const xTicks = [0, Math.floor(pts.length / 2), pts.length - 1].map(i => `
+    <text x="${xAt(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"}" fill="#94a3b8" font-size="11" font-family="monospace">${pts[i].date}</text>
+  `).join("");
+
+  box.innerHTML = `
+    <svg id="cmpSvg" viewBox="0 0 ${W} ${H}" style="width:100%; height:240px; display:block; cursor:crosshair;">
+      ${gridY}
+      <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <polyline points="${bLine}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+      <polyline points="${fLine}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
+      ${xTicks}
+      <line id="cmpCross" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="rgba(255,255,255,0.45)" stroke-dasharray="3 3" visibility="hidden"/>
+      <circle id="cmpDotF" cx="0" cy="0" r="4.5" fill="#38bdf8" stroke="#fff" stroke-width="1.8" visibility="hidden"/>
+      <circle id="cmpDotB" cx="0" cy="0" r="4" fill="#f59e0b" stroke="#fff" stroke-width="1.5" visibility="hidden"/>
+    </svg>
+  `;
+
+  const svg = document.getElementById("cmpSvg");
+  const cross = document.getElementById("cmpCross");
+  const dotF = document.getElementById("cmpDotF");
+  const dotB = document.getElementById("cmpDotB");
+  const hoverVal = document.getElementById("chartHoverVal");
+  hoverVal.textContent = `${last.date} · ${fund.fund_id} ${fmtPct(last.fRet)} vs ${benchData.symbol} ${fmtPct(last.bRet)} (Alpha ${fmtPct(alpha)})`;
+
+  svg.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const rx = (e.clientX - rect.left) / rect.width * W;
+    const ratio = Math.max(0, Math.min(1, (rx - padL) / (W - padL - padR)));
+    const idx = Math.round(ratio * (pts.length - 1));
+    const p = pts[idx];
+    const cx = xAt(idx);
+    cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+    dotF.setAttribute("cx", cx); dotF.setAttribute("cy", yAt(p.fRet)); dotF.setAttribute("visibility", "visible");
+    dotB.setAttribute("cx", cx); dotB.setAttribute("cy", yAt(p.bRet)); dotB.setAttribute("visibility", "visible");
+    hoverVal.textContent = `${p.date} · ${fund.fund_id} ${fmtPct(p.fRet)} vs ${benchData.symbol} ${fmtPct(p.bRet)} (Alpha ${fmtPct(p.fRet - p.bRet)})`;
+  });
+  svg.addEventListener("mouseleave", () => {
+    cross.setAttribute("visibility", "hidden");
+    dotF.setAttribute("visibility", "hidden");
+    dotB.setAttribute("visibility", "hidden");
+  });
+}
+
+function drawGenericSvgChart({ containerId, hoverElId, series, unitLabel, digits = 2 }) {
+  const box = document.getElementById(containerId);
+  if (!series || series.length < 2) {
+    box.innerHTML = `<div style="height:240px; display:grid; place-items:center; color:var(--text-3);">${t("noEnoughPts")}</div>`;
+    return;
+  }
+  const W = 800, H = 230, padL = 58, padR = 14, padT = 16, padB = 28;
+  const prices = series.map(p => p.price);
+  const minP = Math.min(...prices);
+  const maxP = Math.max(...prices);
+  const span = Math.max(0.0001, maxP - minP);
+  const xAt = i => padL + (i / (series.length - 1)) * (W - padL - padR);
+  const yAt = p => padT + (1 - (p - minP) / span) * (H - padT - padB);
+
+  const linePts = series.map((s, i) => `${xAt(i).toFixed(1)},${yAt(s.price).toFixed(1)}`).join(" ");
+  const areaPts = `${padL},${H - padB} ${linePts} ${xAt(series.length - 1).toFixed(1)},${H - padB}`;
+  const isUp = prices[prices.length - 1] >= prices[0];
+  const strokeCol = isUp ? "#38bdf8" : "#fb7185";
+  const gradId = `grad_${containerId}_${isUp ? "u" : "d"}`;
+
+  const gridY = [0, 0.5, 1].map(r => {
+    const p = maxP - r * span;
+    const y = padT + r * (H - padT - padB);
+    return `
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>
+      <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="monospace">${p >= 1000 ? Math.round(p) : p.toFixed(2)}</text>
+    `;
+  }).join("");
+
+  const xTicks = [0, Math.floor(series.length / 2), series.length - 1].map(i => `
+    <text x="${xAt(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === series.length - 1 ? "end" : "middle"}" fill="#94a3b8" font-size="11" font-family="monospace">${series[i].date}</text>
+  `).join("");
+
+  const svgId = `svg_${containerId}`;
+  const lineId = `cl_${containerId}`;
+  const dotId = `cd_${containerId}`;
+
+  box.innerHTML = `
+    <svg id="${svgId}" viewBox="0 0 ${W} ${H}" style="width:100%; height:240px; display:block; cursor:crosshair;">
+      <defs>
+        <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${strokeCol}" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="${strokeCol}" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      ${gridY}
+      <polygon points="${areaPts}" fill="url(#${gradId})" />
+      <polyline points="${linePts}" fill="none" stroke="${strokeCol}" stroke-width="2.2" stroke-linejoin="round" />
+      ${xTicks}
+      <line id="${lineId}" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="rgba(255,255,255,0.45)" stroke-dasharray="3 3" visibility="hidden"/>
+      <circle id="${dotId}" cx="0" cy="0" r="4.5" fill="${strokeCol}" stroke="#fff" stroke-width="2" visibility="hidden"/>
+    </svg>
+  `;
+
+  const svg = document.getElementById(svgId);
+  const crossLine = document.getElementById(lineId);
+  const crossDot = document.getElementById(dotId);
+  const hoverVal = document.getElementById(hoverElId);
+  const last = series[series.length - 1];
+  const prefix = unitLabel ? unitLabel + " " : "";
+  hoverVal.textContent = `${last.date} · ${prefix}${fmtNum(last.price, digits)}`;
+
+  svg.addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect();
+    const rx = (e.clientX - rect.left) / rect.width * W;
+    const ratio = Math.max(0, Math.min(1, (rx - padL) / (W - padL - padR)));
+    const idx = Math.round(ratio * (series.length - 1));
+    const pt = series[idx];
+    const cx = xAt(idx), cy = yAt(pt.price);
+    crossLine.setAttribute("x1", cx); crossLine.setAttribute("x2", cx); crossLine.setAttribute("visibility", "visible");
+    crossDot.setAttribute("cx", cx); crossDot.setAttribute("cy", cy); crossDot.setAttribute("visibility", "visible");
+    const chgFromStart = ((pt.price / series[0].price - 1) * 100).toFixed(2);
+    hoverVal.textContent = `${pt.date} · ${prefix}${fmtNum(pt.price, digits)} (${Number(chgFromStart) >= 0 ? "+" : ""}${chgFromStart}%)`;
+  });
+  svg.addEventListener("mouseleave", () => {
+    crossLine.setAttribute("visibility", "hidden");
+    crossDot.setAttribute("visibility", "hidden");
+  });
+}
+
+/* ---------------- TAB 3: TRILINGUAL COPYWRITING STUDIO ---------------- */
+function selectChannel(ch) {
+  state.channel = ch;
+  ["chWechat", "chWhatsapp", "chArticle", "chVip"].forEach(id => document.getElementById(id).classList.remove("active"));
+  const map = { wechat: "chWechat", whatsapp: "chWhatsapp", article: "chArticle", vip: "chVip" };
+  document.getElementById(map[ch]).classList.add("active");
+  regenerateCopy();
+}
+
+function regenerateCopy() {
+  const items = (state.market && state.market.items) || [];
+  const byId = Object.fromEntries(items.map(x => [x.id, x]));
+  const sp = byId.sp500, ndx = byId.ndx, hsi = byId.hsi, ssec = byId.ssec, tn = byId.us10y, gold = byId.gold;
+  const planObj = state.plans.find(p => p.plan_id === state.currentPlan);
+  const planName = planObj ? getPlanName(planObj) : state.currentPlan;
+  const top3 = getTop6Funds().slice(0, 3);
+  const dateStr = (sp && sp.trade_date) || new Date().toISOString().slice(0, 10);
+
+  const topLines = top3.map((f, i) => {
+    const m = f.metrics;
+    const nm = getFundPrimaryName(f);
+    const sec = getSectorName(f);
+    if (m && m.verified_history) {
+      const extra = pick({
+        sc: `近1年 ${fmtPct(m.ret_1y)} / 年化波动 ${m.ann_vol}% / 最大回撤 ${m.max_dd}%`,
+        tc: `近1年 ${fmtPct(m.ret_1y)} / 年化波動 ${m.ann_vol}% / 最大回撤 ${m.max_dd}%`,
+        en: `1Y ${fmtPct(m.ret_1y)} | Ann. Vol ${m.ann_vol}% | Max DD ${m.max_dd}%`
+      });
+      return state.lang === "en"
+        ? `${i + 1}. ${nm} (${f.fund_id} | ${sec}) — ${extra}`
+        : `${i + 1}. ${nm}（${f.fund_id}｜${sec}）— ${extra}`;
+    }
+    return state.lang === "en"
+      ? `${i + 1}. ${nm} (${f.fund_id} | ${sec}) — NAV ${f.ccy} ${f.nav ?? "--"}`
+      : `${i + 1}. ${nm}（${f.fund_id}｜${sec}）— NAV ${f.ccy} ${f.nav ?? "--"}`;
+  }).join("\n");
+
+  let text = "";
+  if (state.lang === "sc") {
+    if (state.channel === "wechat") {
+      text = `【全球大盘速读 · ${dateStr}】\n\n刚更新完今天 Yahoo Finance 实时大盘与 AXA 安盛「${planName}」全量基金定量扫描：\n• 标普 500：${fmtNum(sp?.price)}（${fmtPct(sp?.chg_pct)}）｜纳指 100：${fmtNum(ndx?.price)}（${fmtPct(ndx?.chg_pct)}）\n• 恒生指数：${fmtNum(hsi?.price)}（${fmtPct(hsi?.chg_pct)}）｜上证综指：${fmtNum(ssec?.price)}（${fmtPct(ssec?.chg_pct)}）\n• 10Y 美债：${fmtNum(tn?.price)}%｜现货黄金：${fmtNum(gold?.price)}\n\n行情分化时，投连险配置最怕“谁涨得多就追谁”。我们坚持用五维量化框架（顺风动量 × 夏普效率 × 资管护城河 × 回撤派息 × 跨象限分散）持续跟踪全库基金，让进攻有纪律、防守有缓冲。\n\n本期定量观察靠前的跨赛道标的：\n${topLines}\n\n有持有 AXA 星耀 / 隽宇 II 保单的朋友，欢迎随时私信做一次免费的持仓结构与波动率体检。`;
+    } else if (state.channel === "whatsapp") {
+      text = `Hi [客户称呼]，近来可好？\n\n刚帮您跑完最新一期 Yahoo Finance 全球大盘及 AXA「${planName}」基金库数据（截至 ${dateStr}），顺手同步两个重点：\n1）市场面：标普 500 报 ${fmtNum(sp?.price)}（${fmtPct(sp?.chg_pct)}），纳指 100 收报 ${fmtNum(ndx?.price)}（${fmtPct(ndx?.chg_pct)}），10 年期美债收益率在 ${fmtNum(tn?.price)}% 一线，黄金报 ${fmtNum(gold?.price)}，整体依然是结构性分化格局。\n2）组合思路：建议保持“核心成长 + 美元派息债/多元平衡”的跨象限分散，控制回撤比盲目追涨更重要。\n\n我整理了几只近期风险收益比表现较稳健的 AXA 基金选项：\n${topLines}\n\n方便的话这周找个 10 分钟通个电话，帮您一起核对下现有保单的基金配置比例是否需要微调？`;
+    } else if (state.channel === "article") {
+      text = `# 香港 AXA 投连险怎么选基金？${dateStr} 五维量化投研周报\n\n## 一、今日全球宏观大盘速览（Yahoo Finance）\n• 美股：标普 500 报 ${fmtNum(sp?.price)}（1D ${fmtPct(sp?.chg_pct)} / YTD ${fmtPct(sp?.ret_ytd)}），纳指 100 报 ${fmtNum(ndx?.price)}（1D ${fmtPct(ndx?.chg_pct)} / YTD ${fmtPct(ndx?.ret_ytd)}）\n• 中港：恒生指数报 ${fmtNum(hsi?.price)}（${fmtPct(hsi?.chg_pct)}），上证综指报 ${fmtNum(ssec?.price)}（${fmtPct(ssec?.chg_pct)}）\n• 利率与黄金：10 年期美债收益率 ${fmtNum(tn?.price)}%，现货黄金 ${fmtNum(gold?.price)} 美元/盎司\n\n## 二、为什么我们不用“涨幅榜”选投连险基金？\nAXA 安盛「${planName}」内置上百只环球精选基金，单看短期排名极易在高波动阶段追高套牢。机构买方更看重五个维度：\n1. 宏观赛道顺风\n2. 夏普收益效率（单位风险换取多少超额收益）\n3. 基金公司与产品护城河\n4. 下行最大回撤（MDD）与派息保护\n5. 跨象限分散度（股、债、多资产低相关互补）\n\n## 三、本期 AXA「${planName}」定量观察精选\n${topLines}\n\n## 四、实操建议\n投连险是中长期复利工具，建议每季度或半年做一次组合再平衡（Rebalancing），在控制回撤的前提下稳步滚雪球。`;
+    } else {
+      text = `[客户称呼] 您好，\n\n趁着这周刚更新完 AXA「${planName}」全量基金的最新净值与历史回撤数据，给您做一份简短的持仓检视提醒：\n\n当前 10 年期美债收益率位于 ${fmtNum(tn?.price)}%，美股（纳指 ${fmtPct(ndx?.chg_pct)}）与港股（恒指 ${fmtPct(hsi?.chg_pct)}）节奏分化明显。如果您的保单组合超过半年未做再平衡，单一资产权重可能已经偏离最初设定的风险目标。\n\n近期定量模型中综合夏普与抗跌表现靠前的代表基金供您参考：\n${topLines}\n\n如果您希望查看具体某只基金近 1-2 年相对大盘（标普 500 / 恒指）的净值走势与最大回撤测算，回复我基金名称或发我最新保单截图即可，我整理好发您。`;
+    }
+  } else if (state.lang === "tc") {
+    if (state.channel === "wechat") {
+      text = `【環球大市速讀 · ${dateStr}】\n\n剛更新完今日 Yahoo Finance 即時大市與 AXA 安盛「${planName}」全量基金定量掃描：\n• 標普 500：${fmtNum(sp?.price)}（${fmtPct(sp?.chg_pct)}）｜納指 100：${fmtNum(ndx?.price)}（${fmtPct(ndx?.chg_pct)}）\n• 恆生指數：${fmtNum(hsi?.price)}（${fmtPct(hsi?.chg_pct)}）｜上證綜指：${fmtNum(ssec?.price)}（${fmtPct(ssec?.chg_pct)}）\n• 10Y 美債：${fmtNum(tn?.price)}%｜現貨黃金：${fmtNum(gold?.price)}\n\n市況分化時，投連險配置最忌「邊隻升得多就追邊隻」。我們堅持以五維量化框架（順風動量 × 夏普效率 × 資管護城河 × 回撤派息 × 跨象限分散）持續追蹤全庫基金，做到進攻有紀律、防守有緩衝。\n\n本期定量觀察靠前的跨賽道標的：\n${topLines}\n\n有持有 AXA 星耀 / 雋宇 II 保單的朋友，歡迎隨時私訊做一次免費的持倉結構與波動率體檢。`;
+    } else if (state.channel === "whatsapp") {
+      text = `Hi [客戶稱呼]，近排好嗎？\n\n剛幫您跑完最新一期 Yahoo Finance 環球大市及 AXA「${planName}」基金庫數據（截至 ${dateStr}），順手同您同步兩個重點：\n1）市場面：標普 500 報 ${fmtNum(sp?.price)}（${fmtPct(sp?.chg_pct)}），納指 100 收報 ${fmtNum(ndx?.price)}（${fmtPct(ndx?.chg_pct)}），10 年期美債收益率企穩 ${fmtNum(tn?.price)}% 水平，黃金處於 ${fmtNum(gold?.price)}，整體仍屬結構性分化格局。\n2）組合思路：建議維持「核心成長 + 美元派息債/多元平衡」的跨象限分散，控制回撤比盲目高追更重要。\n\n我整理了幾隻近期風險收益比較穩健的 AXA 基金選項：\n${topLines}\n\n方便的話今個星期約個 10 分鐘傾一傾，幫您一齊檢視下現有保單的基金配置比例需唔需要微調？`;
+    } else if (state.channel === "article") {
+      text = `# 香港 AXA 投連險點揀基金？${dateStr} 五維量化投研週報\n\n## 一、今日環球宏觀大市速覽（Yahoo Finance）\n• 美股：標普 500 報 ${fmtNum(sp?.price)}（1D ${fmtPct(sp?.chg_pct)} / YTD ${fmtPct(sp?.ret_ytd)}），納指 100 報 ${fmtNum(ndx?.price)}（1D ${fmtPct(ndx?.chg_pct)} / YTD ${fmtPct(ndx?.ret_ytd)}）\n• 中港：恆生指數報 ${fmtNum(hsi?.price)}（${fmtPct(hsi?.chg_pct)}），上證綜指報 ${fmtNum(ssec?.price)}（${fmtPct(ssec?.chg_pct)}）\n• 利率與黃金：10 年期美債收益率 ${fmtNum(tn?.price)}%，現貨黃金 ${fmtNum(gold?.price)} 美元/盎司\n\n## 二、點解我哋唔用「升幅榜」揀投連險基金？\nAXA 安盛「${planName}」內置過百隻環球精選基金，單睇短期排名極易於高波動階段追高被套。機構買方更著重五個維度：\n1. 宏觀賽道順風\n2. 夏普收益效率（單位風險換取多少超額回報）\n3. 基金公司與產品護城河\n4. 下行最大回撤（MDD）與派息保護\n5. 跨象限分散度（股、債、多資產低相關互補）\n\n## 三、本期 AXA「${planName}」定量觀察精選\n${topLines}\n\n## 四、實操建議\n投連險屬於中長期複利工具，建議每季度或半年做一次組合再平衡（Rebalancing），在控制回撤的前提下穩步增值。`;
+    } else {
+      text = `[客戶稱呼] 您好，\n\n趁著今個星期剛更新完 AXA「${planName}」全量基金的最新淨值與歷史回撤數據，為您送上一份簡短的持倉檢視提醒：\n\n目前 10 年期美債收益率位於 ${fmtNum(tn?.price)}%，美股（納指 ${fmtPct(ndx?.chg_pct)}）與港股（恆指 ${fmtPct(hsi?.chg_pct)}）節奏分化明顯。如您的保單組合超過半年未作再平衡，單一資產權重可能已偏離最初設定的風險目標。\n\n近期定量模型中綜合夏普與抗跌表現靠前的代表基金供您參考：\n${topLines}\n\n如您想查閱個別基金近 1-2 年相對大市（標普 500 / 恆指）的淨值走勢與最大回撤測算，隨時回覆基金名稱或最新保單截圖即可，我整理好發給您。`;
+    }
+  } else {
+    if (state.channel === "wechat") {
+      text = `[Global Market & AXA ILAS Pulse · ${dateStr}]\n\nJust finished today's live Yahoo Finance market scan and full quantitative screen across AXA HK's "${planName}":\n• S&P 500: ${fmtNum(sp?.price)} (${fmtPct(sp?.chg_pct)}) | Nasdaq 100: ${fmtNum(ndx?.price)} (${fmtPct(ndx?.chg_pct)})\n• Hang Seng: ${fmtNum(hsi?.price)} (${fmtPct(hsi?.chg_pct)}) | US 10Y: ${fmtNum(tn?.price)}% | Gold: $${fmtNum(gold?.price)}\n\nIn a diverging tape, chasing last month's top performer is the fastest way to suffer drawdowns. Our 5D buy-side framework evaluates every option on Macro Tailwind × Sharpe Efficiency × Manager Moat × Drawdown/Income × Cross-Asset Diversification.\n\nCross-sector standouts from this week's screen:\n${topLines}\n\nIf you hold an AXA Polaris or Pulsar II policy and would like a complimentary portfolio structure & volatility review, feel free to DM.`;
+    } else if (state.channel === "whatsapp") {
+      text = `Hi [Client Name], hope you're having a great week!\n\nI just refreshed our live Yahoo Finance macro dashboard and quantitative screen for AXA's "${planName}" (as of ${dateStr}). Two quick takeaways for your radar:\n1) Markets: S&P 500 closed at ${fmtNum(sp?.price)} (${fmtPct(sp?.chg_pct)}) and Nasdaq 100 at ${fmtNum(ndx?.price)} (${fmtPct(ndx?.chg_pct)}), while the US 10Y yield is holding around ${fmtNum(tn?.price)}% and Gold near $${fmtNum(gold?.price)}.\n2) Portfolio Positioning: Keeping a disciplined blend of core growth + USD dividend bond / multi-asset funds helps control drawdowns without stepping out of the market.\n\nA few AXA options currently ranking well on risk-adjusted efficiency:\n${topLines}\n\nWould you have 10 minutes this week to review your policy's current allocation and check if any rebalancing makes sense?`;
+    } else if (state.channel === "article") {
+      text = `# How to Screen AXA Hong Kong ILAS Funds Systematically (${dateStr} Quant Brief)\n\n## 1. Global Macro Snapshot (Yahoo Finance)\n• US Equities: S&P 500 at ${fmtNum(sp?.price)} (1D ${fmtPct(sp?.chg_pct)} / YTD ${fmtPct(sp?.ret_ytd)}), Nasdaq 100 at ${fmtNum(ndx?.price)} (1D ${fmtPct(ndx?.chg_pct)} / YTD ${fmtPct(ndx?.ret_ytd)})\n• Greater China: Hang Seng Index at ${fmtNum(hsi?.price)} (${fmtPct(hsi?.chg_pct)}), SSE Composite at ${fmtNum(ssec?.price)} (${fmtPct(ssec?.chg_pct)})\n• Rates & Gold: US 10Y Treasury Yield at ${fmtNum(tn?.price)}%, Spot Gold at $${fmtNum(gold?.price)}/oz\n\n## 2. Why Buy-Side Allocators Don't Pick Funds by Short-Term Rankings\nAXA "${planName}" offers over a hundred global investment options. Buying strictly off short-term leaderboards often leads to whipsaw risk. Instead, we score the universe across five pillars:\n1. Macro Regime & Momentum Alignment\n2. Risk-Adjusted Sharpe Efficiency\n3. Asset Manager Pedigree & Track Record\n4. Maximum Drawdown (MDD) Resilience & Income Buffer\n5. Cross-Quadrant Diversification\n\n## 3. Current Quantitative Watchlist — AXA "${planName}"\n${topLines}\n\n## 4. Implementation Discipline\nILAS plans are medium-to-long-term compounding vehicles. Reviewing allocations quarterly or semi-annually and rebalancing back to target risk weights keeps compounding steady through cycles.`;
+    } else {
+      text = `Dear [Client Name],\n\nFollowing this week's NAV and historical drawdown refresh for AXA "${planName}", here is a brief check-in on your portfolio:\n\nWith the US 10Y Treasury yield at ${fmtNum(tn?.price)}% and ongoing dispersion between US equities (Nasdaq 100 ${fmtPct(ndx?.chg_pct)}) and Hong Kong equities (HSI ${fmtPct(hsi?.chg_pct)}), portfolios that haven't been rebalanced in 6+ months can easily drift away from their intended risk profile.\n\nRepresentative options currently leading our risk-adjusted screen:\n${topLines}\n\nIf you'd like to inspect any specific fund's 1–2Y NAV curve, relative Alpha vs. S&P 500 / Hang Seng, or max drawdown profile, just reply with the fund name or your latest policy summary and I will prepare a tailored snapshot for you.`;
+    }
+  }
+
+  const sig = pick({ sc: "\n\n— 张稷 David Zhang · AXA 投连险量化投研笔记", tc: "\n\n— 張稷 David Zhang · AXA 投連險量化投研筆記", en: "\n\n— David Zhang · AXA ILAS Quantitative Research Desk" });
+  document.getElementById("copyTextarea").value = text + sig;
+}
+
+function copyCurrentText() {
+  const content = document.getElementById("copyTextarea").value + "\n\n" + t("compliance");
+  navigator.clipboard.writeText(content).then(() => showToast(t("toastCopied")));
+}
+
+/* ---------------- TAB 4: SOURCES & STATUS ---------------- */
+function renderSourcesTab() {
+  const pub = state.publicMode;
+  const statuses = [true, true, pub ? true : state.liveServer, true, (state.market.items || []).some(x => x.live)];
+  const rows = I18N[state.lang].sourceRows;
+  document.getElementById("sourceTableBody").innerHTML = rows.map((r, i) => `
+    <tr>
+      <td style="font-weight:600;">${escHtml(r[0])}</td>
+      <td class="mono" style="font-size:12px; color:#93c5fd;">${escHtml(r[1])}</td>
+      <td style="color:var(--text-2);">${escHtml(r[2])}</td>
+      <td><span class="pill ${statuses[i] ? "live" : "offline"}"><span class="dot"></span>${statuses[i] ? (pub ? t("statusSnapshot") : t("statusConnected")) : t("statusNeedServer")}</span></td>
+    </tr>
+  `).join("");
+
+  const methodEl = document.getElementById("methodBody");
+  if (methodEl) {
+    methodEl.innerHTML = pick({
+      sc: `
+        <div>• <strong>异常值清洗（Outlier Filtering）</strong>：针对公开净值源偶发的单日小数点错位尖峰（单日异动 > 40% 且次日回撤至原区间），在计算波动率与最大回撤前自动剔除，避免夏普与 MDD 失真。</div>
+        <div>• <strong>风险调整后收益真算</strong>：年化波动率按日收益率样本标准差 × √252 计算；夏普比率以 4.25% 美元无风险利率为基准；最大回撤（MDD）按全周期滚动峰值回落逐日真算。</div>
+        <div>• <strong>Yahoo Finance 大盘 Alpha 归因</strong>：在基金走势弹窗中叠加标普 500 / 纳指 100 / 恒指 / 上证 / 日经 / 黄金等基准时，按共同交易日向前对齐并归一化至起点 0%，实时呈现相对超额收益（Alpha）。</div>
+        <div>• <strong>五维动态打分与分散约束</strong>：支持通过权重滑块在「宏观顺风 / 夏普效率 / 资管护城河 / 下行抗跌与派息 / 跨象限分散」间实时切换情景，默认单赛道上限 2 只以防单一风格过度集中。</div>`,
+      tc: `
+        <div>• <strong>異常值清洗（Outlier Filtering）</strong>：針對公開淨值源偶發的單日小數點錯位尖峰（單日異動 > 40% 且次日回撤至原區間），在計算波動率與最大回撤前自動剔除，避免夏普與 MDD 失真。</div>
+        <div>• <strong>風險調整後回報真算</strong>：年化波動率按日收益率樣本標準差 × √252 計算；夏普比率以 4.25% 美元無風險利率為基準；最大回撤（MDD）按全週期滾動峰值回落逐日真算。</div>
+        <div>• <strong>Yahoo Finance 大市 Alpha 歸因</strong>：在基金走勢彈窗中疊加標普 500 / 納指 100 / 恆指 / 上證 / 日經 / 黃金等基準時，按共同交易日向前對齊並歸一化至起點 0%，即時呈現相對超額回報（Alpha）。</div>
+        <div>• <strong>五維動態打分與分散約束</strong>：支援透過權重滑塊在「宏觀順風 / 夏普效率 / 資管護城河 / 下行抗跌與派息 / 跨象限分散」間即時切換情景，默認單賽道上限 2 隻以防單一風格過度集中。</div>`,
+      en: `
+        <div>• <strong>Outlier & Spike Hygiene</strong>: Single-day decimal glitches from raw public NAV feeds (>40% jump reverting the next session) are automatically scrubbed before computing volatility and drawdown.</div>
+        <div>• <strong>True Risk-Adjusted Metrics</strong>: Annualized volatility uses sample daily return std × √252; Sharpe ratio uses a 4.25% USD risk-free baseline; Maximum Drawdown (MDD) tracks peak-to-trough decline across every verified trading day.</div>
+        <div>• <strong>Yahoo Finance Benchmark Alpha</strong>: Selecting any Yahoo Finance benchmark (S&P 500, Nasdaq 100, HSI, SSE, Nikkei, Gold, MSCI World) carry-forward aligns overlapping trading dates and rebases both curves to 0% to display live relative Alpha.</div>
+        <div>• <strong>5D Dynamic Scoring & Diversification Cap</strong>: Interactive weights rebalance across Macro Tailwind, Sharpe Efficiency, Manager Moat, Downside/Yield, and Cross-Asset Diversification, with a default 2-fund-per-sector cap to prevent single-theme crowding.</div>`
+    });
+  }
+
+  const cronEl = document.getElementById("cronCodeBlock");
+  if (cronEl) {
+    cronEl.textContent = pick({
+      sc: `# 1. 手动立即同步全量缓存\npython3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py\n\n# 2. 加入 macOS crontab（每周一/三/五 09:30 自动更新）\n30 9 * * 1,3,5 /usr/bin/python3 /Users/davidzhang/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py >> /Users/davidzhang/Documents/AXA-ILAS-Research/data/sync.log 2>&1`,
+      tc: `# 1. 手動立即同步全量緩存\npython3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py\n\n# 2. 加入 macOS crontab（每週一/三/五 09:30 自動更新）\n30 9 * * 1,3,5 /usr/bin/python3 /Users/davidzhang/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py >> /Users/davidzhang/Documents/AXA-ILAS-Research/data/sync.log 2>&1`,
+      en: `# 1. Run manual full sync now\npython3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py\n\n# 2. Add to macOS crontab (auto-sync Mon/Wed/Fri at 09:30)\n30 9 * * 1,3,5 /usr/bin/python3 /Users/davidzhang/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py >> /Users/davidzhang/Documents/AXA-ILAS-Research/data/sync.log 2>&1`
+    });
+  }
+
+  const inboxEl = document.getElementById("inboxList");
+  const files = state.statusInfo?.inbox_files || [];
+  if (files.length) {
+    inboxEl.innerHTML = files.map(f => `<div style="padding:6px 0; border-bottom:1px solid var(--border);">📄 ${escHtml(f)}</div>`).join("");
+  } else {
+    inboxEl.innerHTML = pick({
+      sc: `当前 <code>inbox/</code> 目录暂无自定义研报文件。您可以将晨星月报 PDF、AXA 最新《投资选择小册子》或内部投研纪要拖入 <code>~/Documents/AXA-ILAS-Research/inbox/</code>。`,
+      tc: `當前 <code>inbox/</code> 目錄暫無自訂研報檔案。您可將晨星月報 PDF、AXA 最新《投資選擇小冊子》或內部投研紀要拖入 <code>~/Documents/AXA-ILAS-Research/inbox/</code>。`,
+      en: `No custom research files in <code>inbox/</code> yet. Drop Morningstar PDFs, AXA Investment Options Leaflets, or internal notes into <code>~/Documents/AXA-ILAS-Research/inbox/</code>.`
+    });
+  }
+}
+
+async function checkServerStatus(silent = false) {
+  if (!state.liveServer) {
+    if (!silent) showToast(t("toastOfflineStatus"));
+    return;
+  }
+  try {
+    const r = await fetch("/api/status");
+    const j = await r.json();
+    state.statusInfo = j;
+    renderSourcesTab();
+    if (!silent) {
+      showToast(pick({
+        sc: `本地实时服务正常 · 已缓存 ${j.cached_histories} 只基金历史净值`,
+        tc: `本地即時服務正常 · 已緩存 ${j.cached_histories} 隻基金歷史淨值`,
+        en: `Local live server healthy · ${j.cached_histories} fund histories cached`
+      }));
+    }
+  } catch (e) {
+    if (!silent) showToast(pick({ sc: "检测失败：", tc: "檢測失敗：", en: "Check failed: " }) + e.message);
+  }
+}
+
+function copyCronCmd() {
+  navigator.clipboard.writeText(document.getElementById("cronCodeBlock").textContent).then(() => {
+    showToast(t("toastCronCopied"));
+  });
+}
+
+initApp();

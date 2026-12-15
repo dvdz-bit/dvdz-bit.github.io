@@ -26,6 +26,10 @@ export interface ProjectItem {
   context: BilingualText
   approach: BilingualText[]
   takeaway: BilingualText
+  liveUrl?: {
+    href: string
+    label: BilingualText
+  }
 }
 
 export interface PhotoItem {
@@ -72,6 +76,7 @@ export const UI_COPY = {
     trajectory: { en: 'Trajectory', zh: '轨迹' },
     now: { en: 'Now', zh: '此刻' },
     about: { en: 'About', zh: '关于' },
+    researchLab: { en: 'ILAS Lab', zh: '投研台' },
     connect: { en: 'Connect', zh: '联系' },
   },
   hero: {
@@ -289,6 +294,78 @@ export const UI_COPY = {
 }
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'axa-ilas-quant-desk',
+    image: '/photos/hk-central-dusk.jpg',
+    imageAlt: {
+      en: 'Victoria Harbour dusk skyline representing Hong Kong quantitative research',
+      zh: '香港中环与维港暮色天际线',
+    },
+    featured: true,
+    year: '2026',
+    category: 'quant-ai',
+    categoryLabel: { en: 'Live Research Tool', zh: '在线投研工具' },
+    title: {
+      en: 'AXA Hong Kong ILAS Quantitative Research Desk',
+      zh: 'AXA 安盛香港投连险（ILAS）全量量化投研台',
+    },
+    subtitle: {
+      en: 'Interactive trilingual workbench pairing AXA HK public fund universes with live Yahoo Finance benchmarks and 5D risk-adjusted scoring.',
+      zh: '支持简/繁/英三语切换的在线投研系统，直连安盛香港 20+ 计划公开净值与 Yahoo Finance 12 项全球大盘，真算夏普、最大回撤与大盘 Alpha。',
+    },
+    summary: {
+      en: 'Built as a zero-dependency Python & web quantitative workbench to cut through short-term performance noise in Hong Kong ILAS portfolios — combining outlier-cleaned daily NAV metrics, customizable 5D factor weights, and Yahoo Finance benchmark Alpha overlays.',
+      zh: '以零第三方依赖的 Python 与轻量前端构建的独立投研终端，旨在穿透短期涨幅榜噪音：通过清洗异常净值尖峰、真算波动率/夏普/最大回撤，并与 Yahoo Finance 全球大盘叠加测算相对超额收益（Alpha）。',
+    },
+    perspective: {
+      en: 'LIVE LAB · QUANTITATIVE RESEARCH',
+      zh: '在线实验 · 量化投研系统',
+    },
+    outcomes: [
+      { en: '20+ AXA HK Plans Indexed', zh: '覆盖 AXA 香港 20+ 投连险计划' },
+      { en: '12 Yahoo Finance Benchmarks', zh: '接入 12 项 Yahoo Finance 全球大盘' },
+      { en: 'Trilingual (SC / TC / EN)', zh: '简 / 繁 / 英三语完整切换' },
+    ],
+    metrics: [
+      {
+        label: { en: 'Universe', zh: '覆盖范围' },
+        value: { en: '20 Plans · 800+ Options', zh: '20 个计划 · 数百只精选基金' },
+      },
+      {
+        label: { en: 'Benchmarks', zh: '大盘基准' },
+        value: { en: '12 Yahoo Finance Indices', zh: '12 项 Yahoo Finance 全球指标' },
+      },
+      {
+        label: { en: 'Model', zh: '筛选引擎' },
+        value: { en: '5D Sharpe · MDD · Alpha', zh: '五维动态打分 · 回撤 · Alpha' },
+      },
+    ],
+    context: {
+      en: 'Hong Kong ILAS plans offer over a hundred underlying funds per policy, yet most investors evaluate them off static fact sheets or short-term trailing returns. A disciplined risk-adjusted lens makes portfolio construction far calmer and clearer.',
+      zh: '香港投连险单一计划往往内置上百只环球基金，但日常筛选容易停留在静态单张或短期排名。引入统一口径的风险调整收益与大盘基准对比，能让组合检视更克制透明。',
+    },
+    approach: [
+      {
+        en: 'Connect directly to public AXA HK fund-price endpoints and Yahoo Finance chart APIs with automatic spike/outlier scrubbing before computing volatility, Sharpe, and maximum drawdown.',
+        zh: '直连 AXA 香港官网公开净值接口与 Yahoo Finance 行情接口，并在计算年化波动率、夏普比率与最大回撤前自动剔除异常小数点尖峰。',
+      },
+      {
+        en: 'Provide interactive 5D factor weight sliders with cross-sector diversification constraints and normalized fund-vs-benchmark Alpha charts.',
+        zh: '提供可实时拖动的五维权重滑块、单赛道集中度上限约束，以及基金与标普 500 / 纳指 / 恒指 / 黄金等大盘的归一化 Alpha 双线对比图。',
+      },
+    ],
+    takeaway: {
+      en: 'Strictly for independent quantitative research and educational exploration — not investment advice or policy solicitation.',
+      zh: '本工具仅供独立量化研究与一般市场资讯参考，不构成任何投资建议或保单招揽。',
+    },
+    liveUrl: {
+      href: '/axa-ilas/',
+      label: {
+        en: 'Open AXA ILAS Research Desk',
+        zh: '进入 AXA 投连险量化投研台',
+      },
+    },
+  },
   {
     id: 'multi-currency-liquidity',
     image: '/photos/hk-harbour-sunbeam.jpg',
