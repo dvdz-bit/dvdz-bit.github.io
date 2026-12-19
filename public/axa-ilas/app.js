@@ -126,8 +126,10 @@ const I18N = {
     statusClosed: "暂停新投",
     btnDeepChart: "深度走势 & 真算",
     btnDeepShort: "深度真算",
-    btnFactsheetShort: "官网单张",
-    btnFactsheet: "📄 直达官方基金报告 PDF ↗",
+    btnFactsheetShort: "安盛官网",
+    btnFactsheet: "🏛️ 安盛官网该基金文件页 ↗",
+    btnAxaOfficialPage: "🏛️ 安盛官网该基金文件页 ↗",
+    btnDirectPdf: "📄 直开基金报告 PDF ↗",
     btnKfs: "📋 产品资料概要 KFS ↗",
     divCurveToggleLabel: "📊 曲线模式（含分红 vs 不含分红）：",
     curveBoth: "双线叠加对比",
@@ -345,8 +347,10 @@ const I18N = {
     statusClosed: "暫停新投",
     btnDeepChart: "深度走勢 & 真算",
     btnDeepShort: "深度真算",
-    btnFactsheetShort: "官網單張",
-    btnFactsheet: "📄 直達官方基金報告 PDF ↗",
+    btnFactsheetShort: "安盛官網",
+    btnFactsheet: "🏛️ 安盛官網該基金文件頁 ↗",
+    btnAxaOfficialPage: "🏛️ 安盛官網該基金文件頁 ↗",
+    btnDirectPdf: "📄 直開基金報告 PDF ↗",
     btnKfs: "📋 產品資料概要 KFS ↗",
     divCurveToggleLabel: "📊 曲線模式（含分紅 vs 不含分紅）：",
     curveBoth: "雙線疊加對比",
@@ -564,8 +568,10 @@ const I18N = {
     statusClosed: "Closed",
     btnDeepChart: "Deep Chart & Quant",
     btnDeepShort: "Deep Quant",
-    btnFactsheetShort: "Factsheet",
-    btnFactsheet: "📄 Open Official Factsheet PDF ↗",
+    btnFactsheetShort: "AXA Page",
+    btnFactsheet: "🏛️ AXA Official Fund Docs ↗",
+    btnAxaOfficialPage: "🏛️ AXA Official Fund Docs ↗",
+    btnDirectPdf: "📄 Direct Factsheet PDF ↗",
     btnKfs: "📋 Key Facts Statement (KFS) ↗",
     divCurveToggleLabel: "📊 Curve Mode (With vs Without Dividend):",
     curveBoth: "Both Curves",
@@ -763,6 +769,12 @@ function getSectorName(f) {
   if (state.lang === "en") return f.sector_en || SECTOR_EN_FALLBACK[f.sector_code] || "Global Equity";
   if (state.lang === "tc") return f.sector_tc || f.sector_sc || "";
   return f.sector_sc || f.sector_tc || "";
+}
+
+function getAxaPageUrl(f) {
+  if (!f) return "";
+  if (state.lang === "en") return f.axa_page_en || f.axa_page_tc || f.doc_page_en || f.doc_en || "";
+  return f.axa_page_tc || f.axa_page_en || f.doc_page_tc || f.doc_tc || "";
 }
 
 function getDocUrl(f) {
@@ -2259,7 +2271,7 @@ function renderFundsView() {
         <div class="pick-actions">
           <button class="btn sm primary" onclick="openFundModal('${f.fund_id}')">📈 ${t("btnDeepChart")}</button>
           <button class="btn sm btn-cmp ${isCmp ? "selected" : ""}" style="flex:0 0 auto;" onclick="toggleCompareFund('${f.fund_id}')">${isCmp ? "✓ " + t("btnAddedCompare") : "⚖️ " + t("btnAddCompare")}</button>
-          ${docUrl ? `<a class="btn sm" style="flex:0 0 auto;" href="${docUrl}" target="_blank" rel="noopener noreferrer">PDF</a>` : ""}
+          ${getAxaPageUrl(f) ? `<a class="btn sm" style="flex:0 0 auto;" href="${getAxaPageUrl(f)}" target="_blank" rel="noopener noreferrer" title="${escHtml(t("btnAxaOfficialPage"))}">🏛️ ${t("btnFactsheetShort")}</a>` : ""}
         </div>
       </div>
     `;
@@ -2348,7 +2360,7 @@ function renderFundTable() {
         <td class="td-num" style="white-space:nowrap;">
           <button class="btn sm primary" onclick="openFundModal('${f.fund_id}')">${t("btnDeepShort")}</button>
           <button class="btn sm btn-cmp ${isCmp ? "selected" : ""}" style="margin-left:4px;" onclick="toggleCompareFund('${f.fund_id}')">${isCmp ? "✓" : "+"} ⚖️</button>
-          ${docUrl ? `<a class="btn sm" style="margin-left:4px;" href="${docUrl}" target="_blank" rel="noopener noreferrer">PDF</a>` : ""}
+          ${getAxaPageUrl(f) ? `<a class="btn sm" style="margin-left:4px;" href="${getAxaPageUrl(f)}" target="_blank" rel="noopener noreferrer" title="${escHtml(t("btnAxaOfficialPage"))}">${t("btnFactsheetShort")}</a>` : ""}
         </td>
       </tr>
     `;
@@ -2586,9 +2598,19 @@ function renderModalSkeleton(fund) {
   updateModalCompareBtn(fund);
   const divWrap = document.getElementById("modalDivHistoryWrap");
   if (divWrap) divWrap.style.display = "none";
-  const docUrl = getDocUrl(fund) || "https://www.axa.com.hk/en/fund-prices";
+  const axaPageUrl = getAxaPageUrl(fund) || "https://www.axa.com.hk/zh/downloads/investment/polaris-investment-insurance-plan";
+  const axaPageLink = document.getElementById("modalAxaPageLink");
+  if (axaPageLink) axaPageLink.href = axaPageUrl;
+  const docUrl = getDocUrl(fund);
   const docLink = document.getElementById("modalDocLink");
-  if (docLink) docLink.href = docUrl;
+  if (docLink) {
+    if (docUrl && fund.doc_direct) {
+      docLink.href = docUrl;
+      docLink.style.display = "inline-flex";
+    } else {
+      docLink.style.display = "none";
+    }
+  }
   const kfsUrl = getKfsUrl(fund);
   const kfsLink = document.getElementById("modalKfsLink");
   if (kfsLink) {
