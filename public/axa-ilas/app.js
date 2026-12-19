@@ -16,6 +16,9 @@ const I18N = {
     mobTabMarket: "全球大盘",
     mobTabFunds: "AXA 基金",
     mobTabSources: "数据方法",
+    newsTitle: "市场异动驱动头条 · Why Markets Are Moving",
+    newsSub: "WSJ / CNBC 一线市场信源 · 仅筛选与 12 项大盘波动相关的宏观催化 · 每 10 分钟自动同步",
+    btnRefreshNews: "刷新头条",
     goalSectionTitle: "第一步：先选您的投资目标（一键匹配精选方案）",
     goalSectionSub: "无需死记 200 只基金名字，点选最贴合您现阶段心态的目标，系统自动同步 Top 6 精选与参考搭配比例",
     btnToggleCio: "专业 CIO 五维权重参数 ▾",
@@ -241,6 +244,9 @@ const I18N = {
     mobTabMarket: "環球大市",
     mobTabFunds: "AXA 基金",
     mobTabSources: "數據方法",
+    newsTitle: "市場異動驅動頭條 · Why Markets Are Moving",
+    newsSub: "WSJ / CNBC 一線市場信源 · 僅篩選與 12 項大市波動相關的宏觀催化 · 每 10 分鐘自動同步",
+    btnRefreshNews: "刷新頭條",
     goalSectionTitle: "第一步：先選您的投資目標（一鍵匹配精選方案）",
     goalSectionSub: "無需死記 200 隻基金名字，點選最貼合您現階段心態的目標，系統自動同步 Top 6 精選與參考搭配比例",
     btnToggleCio: "專業 CIO 五維權重參數 ▾",
@@ -466,6 +472,9 @@ const I18N = {
     mobTabMarket: "Markets",
     mobTabFunds: "AXA Funds",
     mobTabSources: "Data",
+    newsTitle: "Why Markets Are Moving · Curated Headlines",
+    newsSub: "WSJ & CNBC Markets only · Filtered strictly for catalysts driving our 12 benchmarks · Auto-syncs every 10m",
+    btnRefreshNews: "Refresh",
     goalSectionTitle: "Step 1: Choose Your Investment Goal (Instant Guided Picks)",
     goalSectionSub: "No need to memorize 200 fund names — pick the goal that matches your mindset to unlock Top 6 picks & a plain-English recipe",
     btnToggleCio: "Pro CIO 5D Quant Weights ▾",
@@ -711,12 +720,21 @@ function getMarketApiBase() {
 }
 
 let marketPollTimer = null;
+let newsPollTimer = null;
 function startMarketLivePolling() {
   if (marketPollTimer) clearInterval(marketPollTimer);
   // Auto-sync live Yahoo Finance quotes every 20 seconds when tab/app is visible
   marketPollTimer = setInterval(() => {
     if (!document.hidden) refreshMarketLive(true);
   }, 20000);
+}
+
+function startNewsLivePolling() {
+  if (newsPollTimer) clearInterval(newsPollTimer);
+  // Refresh curated WSJ / CNBC market-moving news every 10 minutes (institutional cadence, zero layout churn)
+  newsPollTimer = setInterval(() => {
+    if (!document.hidden) refreshMarketNews(true);
+  }, 600000);
 }
 
 const _urlLang = new URLSearchParams(window.location.search).get("lang");
@@ -740,6 +758,8 @@ const state = {
   histories: {},
   market: { items: [], fetched_iso: "--" },
   marketHistories: {},
+  news: { items: [], fetched_iso: "", loading: false },
+  newsExpanded: false,
   dividendSummary: {},
   verification: {},
   generatedAt: "--",
@@ -874,10 +894,12 @@ async function initApp() {
   if (state.liveServer && !forcedPublic) {
     checkServerStatus(true);
   }
-  // Always pull fresh live Yahoo Finance quotes (via local server or Cloudflare Edge Worker) and poll every 20s
+  // Always pull fresh live Yahoo Finance quotes (20s) and curated WSJ/CNBC market-moving news (10m)
   if (window.location.protocol.startsWith("http")) {
     refreshMarketLive(true);
     startMarketLivePolling();
+    refreshMarketNews(true);
+    startNewsLivePolling();
   }
 }
 
@@ -1132,6 +1154,7 @@ function setLang(lang, isInit = false) {
   renderVerifyBox();
   renderMarketGroupChips();
   renderMarket();
+  renderMarketNews();
   renderSectorChips();
   renderFundsView();
   regenerateCopy();
@@ -1308,8 +1331,172 @@ function renderMarketGroupChips() {
 
 function setMarketGroup(code) {
   state.marketGroup = code;
+  state.newsExpanded = false;
   renderMarketGroupChips();
   renderMarket();
+  renderMarketNews();
+}
+
+const NEWS_TAG_META = {
+  us_eq:   { cls: "nt-us",    sc: "美股",          tc: "美股",          en: "US Equities" },
+  rates:   { cls: "nt-rates", sc: "利率 / 央行",    tc: "利率 / 央行",    en: "Rates & CBs" },
+  apac_eu: { cls: "nt-apac",  sc: "亚太 / 欧股",    tc: "亞太 / 歐股",    en: "APAC & Europe" },
+  comm_fx: { cls: "nt-comm",  sc: "黄金 / 原油 / 汇率", tc: "黃金 / 原油 / 匯率", en: "Gold / Oil / FX" }
+};
+
+function formatNewsAgo(tsSec) {
+  if (!tsSec) return "";
+  const diff = Math.max(0, Math.floor(Date.now() / 1000) - Number(tsSec));
+  if (diff < 120) return pick({ sc: "刚刚", tc: "剛剛", en: "Just now" });
+  if (diff < 3600) {
+    const m = Math.floor(diff / 60);
+    return pick({ sc: `${m} 分钟前`, tc: `${m} 分鐘前`, en: `${m}m ago` });
+  }
+  if (diff < 86400) {
+    const h = Math.floor(diff / 3600);
+    return pick({ sc: `${h} 小时前`, tc: `${h} 小時前`, en: `${h}h ago` });
+  }
+  const d = Math.floor(diff / 86400);
+  return pick({ sc: `${d} 天前`, tc: `${d} 天前`, en: `${d}d ago` });
+}
+
+function buildNewsRowHtml(item) {
+  const tm = NEWS_TAG_META[item.tag] || NEWS_TAG_META.us_eq;
+  const tagTxt = tm[state.lang] || tm.en;
+  const ago = formatNewsAgo(item.published_ts);
+  return `
+    <a class="news-row" href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+      <div class="news-line1">
+        <span class="news-tag ${tm.cls}">${escHtml(tagTxt)}</span>
+        <span class="news-title">${escHtml(item.title)}</span>
+      </div>
+      <div class="news-meta">
+        <span class="news-src">${escHtml(item.source)}</span>
+        <span>${escHtml(ago)}</span>
+        <span style="margin-left:auto; opacity:0.75;">↗</span>
+      </div>
+    </a>
+  `;
+}
+
+async function refreshMarketNews(silent = false) {
+  const btn = document.getElementById("btnRefreshNews");
+  if (btn && !silent) btn.disabled = true;
+  state.news.loading = true;
+  if (!state.news.items.length) renderMarketNews();
+  try {
+    const qs = silent ? "" : `?_t=${Date.now()}`;
+    const r = await fetch(`${CLOUD_MARKET_API}/api/news${qs}`, { cache: "no-store" });
+    const j = await r.json();
+    if (j.ok && Array.isArray(j.items)) {
+      state.news = { items: j.items, fetched_iso: j.fetched_iso || "", loading: false };
+      renderMarketNews();
+      if (document.getElementById("marketModal")?.classList.contains("open") && state.marketModalItem) {
+        renderMarketModalNews(state.marketModalItem);
+      }
+      if (!silent) {
+        showToast(pick({
+          sc: `已更新 WSJ / CNBC 异动头条（${j.items.length} 条精选）`,
+          tc: `已更新 WSJ / CNBC 異動頭條（${j.items.length} 條精選）`,
+          en: `Updated WSJ / CNBC market-moving headlines (${j.items.length})`
+        }));
+      }
+    }
+  } catch (e) {
+    state.news.loading = false;
+    if (!silent) showToast(pick({ sc: "新闻刷新失败", tc: "新聞刷新失敗", en: "News refresh failed" }));
+  } finally {
+    state.news.loading = false;
+    if (btn) btn.disabled = false;
+  }
+}
+
+function toggleMoreNews() {
+  state.newsExpanded = !state.newsExpanded;
+  renderMarketNews();
+}
+
+function renderMarketNews() {
+  const listEl = document.getElementById("marketNewsList");
+  const expandWrap = document.getElementById("newsExpandWrap");
+  const expandBtn = document.getElementById("btnToggleMoreNews");
+  const metaEl = document.getElementById("newsSourceMeta");
+  if (!listEl) return;
+
+  if (metaEl && state.news.fetched_iso) {
+    metaEl.textContent = pick({
+      sc: `WSJ / CNBC 一线市场信源 · 仅筛选 12 项大盘相关催化 · 每 10 分钟自动同步 · 最近更新 ${state.news.fetched_iso.slice(11, 19)} HKT`,
+      tc: `WSJ / CNBC 一線市場信源 · 僅篩選 12 項大市相關催化 · 每 10 分鐘自動同步 · 最近更新 ${state.news.fetched_iso.slice(11, 19)} HKT`,
+      en: `WSJ & CNBC Markets · Filtered strictly for our 12 benchmarks · Syncs every 10m · Updated ${state.news.fetched_iso.slice(11, 19)} HKT`
+    });
+  }
+
+  const all = state.news.items || [];
+  if (!all.length) {
+    listEl.innerHTML = `<div class="muted" style="font-size:12.5px; padding:10px 4px;">${
+      state.news.loading
+        ? pick({ sc: "正在从 WSJ / CNBC 同步市场异动头条...", tc: "正在從 WSJ / CNBC 同步市場異動頭條...", en: "Loading curated WSJ & CNBC market catalysts..." })
+        : pick({ sc: "暂无匹配头条，点击右上角刷新重试。", tc: "暫無匹配頭條，點擊右上角刷新重試。", en: "No matching headlines yet — click Refresh." })
+    }</div>`;
+    if (expandWrap) expandWrap.style.display = "none";
+    return;
+  }
+
+  const grp = state.marketGroup || "all";
+  let filtered = grp === "all"
+    ? all
+    : all.filter(it => (it.groups || []).includes(grp));
+  if (!filtered.length) filtered = all;
+
+  const isMobile = window.innerWidth <= 768;
+  const baseLimit = isMobile ? 4 : 5;
+  const maxLimit = Math.min(12, filtered.length);
+  const shown = state.newsExpanded ? filtered.slice(0, maxLimit) : filtered.slice(0, baseLimit);
+
+  listEl.innerHTML = shown.map(buildNewsRowHtml).join("");
+  if (expandWrap && expandBtn) {
+    if (filtered.length > baseLimit) {
+      expandWrap.style.display = "block";
+      expandBtn.textContent = state.newsExpanded
+        ? pick({ sc: "收起头条 ▴", tc: "收起頭條 ▴", en: "Show Less ▴" })
+        : pick({ sc: `展开更多（共 ${maxLimit} 条）▾`, tc: `展開更多（共 ${maxLimit} 條）▾`, en: `Show More (${maxLimit}) ▾` });
+    } else {
+      expandWrap.style.display = "none";
+    }
+  }
+}
+
+function renderMarketModalNews(item) {
+  const box = document.getElementById("mModalNewsBox");
+  if (!box || !item) return;
+  const all = state.news.items || [];
+  if (!all.length) {
+    box.style.display = "none";
+    return;
+  }
+  let matched = all.filter(n => (n.symbols || []).includes(item.symbol));
+  if (matched.length < 2) {
+    const grpKey = (item.group === "rates" || item.group === "volatility")
+      ? "rates_vol"
+      : (item.group === "commodity" || item.group === "fx")
+        ? "comm_fx"
+        : "equity";
+    const extra = all.filter(n => !matched.includes(n) && (n.groups || []).includes(grpKey));
+    matched = [...matched, ...extra];
+  }
+  const top = matched.slice(0, 3);
+  if (!top.length) {
+    box.style.display = "none";
+    return;
+  }
+  box.style.display = "block";
+  box.innerHTML = `
+    <div class="modal-news-head">
+      <span>📰 ${pick({ sc: "相关异动驱动头条（WSJ / CNBC 原文）", tc: "相關異動驅動頭條（WSJ / CNBC 原文）", en: "Related Market Catalysts (WSJ / CNBC)" })}</span>
+      <span class="muted" style="font-size:11px;">${pick({ sc: "点击看原文 ↗", tc: "點擊看原文 ↗", en: "Click to read ↗" })}</span>
+    </div>
+    <div class="news-list">${top.map(buildNewsRowHtml).join("")}</div>
+  `;
 }
 
 function setMarketHorizon(h) {
@@ -1504,6 +1691,7 @@ async function openMarketModal(symbol) {
   state.marketModalRange = "1y";
   document.getElementById("marketModal").classList.add("open");
   updateMarketRangeButtons("1y");
+  renderMarketModalNews(item);
   await loadMarketModalRange("1y");
 }
 
