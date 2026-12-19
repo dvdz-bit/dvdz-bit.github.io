@@ -866,15 +866,26 @@ function applyModeLayout() {
   setDisp("btnPull2Y", !pub);
 }
 
+function getLiveSyncIso() {
+  const mIso = state.market && state.market.fetched_iso;
+  if (mIso && mIso.length >= 19) return mIso;
+  return state.generatedAt || "";
+}
+
 function updateConnPill() {
   const pill = document.getElementById("connPill");
   const text = document.getElementById("connText");
+  const liveIso = getLiveSyncIso();
+  const hhmmss = liveIso.length >= 19 ? liveIso.slice(11, 19) : "";
+  const isCloudLive = !!(state.market && state.market.source && /Live/i.test(state.market.source) && hhmmss);
   if (state.liveServer && !state.publicMode) {
     pill.className = "pill live";
-    text.textContent = t("connLive");
+    text.textContent = hhmmss ? `${t("connLive")} · ${hhmmss}` : t("connLive");
   } else if (state.publicMode) {
     pill.className = "pill live";
-    text.textContent = `${t("connPublic")} · ${(state.generatedAt || "").slice(5, 10)}`;
+    text.textContent = isCloudLive
+      ? pick({ sc: `实时同步 · ${hhmmss}`, tc: `即時同步 · ${hhmmss}`, en: `Live Sync · ${hhmmss}` })
+      : `${t("connPublic")} · ${(state.generatedAt || "").slice(5, 10)}`;
   } else {
     pill.className = "pill offline";
     text.textContent = t("connOffline");
@@ -913,7 +924,8 @@ function renderVerifyBox() {
   document.getElementById("vOrion2").textContent = (v.orion2_count || (state.plansFunds.OR2W || []).length || "--") + sep + u;
   document.getElementById("vSig3").textContent = (v.signature3_count || (state.plansFunds.RP3W || []).length || "--") + sep + u;
   document.getElementById("vTotalPlans").textContent = `${state.plans.length} ${t("unitPlan")}`;
-  document.getElementById("vSyncTime").textContent = (state.generatedAt || "--").slice(5, 16);
+  const liveIso = getLiveSyncIso();
+  document.getElementById("vSyncTime").textContent = liveIso ? liveIso.slice(5, 19) : "--";
 }
 
 function setLang(lang, isInit = false) {
@@ -1054,11 +1066,15 @@ async function refreshMarketLive(silent = false) {
   if (!silent) showToast(t("toastRefreshingMarket"));
   try {
     const base = getMarketApiBase();
-    const qs = base ? "" : `?force=${silent ? "0" : "1"}`;
+    const qs = base
+      ? (silent ? "" : `?_t=${Date.now()}`)
+      : `?force=${silent ? "0" : "1"}`;
     const r = await fetch(`${base}/api/market${qs}`, { cache: "no-store" });
     const j = await r.json();
     if (j.ok && Array.isArray(j.items) && j.items.some(x => x.live)) {
       state.market = j;
+      renderVerifyBox();
+      updateConnPill();
       renderMarket();
       if (!state.publicMode) regenerateCopy();
       renderSourcesTab();
@@ -1135,13 +1151,21 @@ function renderMarket() {
   const yfPill = document.getElementById("yahooStatusPill");
   const yfText = document.getElementById("yahooStatusText");
   const anyLive = allItems.some(x => x.live);
+  const liveIso = getLiveSyncIso();
+  const hhmmss = liveIso.length >= 19 ? liveIso.slice(11, 19) : "";
   if (yfPill && yfText) {
     if (state.liveServer && anyLive && !state.publicMode) {
       yfPill.className = "pill live";
-      yfText.textContent = t("yahooLivePill");
+      yfText.textContent = hhmmss ? `${t("yahooLivePill")} · ${hhmmss} HKT` : t("yahooLivePill");
     } else if (state.publicMode) {
       yfPill.className = "pill live";
-      yfText.textContent = t("yahooPublicPill");
+      yfText.textContent = hhmmss
+        ? pick({
+            sc: `Yahoo Finance 实时行情 · ${hhmmss} HKT（每 20s 自动同步）`,
+            tc: `Yahoo Finance 即時行情 · ${hhmmss} HKT（每 20s 自動同步）`,
+            en: `Yahoo Finance Live · ${hhmmss} HKT (Auto-syncs every 20s)`
+          })
+        : t("yahooPublicPill");
     } else {
       yfPill.className = "pill offline";
       yfText.textContent = t("yahooOfflinePill");
