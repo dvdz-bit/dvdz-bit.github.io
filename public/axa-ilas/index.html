@@ -9,9 +9,21 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AXA ILAS" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="./manifest.webmanifest?v=202612191027" />
-  <link rel="icon" type="image/png" href="./favicon.png?v=202612191027" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612191027" />
+  <link rel="manifest" href="./manifest.webmanifest?v=202612191040" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=202612191040" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612191040" />
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search).get("theme");
+        var saved = q === "light" || q === "dark" ? q : localStorage.getItem("axa_ilas_theme");
+        var theme = saved === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#060b16");
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg-0: #060b16;
@@ -19,6 +31,7 @@
       --bg-2: #111b31;
       --bg-card: rgba(16, 26, 48, 0.82);
       --bg-card-solid: #101a30;
+      --bg-inset: rgba(6, 11, 22, 0.62);
       --border: rgba(148, 163, 184, 0.14);
       --border-strong: rgba(96, 165, 250, 0.32);
       --axa-navy: #00008f;
@@ -28,6 +41,12 @@
       --text-1: #f8fafc;
       --text-2: #cbd5e1;
       --text-3: #94a3b8;
+      --brand-gold: #e2c275;
+      --gold-text: #fcd34d;
+      --gold-soft: #fde68a;
+      --blue-text: #93c5fd;
+      --sky-text: #7dd3fc;
+      --green-text: #86efac;
       --up: #22c55e;
       --up-bg: rgba(34, 197, 94, 0.12);
       --down: #f43f5e;
@@ -35,9 +54,59 @@
       --amber: #f59e0b;
       --amber-bg: rgba(245, 158, 11, 0.14);
       --purple: #a78bfa;
+      --chart-grid: rgba(148, 163, 184, 0.16);
+      --chart-grid-soft: rgba(148, 163, 184, 0.10);
+      --chart-zero: rgba(255, 255, 255, 0.28);
+      --chart-cross: rgba(255, 255, 255, 0.45);
+      --chart-text: #94a3b8;
+      --chart-axis-cap: #64748b;
+      --chart-dot-stroke: #0b1222;
+      --chart-line-up: #38bdf8;
+      --chart-line-down: #fb7185;
       --radius: 14px;
       --radius-sm: 10px;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="light"] {
+      --bg-0: #f5f7fb;
+      --bg-1: #ffffff;
+      --bg-2: #eef2f7;
+      --bg-card: #ffffff;
+      --bg-card-solid: #ffffff;
+      --bg-inset: #f8fafc;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(0, 0, 143, 0.20);
+      --axa-navy: #00008f;
+      --axa-blue: #1d4ed8;
+      --axa-sky: #1d4ed8;
+      --axa-red: #e11d48;
+      --text-1: #0f172a;
+      --text-2: #334155;
+      --text-3: #64748b;
+      --brand-gold: #9a6e1c;
+      --gold-text: #b45309;
+      --gold-soft: #92400e;
+      --blue-text: #1d4ed8;
+      --sky-text: #0369a1;
+      --green-text: #15803d;
+      --up: #15803d;
+      --up-bg: rgba(22, 163, 74, 0.11);
+      --down: #dc2626;
+      --down-bg: rgba(220, 38, 38, 0.10);
+      --amber: #b45309;
+      --amber-bg: rgba(217, 119, 6, 0.11);
+      --purple: #6d28d9;
+      --chart-grid: rgba(15, 23, 42, 0.09);
+      --chart-grid-soft: rgba(15, 23, 42, 0.06);
+      --chart-zero: rgba(15, 23, 42, 0.28);
+      --chart-cross: rgba(15, 23, 42, 0.38);
+      --chart-text: #64748b;
+      --chart-axis-cap: #475569;
+      --chart-dot-stroke: #ffffff;
+      --chart-line-up: #0284c7;
+      --chart-line-down: #e11d48;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -115,7 +184,7 @@
       gap: 8px;
     }
     .brand-person {
-      color: #f8fafc;
+      color: var(--text-1);
       font-weight: 800;
       letter-spacing: 0.3px;
     }
@@ -126,7 +195,7 @@
       display: inline-block;
     }
     .brand-practice {
-      color: #e2c275;
+      color: var(--brand-gold);
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.3px;
@@ -925,6 +994,332 @@
       background: var(--axa-blue); color: #fff; font-weight: 800; font-size: 12px;
       display: grid; place-items: center;
     }
+
+    /* Theme Toggle Control */
+    .theme-seg button {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+    }
+
+    /* ==================== LIGHT MODE (CLEAN WHITE PRIVATE-WEALTH THEME) ==================== */
+    html[data-theme="light"],
+    html[data-theme="light"] body {
+      background:
+        radial-gradient(960px 440px at 6% -6%, rgba(0, 0, 143, 0.06), transparent 62%),
+        radial-gradient(760px 380px at 95% 0%, rgba(225, 29, 72, 0.035), transparent 55%),
+        var(--bg-0);
+      color: var(--text-1);
+    }
+    html[data-theme="light"] .topbar {
+      background: rgba(255, 255, 255, 0.90);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .brand-logo {
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 143, 0.22));
+    }
+    html[data-theme="light"] .brand-logo:hover {
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 143, 0.34));
+    }
+    html[data-theme="light"] .brand-sep {
+      background: linear-gradient(180deg, rgba(154, 110, 28, 0.15), rgba(154, 110, 28, 0.78), rgba(154, 110, 28, 0.15));
+    }
+    html[data-theme="light"] .footer-site-btn {
+      border-color: rgba(154, 110, 28, 0.36);
+      background: rgba(180, 136, 50, 0.09);
+      color: #855a12;
+    }
+    html[data-theme="light"] .footer-site-btn:hover {
+      background: rgba(180, 136, 50, 0.17);
+      border-color: rgba(154, 110, 28, 0.65);
+    }
+    html[data-theme="light"] .pill {
+      background: #f1f5f9;
+      border-color: rgba(15, 23, 42, 0.10);
+      color: var(--text-2);
+    }
+    html[data-theme="light"] .pill.live {
+      border-color: rgba(22, 163, 74, 0.28);
+      background: rgba(22, 163, 74, 0.10);
+      color: #15803d;
+    }
+    html[data-theme="light"] .pill.offline {
+      border-color: rgba(217, 119, 6, 0.32);
+      background: rgba(217, 119, 6, 0.10);
+      color: #b45309;
+    }
+    html[data-theme="light"] .dot {
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.16);
+    }
+    html[data-theme="light"] .seg {
+      background: #eef2f7;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .seg button {
+      color: #475569;
+    }
+    html[data-theme="light"] .seg button.active {
+      background: linear-gradient(135deg, #00008f, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 143, 0.24);
+    }
+    html[data-theme="light"] select.plan-select,
+    html[data-theme="light"] .bench-select {
+      background: #ffffff;
+      color: var(--text-1);
+      border-color: rgba(0, 0, 143, 0.20);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .btn {
+      background: #ffffff;
+      color: var(--text-1);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    html[data-theme="light"] .btn:hover {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+      color: #00008f;
+    }
+    html[data-theme="light"] .btn.primary {
+      background: linear-gradient(135deg, #00008f, #1d4ed8);
+      border-color: #00008f;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 143, 0.20);
+    }
+    html[data-theme="light"] .btn.primary:hover {
+      color: #ffffff;
+      filter: brightness(1.07);
+    }
+    html[data-theme="light"] .nav-tab {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.08);
+      color: #334155;
+    }
+    html[data-theme="light"] .nav-tab:hover {
+      background: #eff6ff;
+      border-color: rgba(29, 78, 216, 0.25);
+      color: #00008f;
+    }
+    html[data-theme="light"] .nav-tab.active {
+      background: linear-gradient(135deg, #00008f, #1d4ed8);
+      border-color: #00008f;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 143, 0.22);
+    }
+    html[data-theme="light"] .hero {
+      background: linear-gradient(125deg, #ffffff 0%, #f1f5ff 64%, #fff5f7 100%);
+      border: 1px solid rgba(0, 0, 143, 0.15);
+      border-top: 3px solid #00008f;
+      box-shadow: 0 10px 30px rgba(0, 0, 143, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .hero h1 {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .verify-box {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 143, 0.12);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .verify-box-title {
+      color: #9a6e1c;
+    }
+    html[data-theme="light"] .verify-item strong {
+      color: #15803d;
+    }
+    html[data-theme="light"] .m-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .m-card:hover {
+      border-color: #1d4ed8;
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 0, 143, 0.10);
+    }
+    html[data-theme="light"] .m-sym,
+    html[data-theme="light"] .m-sub-pill {
+      background: #f1f5f9;
+      color: #475569;
+    }
+    html[data-theme="light"] .m-price {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .badge-flat {
+      color: #475569;
+      background: #e2e8f0;
+    }
+    html[data-theme="light"] .bar-track,
+    html[data-theme="light"] .decomp-track {
+      background: #e2e8f0;
+    }
+    html[data-theme="light"] .decomp-zero {
+      background: rgba(15, 23, 42, 0.35);
+    }
+    html[data-theme="light"] .preset-btn,
+    html[data-theme="light"] .chip {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.11);
+      color: #334155;
+    }
+    html[data-theme="light"] .preset-btn:hover,
+    html[data-theme="light"] .chip:hover {
+      border-color: rgba(29, 78, 216, 0.35);
+      color: #00008f;
+    }
+    html[data-theme="light"] .preset-btn.active {
+      background: rgba(0, 0, 143, 0.09);
+      border-color: #00008f;
+      color: #00008f;
+    }
+    html[data-theme="light"] .chip.active {
+      background: #00008f;
+      border-color: #00008f;
+      color: #ffffff;
+    }
+    html[data-theme="light"] .slider-card,
+    html[data-theme="light"] .viz-subbox,
+    html[data-theme="light"] .bench-bar,
+    html[data-theme="light"] .kpi-box,
+    html[data-theme="light"] .chart-wrap,
+    html[data-theme="light"] .mini-stats,
+    html[data-theme="light"] .pwa-step {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .slider-val {
+      color: #00008f;
+    }
+    html[data-theme="light"] .pick-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="light"] .pick-card:hover {
+      border-color: #1d4ed8;
+      box-shadow: 0 12px 26px rgba(0, 0, 143, 0.10);
+    }
+    html[data-theme="light"] .rank-badge {
+      background: rgba(0, 0, 143, 0.08);
+      color: #00008f;
+      border-color: rgba(0, 0, 143, 0.22);
+    }
+    html[data-theme="light"] .score-num {
+      color: #00008f;
+    }
+    html[data-theme="light"] .pick-name {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .tag {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .tag.verified {
+      background: rgba(22, 163, 74, 0.10);
+      color: #15803d;
+      border-color: rgba(22, 163, 74, 0.26);
+    }
+    html[data-theme="light"] .tag.div,
+    html[data-theme="light"] .tag.income {
+      background: rgba(217, 119, 6, 0.11);
+      color: #92400e;
+      border-color: rgba(217, 119, 6, 0.30);
+    }
+    html[data-theme="light"] .tag.growth {
+      background: rgba(2, 132, 199, 0.10);
+      color: #0369a1;
+      border-color: rgba(2, 132, 199, 0.26);
+    }
+    html[data-theme="light"] .tag.quad {
+      background: rgba(109, 40, 217, 0.09);
+      color: #5b21b6;
+      border-color: rgba(109, 40, 217, 0.22);
+    }
+    html[data-theme="light"] .decomp-row {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.07);
+    }
+    html[data-theme="light"] .decomp-row:hover {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+    }
+    html[data-theme="light"] .div-payout-panel {
+      background: #fffbeb;
+      border-color: rgba(217, 119, 6, 0.28);
+    }
+    html[data-theme="light"] .div-bar-amt {
+      color: #b45309;
+    }
+    html[data-theme="light"] .search-input,
+    html[data-theme="light"] textarea.copy-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+    html[data-theme="light"] .search-input::placeholder {
+      color: #94a3b8;
+    }
+    html[data-theme="light"] .table-wrap {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    html[data-theme="light"] th {
+      background: #f1f5f9;
+      color: #475569;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.10);
+    }
+    html[data-theme="light"] td {
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="light"] tr:hover td {
+      background: #f0f7ff;
+    }
+    html[data-theme="light"] .channel-btn {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.10);
+      color: #334155;
+    }
+    html[data-theme="light"] .channel-btn:hover {
+      border-color: #1d4ed8;
+      color: #00008f;
+    }
+    html[data-theme="light"] .channel-btn.active {
+      background: rgba(0, 0, 143, 0.08);
+      border-color: #00008f;
+      color: #00008f;
+    }
+    html[data-theme="light"] .compliance-box {
+      background: #fffbeb;
+      border-color: rgba(217, 119, 6, 0.30);
+      color: #92400e;
+    }
+    html[data-theme="light"] .modal-backdrop {
+      background: rgba(15, 23, 42, 0.45);
+    }
+    html[data-theme="light"] .modal {
+      background: #ffffff;
+      border-color: rgba(0, 0, 143, 0.16);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
+    }
+    html[data-theme="light"] .code-block {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.10);
+      color: #1e3a8a;
+    }
+    html[data-theme="light"] .toast {
+      background: #0f172a;
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+    }
+    html[data-theme="light"] #scatterHoverInfo,
+    html[data-theme="light"] #chartHoverVal,
+    html[data-theme="light"] #mChartHoverVal {
+      color: #1d4ed8 !important;
+    }
   </style>
 </head>
 <body>
@@ -932,7 +1327,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <a class="brand-logo" href="./" title="AXA HK ILAS Research Hub">
-          <img src="./logo.png?v=202612191027" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
+          <img src="./logo.png?v=202612191040" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
         </a>
         <div>
           <div class="brand-title">
@@ -946,6 +1341,10 @@
       </div>
 
       <div class="controls">
+        <div class="seg theme-seg" role="group" aria-label="Theme">
+          <button id="btnThemeLight" type="button" onclick="setTheme('light')">☀️ <span data-i18n="themeLight">日间</span></button>
+          <button id="btnThemeDark" type="button" class="active" onclick="setTheme('dark')">🌙 <span data-i18n="themeDark">夜间</span></button>
+        </div>
         <div class="seg" role="group" aria-label="Language">
           <button id="btnLangSC" class="active" onclick="setLang('sc')">简体中文</button>
           <button id="btnLangTC" onclick="setLang('tc')">繁體中文</button>
@@ -1298,7 +1697,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
     <footer class="site-footer">
       <div class="footer-brand">
-        <img src="./logo.png?v=202612191027" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
+        <img src="./logo.png?v=202612191040" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
         <span data-i18n="footerCredit">AXA HK ILAS Hub · 香港安盛投连险量化投研与含息数据平台（仅供研究与一般资讯参考，非投资建议或保单招揽）</span>
       </div>
       <div class="footer-links">
@@ -1395,7 +1794,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
     <div class="modal" style="max-width:500px;">
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:12px;">
-          <img src="./apple-touch-icon.png?v=202612191027" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
+          <img src="./apple-touch-icon.png?v=202612191040" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
           <div>
             <h2 style="font-size:17px; font-weight:800;" data-i18n="pwaModalTitle">添加到手机主屏幕（独立 App 模式）</h2>
             <div style="font-size:12px; color:var(--text-3);" data-i18n="pwaModalSub">桌面直接显示专属 Logo，全屏秒开、数据自动同步</div>
@@ -1413,7 +1812,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
   <div id="toast" class="toast"></div>
 
   <!-- Optional offline snapshot fallback -->
-  <script src="./initial_data.js?v=202612191027"></script>
-  <script src="./app.js?v=202612191027"></script>
+  <script src="./initial_data.js?v=202612191040"></script>
+  <script src="./app.js?v=202612191040"></script>
 </body>
 </html>

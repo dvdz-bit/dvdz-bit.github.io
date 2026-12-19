@@ -10,6 +10,8 @@ const I18N = {
     appSub: "香港安盛投连险公开数据库直连 × Yahoo Finance 全球大盘 × 含息总回报与五维量化",
     footerCredit: "AXA HK ILAS Hub · 香港安盛投连险量化投研与含息数据平台（仅供研究与一般资讯参考，非投资建议或保单招揽）",
     btnInstallApp: "📱 安装手机 App",
+    themeLight: "日间",
+    themeDark: "夜间",
     pwaModalTitle: "添加到手机主屏幕（独立 App 模式）",
     pwaModalSub: "桌面直接显示专属 Logo，点击全屏秒开、自动同步最新数据",
     btnGotIt: "我知道了",
@@ -202,6 +204,8 @@ const I18N = {
     appSub: "香港安盛投連險公開數據庫直連 × Yahoo Finance 環球大市 × 含息總回報與五維量化",
     footerCredit: "AXA HK ILAS Hub · 香港安盛投連險量化投研與含息數據平台（僅供研究與一般資訊參考，非投資建議或保單招攬）",
     btnInstallApp: "📱 安裝手機 App",
+    themeLight: "日間",
+    themeDark: "夜間",
     pwaModalTitle: "加入到手機主畫面（獨立 App 模式）",
     pwaModalSub: "桌面直接顯示專屬 Logo，點擊全螢幕秒開、自動同步最新數據",
     btnGotIt: "我知道了",
@@ -394,6 +398,8 @@ const I18N = {
     appSub: "AXA HK Public Fund Universe × Yahoo Finance Global Markets × Dividend Total-Return & 5D Scoring",
     footerCredit: "AXA HK ILAS Hub · Independent Quantitative Research & Dividend Analytics (For general information only; not investment advice or solicitation)",
     btnInstallApp: "📱 Install App",
+    themeLight: "Light",
+    themeDark: "Dark",
     pwaModalTitle: "Add to Home Screen (Full-Screen App)",
     pwaModalSub: "Launches straight into this dashboard with your custom icon and automatic data sync",
     btnGotIt: "Got it",
@@ -753,6 +759,7 @@ async function initApp() {
   state.publicMode = forcedPublic || (!state.liveServer && window.location.protocol.startsWith("http"));
   applyModeLayout();
 
+  setTheme(getInitialTheme(), true);
   setLang(state.lang, true);
   if (state.liveServer && !forcedPublic) {
     checkServerStatus(true);
@@ -761,6 +768,43 @@ async function initApp() {
   if (window.location.protocol.startsWith("http")) {
     refreshMarketLive(true);
     startMarketLivePolling();
+  }
+}
+
+function getInitialTheme() {
+  try {
+    const q = new URLSearchParams(window.location.search).get("theme");
+    if (q === "light" || q === "dark") return q;
+    const saved = localStorage.getItem("axa_ilas_theme");
+    if (saved === "light" || saved === "dark") return saved;
+  } catch (_) {}
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+}
+
+function setTheme(theme, isInit = false) {
+  const next = theme === "light" ? "light" : "dark";
+  state.theme = next;
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("axa_ilas_theme", next); } catch (_) {}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", next === "light" ? "#ffffff" : "#060b16");
+  document.getElementById("btnThemeLight")?.classList.toggle("active", next === "light");
+  document.getElementById("btnThemeDark")?.classList.toggle("active", next === "dark");
+  if (!isInit) {
+    renderMarket();
+    renderFundsView();
+    const fundModalOpen = document.getElementById("fundModal")?.classList.contains("open");
+    if (fundModalOpen && state.modalFund) {
+      const key = `${state.currentPlan}:${state.modalFund.fund_id}`;
+      if (state.histories[key]) renderModalHistory(state.modalFund, state.histories[key]);
+    }
+    const mktModalOpen = document.getElementById("marketModal")?.classList.contains("open");
+    if (mktModalOpen && state.modalMarketItem) {
+      const sym = state.modalMarketItem.symbol;
+      const cacheKey = `${sym}:${state.modalMarketRange}`;
+      const cached = state.marketHistories[cacheKey] || state.marketHistories[`${sym}:1y`] || state.marketHistories[sym];
+      if (cached) renderMarketModalData(state.modalMarketItem, cached);
+    }
   }
 }
 
@@ -1073,7 +1117,8 @@ function buildSparklineSvg(points) {
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   }).join(" ");
   const up = points[points.length - 1] >= points[0];
-  const color = up ? "#22c55e" : "#f43f5e";
+  const isLight = state.theme === "light";
+  const color = up ? (isLight ? "#15803d" : "#22c55e") : (isLight ? "#dc2626" : "#f43f5e");
   return `<svg class="m-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${coords}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
@@ -1298,12 +1343,12 @@ async function loadMarketModalRange(rangeStr) {
       return;
     }
     document.getElementById("mSvgChartBox").innerHTML =
-      `<div style="height:240px; display:grid; place-items:center; color:#fcd34d; font-size:13px; text-align:center; padding:20px;">${t("offlineNoMarketHist")}</div>`;
+      `<div style="height:240px; display:grid; place-items:center; color:var(--gold-text); font-size:13px; text-align:center; padding:20px;">${t("offlineNoMarketHist")}</div>`;
     return;
   }
 
   document.getElementById("mSvgChartBox").innerHTML =
-    `<div style="height:240px; display:grid; place-items:center; color:#93c5fd; font-size:13px;">${t("loadingMarketHistory")}</div>`;
+    `<div style="height:240px; display:grid; place-items:center; color:var(--blue-text); font-size:13px;">${t("loadingMarketHistory")}</div>`;
   try {
     const base = getMarketApiBase();
     const r = await fetch(`${base}/api/market-history?symbol=${encodeURIComponent(sym)}&range=${encodeURIComponent(rangeStr)}`);
@@ -1543,7 +1588,7 @@ function renderDividendVisuals() {
 
     const pLeft = Math.min(zeroPct, pctX(pr));
     const pWidth = Math.max(0.8, Math.abs(pctX(pr) - zeroPct));
-    const pCol = pr >= 0 ? "#38bdf8" : "#fb7185";
+    const pCol = pr >= 0 ? "var(--chart-line-up)" : "var(--chart-line-down)";
 
     // Dividend bar starts from max(0, pr) when pr >= 0, or overlays upward from 0 so its positive cashflow contribution is unmistakably visible!
     const dStart = pr >= 0 ? pctX(pr) : zeroPct;
@@ -1551,8 +1596,8 @@ function renderDividendVisuals() {
     const dWidth = dv > 0 ? Math.max(1.2, Math.abs(dEnd - dStart)) : 0;
     const totX = pctX(tot);
     const styleMini = yld >= 4.0
-      ? `<span style="color:#fcd34d; font-weight:700;">💰 ${yld.toFixed(1)}%</span>`
-      : `<span style="color:#7dd3fc;">📈 ${t("styleTagGrowth")}</span>`;
+      ? `<span style="color:var(--gold-text); font-weight:700;">💰 ${yld.toFixed(1)}%</span>`
+      : `<span style="color:var(--sky-text);">📈 ${t("styleTagGrowth")}</span>`;
 
     return `
       <div class="decomp-row" onclick="openFundModal('${f.fund_id}')" title="${escHtml(nm)}">
@@ -1564,11 +1609,11 @@ function renderDividendVisuals() {
           <div class="decomp-zero" style="left:${zeroPct.toFixed(1)}%;"></div>
           <div class="decomp-bar" style="left:${pLeft.toFixed(1)}%; width:${pWidth.toFixed(1)}%; background:${pCol}; opacity:0.88;"></div>
           ${dv > 0 ? `<div class="decomp-bar" style="left:${dStart.toFixed(1)}%; width:${dWidth.toFixed(1)}%; background:linear-gradient(90deg,#f59e0b,#fbbf24); top:4px; height:8px; z-index:2;"></div>` : ""}
-          <div class="decomp-total-dot" style="left:${totX.toFixed(1)}%; background:${tot >= 0 ? "#22c55e" : "#f43f5e"};"></div>
+          <div class="decomp-total-dot" style="left:${totX.toFixed(1)}%; background:${tot >= 0 ? "var(--up)" : "var(--down)"};"></div>
         </div>
         <div class="decomp-vals mono">
           <div style="font-weight:800; color:${tot >= 0 ? "var(--up)" : "var(--down)"};">${fmtPct(tot)}</div>
-          <div class="muted" style="font-size:10px;">${pick({ sc: "价", tc: "價", en: "P" })}${fmtPct(pr)} ${dv > 0 ? `<span style="color:#fcd34d;">+${dv.toFixed(1)}%</span>` : ""}</div>
+          <div class="muted" style="font-size:10px;">${pick({ sc: "价", tc: "價", en: "P" })}${fmtPct(pr)} ${dv > 0 ? `<span style="color:var(--gold-text);">+${dv.toFixed(1)}%</span>` : ""}</div>
         </div>
       </div>
     `;
@@ -1587,8 +1632,8 @@ function renderDividendVisuals() {
   const gridY = [minR, 0, maxR].map(r => {
     const y = yAt(r);
     return `
-      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${r === 0 ? "rgba(255,255,255,0.28)" : "rgba(148,163,184,0.14)"}" ${r === 0 ? "" : 'stroke-dasharray="4 4"'}/>
-      <text x="${padL - 7}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="10.5" font-family="monospace">${r > 0 ? "+" : ""}${Math.round(r)}%</text>
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${r === 0 ? "var(--chart-zero)" : "var(--chart-grid)"}" ${r === 0 ? "" : 'stroke-dasharray="4 4"'}/>
+      <text x="${padL - 7}" y="${y + 4}" text-anchor="end" fill="var(--chart-text)" font-size="10.5" font-family="monospace">${r > 0 ? "+" : ""}${Math.round(r)}%</text>
     `;
   }).join("");
 
@@ -1596,8 +1641,8 @@ function renderDividendVisuals() {
     const v = maxVol * k;
     const x = xAt(v);
     return `
-      <line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="rgba(148,163,184,0.1)" stroke-dasharray="3 3"/>
-      <text x="${x}" y="${H - 14}" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="monospace">${Math.round(v)}%</text>
+      <line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="var(--chart-grid-soft)" stroke-dasharray="3 3"/>
+      <text x="${x}" y="${H - 14}" text-anchor="middle" fill="var(--chart-text)" font-size="10.5" font-family="monospace">${Math.round(v)}%</text>
     `;
   }).join("");
 
@@ -1609,12 +1654,12 @@ function renderDividendVisuals() {
     const yld = m.div_yield_12m ?? f.div_yield_12m ?? 0;
     const isInc = yld >= 4.0;
     const r = isInc ? Math.min(11, 6 + yld * 0.42).toFixed(1) : "6";
-    const fill = isInc ? "#f59e0b" : "#38bdf8";
-    const ring = isInc ? `<circle cx="${cx}" cy="${cy}" r="${(Number(r) + 3.5).toFixed(1)}" fill="none" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>` : "";
+    const fill = isInc ? "#d97706" : (state.theme === "light" ? "#0284c7" : "#38bdf8");
+    const ring = isInc ? `<circle cx="${cx}" cy="${cy}" r="${(Number(r) + 3.5).toFixed(1)}" fill="none" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.5"/>` : "";
     return `
       <g class="sc-pt" data-idx="${idx}" style="cursor:pointer;" onclick="openFundModal('${f.fund_id}')">
         ${ring}
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity="0.88" stroke="#fff" stroke-width="1.2"/>
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity="0.9" stroke="#fff" stroke-width="1.4"/>
       </g>
     `;
   }).join("");
@@ -1623,7 +1668,7 @@ function renderDividendVisuals() {
     <svg id="divScatterSvg" viewBox="0 0 ${W} ${H}" style="width:100%; height:290px; display:block;">
       ${gridY}
       ${gridX}
-      <text x="${(padL + W - padR) / 2}" y="${H - 2}" text-anchor="middle" fill="#64748b" font-size="10">${escHtml(xLabel)}</text>
+      <text x="${(padL + W - padR) / 2}" y="${H - 2}" text-anchor="middle" fill="var(--chart-axis-cap)" font-size="10">${escHtml(xLabel)}</text>
       ${circles}
     </svg>
   `;
@@ -1702,7 +1747,7 @@ function renderFundsView() {
         <div class="mini-stats cols-5">
           <div><div class="ms-k">${t("msTotal1y")}</div><div class="ms-v mono ${r1yCls}">${r1yTot}</div></div>
           <div><div class="ms-k">${t("msPrice1y")}</div><div class="ms-v mono ${prCls}">${r1yPr}</div></div>
-          <div><div class="ms-k">${t("msDivYield")}</div><div class="ms-v mono" style="color:${divYldVal >= 4 ? "#fcd34d" : "var(--text-2)"};">${divYldStr}</div></div>
+          <div><div class="ms-k">${t("msDivYield")}</div><div class="ms-v mono" style="color:${divYldVal >= 4 ? "var(--gold-text)" : "var(--text-2)"};">${divYldStr}</div></div>
           <div><div class="ms-k">${t("msVol")}</div><div class="ms-v mono">${vol}</div></div>
           <div><div class="ms-k">${t("msMdd")}</div><div class="ms-v mono text-down">${mdd}</div></div>
         </div>
@@ -1760,17 +1805,17 @@ function renderFundTable() {
     const yld = (m && m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
     const quantCell = verified
       ? `<span class="mono ${m.ret_1y >= 0 ? "text-up" : "text-down"}" style="font-weight:700;">${t("msTotal1y")} ${fmtPct(m.ret_1y)}</span>
-         <div class="muted mono" style="font-size:11px;">${pick({ sc: "净值", tc: "淨值", en: "Px" })} ${fmtPct(m.ret_1y_price ?? m.ret_1y)} · ${yld > 0 ? `<span style="color:#fcd34d;">${pick({ sc: "息", tc: "息", en: "Div" })} ${yld.toFixed(1)}%</span>` : pick({ sc: "0%息", tc: "0%息", en: "0% Div" })} · Vol ${m.ann_vol}%</div>`
-      : `${yld > 0 ? `<span class="mono" style="color:#fcd34d; font-weight:700;">💰 ${yld.toFixed(1)}%</span><div class="muted" style="font-size:11px;">${t("clickComputeLong")}</div>` : `<span class="muted" style="font-size:12px;">${t("clickComputeLong")}</span>`}`;
+         <div class="muted mono" style="font-size:11px;">${pick({ sc: "净值", tc: "淨值", en: "Px" })} ${fmtPct(m.ret_1y_price ?? m.ret_1y)} · ${yld > 0 ? `<span style="color:var(--gold-text);">${pick({ sc: "息", tc: "息", en: "Div" })} ${yld.toFixed(1)}%</span>` : pick({ sc: "0%息", tc: "0%息", en: "0% Div" })} · Vol ${m.ann_vol}%</div>`
+      : `${yld > 0 ? `<span class="mono" style="color:var(--gold-text); font-weight:700;">💰 ${yld.toFixed(1)}%</span><div class="muted" style="font-size:11px;">${t("clickComputeLong")}</div>` : `<span class="muted" style="font-size:12px;">${t("clickComputeLong")}</span>`}`;
 
     return `
       <tr>
-        <td class="mono" style="font-weight:700; color:#93c5fd;">
+        <td class="mono" style="font-weight:700; color:var(--blue-text);">
           ${escHtml(f.fund_id)}
-          <div style="font-size:10.5px; color:${f.is_active ? "#86efac" : "#94a3b8"};">${f.is_active ? t("statusActive") : t("statusClosed")}</div>
+          <div style="font-size:10.5px; color:${f.is_active ? "var(--green-text)" : "var(--text-3)"};">${f.is_active ? t("statusActive") : t("statusClosed")}</div>
         </td>
         <td>
-          <div style="font-weight:600; color:#fff;">${escHtml(primaryNm)}</div>
+          <div style="font-weight:600; color:var(--text-1);">${escHtml(primaryNm)}</div>
           <div class="muted" style="font-size:11.5px;">${escHtml(subLine)}</div>
         </td>
         <td>
@@ -1785,7 +1830,7 @@ function renderFundTable() {
         </td>
         <td class="td-num">${quantCell}</td>
         <td class="td-num">
-          <span class="mono" style="font-size:15px; font-weight:800; color:${verified ? "#86efac" : "#f8fafc"};">${f.total_score}</span>
+          <span class="mono" style="font-size:15px; font-weight:800; color:${verified ? "var(--green-text)" : "var(--text-1)"};">${f.total_score}</span>
         </td>
         <td class="td-num" style="white-space:nowrap;">
           <button class="btn sm primary" onclick="openFundModal('${f.fund_id}')">+ ${t("btnDeepShort")}</button>
@@ -1862,7 +1907,7 @@ async function pullModalHistory(years = 1) {
       if (!state.publicMode) showToast(t("toastOfflineHistHint"));
     } else {
       document.getElementById("svgChartBox").innerHTML =
-        `<div style="height:240px; display:grid; place-items:center; color:#fcd34d; font-size:13.5px; text-align:center; padding:20px; line-height:1.7;">${state.publicMode ? t("publicNoHist") : t("offlineNoHist")}</div>`;
+        `<div style="height:240px; display:grid; place-items:center; color:var(--gold-text); font-size:13.5px; text-align:center; padding:20px; line-height:1.7;">${state.publicMode ? t("publicNoHist") : t("offlineNoHist")}</div>`;
     }
     return;
   }
@@ -1870,7 +1915,7 @@ async function pullModalHistory(years = 1) {
   document.getElementById("btnPull1Y").disabled = true;
   document.getElementById("btnPull2Y").disabled = true;
   document.getElementById("svgChartBox").innerHTML =
-    `<div style="height:240px; display:grid; place-items:center; color:#93c5fd; font-size:13px;">${pick({
+    `<div style="height:240px; display:grid; place-items:center; color:var(--blue-text); font-size:13px;">${pick({
       sc: `正在直连 AXA 官网 getHistoricalFundPrice 拉取 ${years} 年日频净值...`,
       tc: `正在直連 AXA 官網 getHistoricalFundPrice 拉取 ${years} 年日頻淨值...`,
       en: `Fetching ${years}Y daily NAV history from AXA HK getHistoricalFundPrice...`
@@ -1945,7 +1990,7 @@ async function renderModalHistory(fund, hist) {
   document.getElementById("modalKpis").innerHTML = `
     <div class="kpi-box"><div class="kpi-label">${t("kpiTotal1y")}</div><div class="kpi-value mono ${clr(m.ret_1y)}">${fmtPct(m.ret_1y)}</div></div>
     <div class="kpi-box"><div class="kpi-label">${t("kpiPrice1y")}</div><div class="kpi-value mono ${clr(pr1y)}">${fmtPct(pr1y)}</div></div>
-    <div class="kpi-box"><div class="kpi-label">${t("kpiDivYield")}</div><div class="kpi-value mono" style="color:${yld >= 4 ? "#fcd34d" : "var(--text-1)"};">${divSubTxt}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${t("kpiDivYield")}</div><div class="kpi-value mono" style="color:${yld >= 4 ? "var(--gold-text)" : "var(--text-1)"};">${divSubTxt}</div></div>
     <div class="kpi-box"><div class="kpi-label">${t("kpiYtd")}</div><div class="kpi-value mono ${clr(m.ret_ytd)}">${fmtPct(m.ret_ytd)}</div></div>
     <div class="kpi-box"><div class="kpi-label">${t("kpiVol")}</div><div class="kpi-value mono">${m.ann_vol !== null ? m.ann_vol + "%" : "--"}</div></div>
     <div class="kpi-box"><div class="kpi-label">${t("kpiMddSharpe")}</div><div class="kpi-value mono"><span class="text-down">${m.max_dd ?? "--"}%</span> <span class="muted">/</span> ${m.sharpe ?? "--"}</div></div>
@@ -1996,8 +2041,8 @@ function renderModalDividendPanel(fund, hist, m, payouts) {
   if (!wrap) return;
   if (!payouts || !payouts.length) {
     wrap.style.display = "block";
-    wrap.style.background = "rgba(56, 189, 248, 0.06)";
-    wrap.style.borderColor = "rgba(56, 189, 248, 0.25)";
+    wrap.style.background = state.theme === "light" ? "#f0f9ff" : "rgba(56, 189, 248, 0.06)";
+    wrap.style.borderColor = state.theme === "light" ? "rgba(2, 132, 199, 0.24)" : "rgba(56, 189, 248, 0.25)";
     wrap.innerHTML = `<div style="font-size:12.5px; color:var(--text-2);">📈 <strong>${t("styleTagGrowth")}</strong> — ${pick({
       sc: "该基金为无现金派息份额（累积型/成长型），所有收益均体现在每日净值波动与资本增值中。",
       tc: "該基金為無現金派息份額（累積型/成長型），所有回報均體現在每日淨值波動與資本增值中。",
@@ -2007,8 +2052,8 @@ function renderModalDividendPanel(fund, hist, m, payouts) {
   }
 
   wrap.style.display = "block";
-  wrap.style.background = "rgba(245, 158, 11, 0.06)";
-  wrap.style.borderColor = "rgba(245, 158, 11, 0.28)";
+  wrap.style.background = state.theme === "light" ? "#fffbeb" : "rgba(245, 158, 11, 0.06)";
+  wrap.style.borderColor = state.theme === "light" ? "rgba(217, 119, 6, 0.28)" : "rgba(245, 158, 11, 0.28)";
   const maxAmt = Math.max(...payouts.map(p => p.amount), 0.0001);
   const sum12m = m.div_12m_sum ?? payouts.reduce((a, b) => a + b.amount, 0);
   const yld = m.div_yield_12m ?? fund.div_yield_12m ?? 0;
@@ -2029,14 +2074,14 @@ function renderModalDividendPanel(fund, hist, m, payouts) {
 
   wrap.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12.5px;">
-      <div style="color:#fde68a; font-weight:700;">
+      <div style="color:var(--gold-soft); font-weight:700;">
         💰 ${pick({
           sc: `AXA 官方过去 12 个月派息明细（共 ${payouts.length} 次 · 累计 ${fund.ccy} ${Number(sum12m).toFixed(4)}/单位 · 年化派息率 ${yld.toFixed(2)}%）`,
           tc: `AXA 官方過去 12 個月派息明細（共 ${payouts.length} 次 · 累計 ${fund.ccy} ${Number(sum12m).toFixed(4)}/單位 · 年化派息率 ${yld.toFixed(2)}%）`,
           en: `Official AXA 12M Dividend Payouts (${payouts.length} payouts · Total ${fund.ccy} ${Number(sum12m).toFixed(4)}/unit · Trailing Yield ${yld.toFixed(2)}%)`
         })}
       </div>
-      <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px; color:#fcd34d;">${pick({ sc: `官方记录截至 ${asOf} ↗`, tc: `官方記錄截至 ${asOf} ↗`, en: `Official PDF as of ${asOf} ↗` })}</a>
+      <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px; color:var(--gold-text);">${pick({ sc: `官方记录截至 ${asOf} ↗`, tc: `官方記錄截至 ${asOf} ↗`, en: `Official PDF as of ${asOf} ↗` })}</a>
     </div>
     <div class="div-payout-bars">${barsHtml}</div>
   `;
@@ -2088,7 +2133,7 @@ function drawTotalReturnVsPriceChart(series, fund, m) {
     ...[...pts].reverse().map((p, ri) => `${xAt(pts.length - 1 - ri).toFixed(1)},${yAt(p.pRet).toFixed(1)}`)
   ].join(" ");
   const divDots = pts.map((p, i) => p.div > 0
-    ? `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(p.tRet).toFixed(1)}" r="3.4" fill="#fbbf24" stroke="#0b1222" stroke-width="1.2"/>`
+    ? `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(p.tRet).toFixed(1)}" r="3.4" fill="#f59e0b" stroke="var(--chart-dot-stroke)" stroke-width="1.2"/>`
     : ""
   ).join("");
   const zeroY = yAt(0);
@@ -2097,27 +2142,29 @@ function drawTotalReturnVsPriceChart(series, fund, m) {
     const v = maxV - r * span;
     const y = padT + r * (H - padT - padB);
     return `
-      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>
-      <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="monospace">${v >= 0 ? "+" : ""}${v.toFixed(1)}%</text>
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="4 4"/>
+      <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--chart-text)" font-size="11" font-family="monospace">${v >= 0 ? "+" : ""}${v.toFixed(1)}%</text>
     `;
   }).join("");
 
   const xTicks = [0, Math.floor(pts.length / 2), pts.length - 1].map(i => `
-    <text x="${xAt(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"}" fill="#94a3b8" font-size="11" font-family="monospace">${pts[i].date}</text>
+    <text x="${xAt(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"}" fill="var(--chart-text)" font-size="11" font-family="monospace">${pts[i].date}</text>
   `).join("");
 
+  const trPrCol = state.theme === "light" ? "#0284c7" : "#38bdf8";
+  const trTotCol = state.theme === "light" ? "#d97706" : "#f59e0b";
   box.innerHTML = `
     <svg id="trSvg" viewBox="0 0 ${W} ${H}" style="width:100%; height:240px; display:block; cursor:crosshair;">
       ${gridY}
-      <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="var(--chart-zero)" stroke-width="1"/>
       <polygon points="${gapPoly}" fill="rgba(245,158,11,0.16)" />
-      <polyline points="${prLine}" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-      <polyline points="${trLine}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
+      <polyline points="${prLine}" fill="none" stroke="${trPrCol}" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+      <polyline points="${trLine}" fill="none" stroke="${trTotCol}" stroke-width="2.5" stroke-linejoin="round"/>
       ${divDots}
       ${xTicks}
-      <line id="trCross" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="rgba(255,255,255,0.45)" stroke-dasharray="3 3" visibility="hidden"/>
-      <circle id="trDotT" cx="0" cy="0" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.8" visibility="hidden"/>
-      <circle id="trDotP" cx="0" cy="0" r="4" fill="#38bdf8" stroke="#fff" stroke-width="1.5" visibility="hidden"/>
+      <line id="trCross" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="var(--chart-cross)" stroke-dasharray="3 3" visibility="hidden"/>
+      <circle id="trDotT" cx="0" cy="0" r="4.5" fill="${trTotCol}" stroke="#fff" stroke-width="1.8" visibility="hidden"/>
+      <circle id="trDotP" cx="0" cy="0" r="4" fill="${trPrCol}" stroke="#fff" stroke-width="1.5" visibility="hidden"/>
     </svg>
   `;
 
@@ -2209,25 +2256,27 @@ function drawComparisonSvgChart(fundSeries, benchSeries, fund, benchData) {
     const v = maxV - r * span;
     const y = padT + r * (H - padT - padB);
     return `
-      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>
-      <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="monospace">${v >= 0 ? "+" : ""}${v.toFixed(1)}%</text>
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="4 4"/>
+      <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--chart-text)" font-size="11" font-family="monospace">${v >= 0 ? "+" : ""}${v.toFixed(1)}%</text>
     `;
   }).join("");
 
   const xTicks = [0, Math.floor(pts.length / 2), pts.length - 1].map(i => `
-    <text x="${xAt(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"}" fill="#94a3b8" font-size="11" font-family="monospace">${pts[i].date}</text>
+    <text x="${xAt(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"}" fill="var(--chart-text)" font-size="11" font-family="monospace">${pts[i].date}</text>
   `).join("");
 
+  const cmpFCol = state.theme === "light" ? "#0284c7" : "#38bdf8";
+  const cmpBCol = state.theme === "light" ? "#d97706" : "#f59e0b";
   box.innerHTML = `
     <svg id="cmpSvg" viewBox="0 0 ${W} ${H}" style="width:100%; height:240px; display:block; cursor:crosshair;">
       ${gridY}
-      <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-      <polyline points="${bLine}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-      <polyline points="${fLine}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
+      <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="var(--chart-zero)" stroke-width="1"/>
+      <polyline points="${bLine}" fill="none" stroke="${cmpBCol}" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+      <polyline points="${fLine}" fill="none" stroke="${cmpFCol}" stroke-width="2.4" stroke-linejoin="round"/>
       ${xTicks}
-      <line id="cmpCross" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="rgba(255,255,255,0.45)" stroke-dasharray="3 3" visibility="hidden"/>
-      <circle id="cmpDotF" cx="0" cy="0" r="4.5" fill="#38bdf8" stroke="#fff" stroke-width="1.8" visibility="hidden"/>
-      <circle id="cmpDotB" cx="0" cy="0" r="4" fill="#f59e0b" stroke="#fff" stroke-width="1.5" visibility="hidden"/>
+      <line id="cmpCross" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="var(--chart-cross)" stroke-dasharray="3 3" visibility="hidden"/>
+      <circle id="cmpDotF" cx="0" cy="0" r="4.5" fill="${cmpFCol}" stroke="#fff" stroke-width="1.8" visibility="hidden"/>
+      <circle id="cmpDotB" cx="0" cy="0" r="4" fill="${cmpBCol}" stroke="#fff" stroke-width="1.5" visibility="hidden"/>
     </svg>
   `;
 
@@ -2274,20 +2323,21 @@ function drawGenericSvgChart({ containerId, hoverElId, series, unitLabel, digits
   const linePts = series.map((s, i) => `${xAt(i).toFixed(1)},${yAt(s.price).toFixed(1)}`).join(" ");
   const areaPts = `${padL},${H - padB} ${linePts} ${xAt(series.length - 1).toFixed(1)},${H - padB}`;
   const isUp = prices[prices.length - 1] >= prices[0];
-  const strokeCol = isUp ? "#38bdf8" : "#fb7185";
-  const gradId = `grad_${containerId}_${isUp ? "u" : "d"}`;
+  const isLight = state.theme === "light";
+  const strokeCol = isUp ? (isLight ? "#0284c7" : "#38bdf8") : (isLight ? "#e11d48" : "#fb7185");
+  const gradId = `grad_${containerId}_${isUp ? "u" : "d"}_${isLight ? "l" : "d"}`;
 
   const gridY = [0, 0.5, 1].map(r => {
     const p = maxP - r * span;
     const y = padT + r * (H - padT - padB);
     return `
-      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>
-      <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="monospace">${p >= 1000 ? Math.round(p) : p.toFixed(2)}</text>
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="4 4"/>
+      <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--chart-text)" font-size="11" font-family="monospace">${p >= 1000 ? Math.round(p) : p.toFixed(2)}</text>
     `;
   }).join("");
 
   const xTicks = [0, Math.floor(series.length / 2), series.length - 1].map(i => `
-    <text x="${xAt(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === series.length - 1 ? "end" : "middle"}" fill="#94a3b8" font-size="11" font-family="monospace">${series[i].date}</text>
+    <text x="${xAt(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === series.length - 1 ? "end" : "middle"}" fill="var(--chart-text)" font-size="11" font-family="monospace">${series[i].date}</text>
   `).join("");
 
   const svgId = `svg_${containerId}`;
@@ -2298,7 +2348,7 @@ function drawGenericSvgChart({ containerId, hoverElId, series, unitLabel, digits
     <svg id="${svgId}" viewBox="0 0 ${W} ${H}" style="width:100%; height:240px; display:block; cursor:crosshair;">
       <defs>
         <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${strokeCol}" stop-opacity="0.34"/>
+          <stop offset="0%" stop-color="${strokeCol}" stop-opacity="${isLight ? "0.22" : "0.34"}"/>
           <stop offset="100%" stop-color="${strokeCol}" stop-opacity="0.0"/>
         </linearGradient>
       </defs>
@@ -2306,7 +2356,7 @@ function drawGenericSvgChart({ containerId, hoverElId, series, unitLabel, digits
       <polygon points="${areaPts}" fill="url(#${gradId})" />
       <polyline points="${linePts}" fill="none" stroke="${strokeCol}" stroke-width="2.2" stroke-linejoin="round" />
       ${xTicks}
-      <line id="${lineId}" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="rgba(255,255,255,0.45)" stroke-dasharray="3 3" visibility="hidden"/>
+      <line id="${lineId}" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="var(--chart-cross)" stroke-dasharray="3 3" visibility="hidden"/>
       <circle id="${dotId}" cx="0" cy="0" r="4.5" fill="${strokeCol}" stroke="#fff" stroke-width="2" visibility="hidden"/>
     </svg>
   `;
@@ -2424,7 +2474,7 @@ function renderSourcesTab() {
   document.getElementById("sourceTableBody").innerHTML = rows.map((r, i) => `
     <tr>
       <td style="font-weight:600;">${escHtml(r[0])}</td>
-      <td class="mono" style="font-size:12px; color:#93c5fd;">${escHtml(r[1])}</td>
+      <td class="mono" style="font-size:12px; color:var(--blue-text);">${escHtml(r[1])}</td>
       <td style="color:var(--text-2);">${escHtml(r[2])}</td>
       <td><span class="pill ${statuses[i] ? "live" : "offline"}"><span class="dot"></span>${statuses[i] ? (pub ? t("statusSnapshot") : t("statusConnected")) : t("statusNeedServer")}</span></td>
     </tr>
