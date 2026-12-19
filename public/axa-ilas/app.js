@@ -1657,6 +1657,10 @@ function decodeFundProfile(f) {
     investsIn = pick({ sc: "日本大型出口、工业与科技企业，受益于日企治理改革与盈利增长", tc: "日本大型出口、工業與科技企業，受益於日企治理改革與盈利增長", en: "Japanese industrial, export & tech leaders supported by corporate reform" });
   } else if (/health|biotech|醫|健康/i.test(nm)) {
     investsIn = pick({ sc: "全球创新药、医疗器械与生命科学企业，具备刚需属性与中长期防御力", tc: "環球創新藥、醫療器械與生命科學企業，具備剛需屬性與中長期防禦力", en: "Global pharma, medtech & healthcare innovators with secular demand" });
+  } else if ((/\beq\b|equity|股票/i.test(nm)) && /high inc|dividend|income|高息|股息|入息/i.test(nm)) {
+    investsIn = pick({ sc: "全球高股息蓝筹股票（以股票为底层，兼顾高额派息现金流与股市弹性）", tc: "環球高股息藍籌股票（以股票為底層，兼顧高額派息現金流與股市彈性）", en: "Global high-dividend blue-chip equities combining elevated cash payouts with equity upside" });
+  } else if ((/multi-asset|balanced|多元資產|多元资产|股債|股债/i.test(nm) || (/income fund|入息基金/i.test(nm) && !/bond|債券|债券/i.test(nm))) && sec !== "cash") {
+    investsIn = pick({ sc: "股债混合收息组合（股票 + 债券灵活配比），用高派息平滑波动、兼顾适度增值", tc: "股債混合收息組合（股票 + 債券靈活配比），用高派息平滑波動、兼顧適度增值", en: "Flexible equity-bond income mix balancing high regular payouts with moderate growth" });
   } else if (/income|dividend|高息|入息|收益/i.test(nm) && sec !== "bond") {
     investsIn = pick({ sc: "高股息蓝筹股或股债混合资产，兼顾定期派息与适度资本增值", tc: "高股息藍籌股或股債混合資產，兼顧定期派息與適度資本增值", en: "High-dividend equities or equity-bond income mix balancing payouts and moderate growth" });
   } else if (sec === "bond") {
