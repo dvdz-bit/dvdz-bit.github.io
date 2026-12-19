@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXA 安盛香港 · 投连险量化投研终端 (AXA HK ILAS Hub)</title>
+  <meta name="theme-color" content="#060b16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AXA ILAS" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest?v=202612192255" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=202612192255" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612192255" />
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search).get("theme");
+        var saved = q === "light" || q === "dark" ? q : localStorage.getItem("axa_ilas_theme");
+        var theme = saved === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#060b16");
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-0: #060b16;
+      --bg-1: #0b1222;
+      --bg-2: #111b31;
+      --bg-card: rgba(16, 26, 48, 0.82);
+      --bg-card-solid: #101a30;
+      --bg-inset: rgba(6, 11, 22, 0.62);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(96, 165, 250, 0.32);
+      --axa-navy: #00008f;
+      --axa-blue: #2563eb;
+      --axa-sky: #60a5fa;
+      --axa-red: #ff2d3a;
+      --text-1: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-3: #94a3b8;
+      --brand-gold: #e2c275;
+      --gold-text: #fcd34d;
+      --gold-soft: #fde68a;
+      --blue-text: #93c5fd;
+      --sky-text: #7dd3fc;
+      --green-text: #86efac;
+      --up: #22c55e;
+      --up-bg: rgba(34, 197, 94, 0.12);
+      --down: #f43f5e;
+      --down-bg: rgba(244, 63, 94, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --purple: #a78bfa;
+      --chart-grid: rgba(148, 163, 184, 0.16);
+      --chart-grid-soft: rgba(148, 163, 184, 0.10);
+      --chart-zero: rgba(255, 255, 255, 0.28);
+      --chart-cross: rgba(255, 255, 255, 0.45);
+      --chart-text: #94a3b8;
+      --chart-axis-cap: #64748b;
+      --chart-dot-stroke: #0b1222;
+      --chart-line-up: #38bdf8;
+      --chart-line-down: #fb7185;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="light"] {
+      --bg-0: #f5f7fb;
+      --bg-1: #ffffff;
+      --bg-2: #eef2f7;
+      --bg-card: #ffffff;
+      --bg-card-solid: #ffffff;
+      --bg-inset: #f8fafc;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(0, 0, 143, 0.20);
+      --axa-navy: #00008f;
+      --axa-blue: #1d4ed8;
+      --axa-sky: #1d4ed8;
+      --axa-red: #e11d48;
+      --text-1: #0f172a;
+      --text-2: #334155;
+      --text-3: #64748b;
+      --brand-gold: #9a6e1c;
+      --gold-text: #b45309;
+      --gold-soft: #92400e;
+      --blue-text: #1d4ed8;
+      --sky-text: #0369a1;
+      --green-text: #15803d;
+      --up: #15803d;
+      --up-bg: rgba(22, 163, 74, 0.11);
+      --down: #dc2626;
+      --down-bg: rgba(220, 38, 38, 0.10);
+      --amber: #b45309;
+      --amber-bg: rgba(217, 119, 6, 0.11);
+      --purple: #6d28d9;
+      --chart-grid: rgba(15, 23, 42, 0.09);
+      --chart-grid-soft: rgba(15, 23, 42, 0.06);
+      --chart-zero: rgba(15, 23, 42, 0.28);
+      --chart-cross: rgba(15, 23, 42, 0.38);
+      --chart-text: #64748b;
+      --chart-axis-cap: #475569;
+      --chart-dot-stroke: #ffffff;
+      --chart-line-up: #0284c7;
+      --chart-line-down: #e11d48;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background:
+        radial-gradient(900px 460px at 8% -5%, rgba(0, 0, 143, 0.42), transparent 60%),
+        radial-gradient(700px 380px at 94% 0%, rgba(255, 45, 58, 0.16), transparent 55%),
+        var(--bg-0);
+      color: var(--text-1);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "PingFang HK", "Noto Sans SC", "Helvetica Neue", sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+    }
+
+    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace; }
+    a { color: var(--axa-sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 11, 22, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 0;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 143, 0.45));
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-logo:hover {
+      transform: translateY(-1px);
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 143, 0.65));
+    }
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-person {
+      color: var(--text-1);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 15px;
+      background: linear-gradient(180deg, rgba(226, 194, 117, 0.15), rgba(226, 194, 117, 0.85), rgba(226, 194, 117, 0.15));
+      display: inline-block;
+    }
+    .brand-practice {
+      color: var(--brand-gold);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+    .site-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-3);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .footer-site-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(226, 194, 117, 0.38);
+      background: rgba(226, 194, 117, 0.08);
+      color: #f3dc9b;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .footer-site-btn:hover {
+      background: rgba(226, 194, 117, 0.18);
+      border-color: rgba(226, 194, 117, 0.7);
+      text-decoration: none;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-2);
+    }
+    .pill.live {
+      border-color: rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+    }
+    .pill.offline {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fcd34d;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg button.active {
+      background: var(--axa-blue);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+    }
+
+    select.plan-select {
+      background: var(--bg-2);
+      color: var(--text-1);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+      max-width: 310px;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-1);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--axa-sky); background: rgba(37, 99, 235, 0.18); }
+    .btn.primary {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      border-color: rgba(96, 165, 250, 0.45);
+      color: #fff;
+    }
+    .btn.primary:hover { filter: brightness(1.1); }
+    .btn.sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Container & Navigation Tabs */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 24px 64px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .nav-tab {
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-2);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .nav-tab:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(0, 0, 143, 0.8), rgba(37, 99, 235, 0.85));
+      border-color: rgba(96, 165, 250, 0.45);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+    }
+
+    .tab-pane { display: none; animation: fadeIn 0.2s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Banner */
+    .hero {
+      background:
+        linear-gradient(125deg, rgba(0, 0, 143, 0.42) 0%, rgba(16, 26, 48, 0.92) 55%, rgba(255, 45, 58, 0.14) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 960px) { .hero { grid-template-columns: 1fr; } }
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: var(--text-2);
+      font-size: 13.5px;
+      max-width: 720px;
+    }
+    .verify-box {
+      background: rgba(6, 11, 22, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+    }
+    .verify-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+    .verify-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      font-size: 12.5px;
+    }
+    .verify-item { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: var(--text-2); }
+    .verify-item span { white-space: nowrap; }
+    .verify-item strong { color: #86efac; white-space: nowrap; flex-shrink: 0; }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-sub { font-size: 12.5px; color: var(--text-3); }
+
+    /* Market Grid */
+    .market-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .market-toolbar-left, .market-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1024px) { .market-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .market-grid { grid-template-columns: 1fr; } }
+    .m-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .m-card:hover { transform: translateY(-2px); border-color: var(--axa-sky); background: rgba(17, 29, 53, 0.94); }
+    .m-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .m-name { font-size: 13px; color: var(--text-2); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .m-sym { font-size: 10.5px; color: var(--text-3); background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 6px; flex-shrink: 0; }
+    .m-mid { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; margin-bottom: 8px; }
+    .m-price { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.15; }
+    .m-spark { width: 82px; height: 28px; flex-shrink: 0; }
+    .m-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; }
+    .m-foot-left { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .m-sub-pill { font-size: 10.5px; color: var(--text-3); background: rgba(255,255,255,0.04); padding: 2px 6px; border-radius: 5px; }
+    .m-yf-link { font-size: 11px; color: var(--text-3); padding: 2px 5px; border-radius: 5px; }
+    .m-yf-link:hover { color: var(--axa-sky); text-decoration: none; background: rgba(96,165,250,0.12); }
+    .badge-up { color: var(--up); background: var(--up-bg); padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+    .badge-down { color: var(--down); background: var(--down-bg); padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+    .badge-flat { color: var(--text-2); background: rgba(148,163,184,0.14); padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+
+    .bench-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      background: rgba(6, 11, 22, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12.5px;
+    }
+    .bench-select {
+      background: var(--bg-2);
+      color: var(--text-1);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      outline: none;
+      cursor: pointer;
+    }
+    .legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12px; color: var(--text-2); }
+    .legend-dot { display: inline-block; width: 10px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+
+    /* Insight Box */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px) { .insight-grid { grid-template-columns: 1fr; } }
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 68px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12.5px; }
+    .bar-track { height: 8px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; }
+
+    /* CIO 5D Sliders */
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text-2);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: rgba(37, 99, 235, 0.25);
+      border-color: var(--axa-sky);
+      color: #fff;
+    }
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 1080px) { .sliders-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .sliders-grid { grid-template-columns: 1fr; } }
+    .slider-card {
+      background: rgba(6, 11, 22, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+    }
+    .slider-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .slider-label { font-size: 12.5px; font-weight: 700; color: var(--text-1); }
+    .slider-val { font-size: 14px; font-weight: 800; color: var(--axa-sky); }
+    .slider-card input[type="range"] { width: 100%; accent-color: var(--axa-blue); cursor: pointer; }
+    .slider-desc { font-size: 11px; color: var(--text-3); margin-top: 5px; line-height: 1.4; }
+
+    /* Top 6 Picks */
+    .picks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 1080px) { .picks-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .picks-grid { grid-template-columns: 1fr; } }
+    .pick-card {
+      background: linear-gradient(160deg, rgba(17, 27, 49, 0.96), rgba(11, 18, 34, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .pick-card:hover { border-color: var(--axa-sky); transform: translateY(-2px); }
+    .pick-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .rank-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+    .score-ring {
+      text-align: right;
+    }
+    .score-num { font-size: 22px; font-weight: 800; color: #f8fafc; line-height: 1; }
+    .score-cap { font-size: 10.5px; color: var(--text-3); }
+    .pick-name { font-size: 14.5px; font-weight: 700; color: #fff; margin-top: 4px; }
+    .pick-en { font-size: 11.5px; color: var(--text-3); margin-top: 2px; word-break: break-word; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text-2);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .tag.verified { background: rgba(34,197,94,0.14); color: #86efac; border-color: rgba(34,197,94,0.3); }
+    .tag.div { background: rgba(245,158,11,0.15); color: #fcd34d; border-color: rgba(245,158,11,0.32); }
+    .tag.income { background: rgba(245,158,11,0.18); color: #fde68a; border-color: rgba(245,158,11,0.45); font-weight: 700; }
+    .tag.growth { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.32); }
+    .tag.quad { background: rgba(167,139,250,0.14); color: #ddd6fe; border-color: rgba(167,139,250,0.28); }
+    .mini-stats.cols-5 { grid-template-columns: repeat(5, 1fr); }
+
+    /* Dividend vs Volatility Client Visualization */
+    .div-viz-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) { .div-viz-grid { grid-template-columns: 1fr; } }
+    .viz-subbox {
+      background: rgba(6, 11, 22, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .viz-subhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .decomp-list { display: grid; gap: 9px; }
+    .decomp-row {
+      display: grid;
+      grid-template-columns: 158px 1fr 118px;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(148,163,184,0.08);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .decomp-row:hover { border-color: var(--axa-sky); background: rgba(37,99,235,0.1); }
+    @media (max-width: 640px) { .decomp-row { grid-template-columns: 1fr; gap: 6px; } }
+    .decomp-name { font-size: 12px; font-weight: 600; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .decomp-meta { font-size: 10.5px; color: var(--text-3); display: flex; gap: 5px; align-items: center; margin-top: 1px; }
+    .decomp-track {
+      position: relative;
+      height: 16px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .decomp-zero {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(248,250,252,0.42);
+      z-index: 3;
+    }
+    .decomp-bar {
+      position: absolute;
+      top: 2px;
+      height: 12px;
+      border-radius: 3px;
+    }
+    .decomp-total-dot {
+      position: absolute;
+      top: 3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #fff;
+      transform: translateX(-50%);
+      z-index: 4;
+    }
+    .decomp-vals { text-align: right; font-size: 11.5px; line-height: 1.3; }
+    .div-payout-panel {
+      background: rgba(245, 158, 11, 0.06);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .div-payout-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(34px, 1fr));
+      gap: 6px;
+      align-items: end;
+      height: 82px;
+      margin-top: 10px;
+      padding-top: 6px;
+    }
+    .div-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 3px;
+    }
+    .div-bar-rect {
+      width: 100%;
+      max-width: 28px;
+      border-radius: 4px 4px 2px 2px;
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+      min-height: 8px;
+    }
+    .div-bar-amt { font-size: 9.5px; color: #fde68a; }
+    .div-bar-dt { font-size: 9.5px; color: var(--text-3); }
+    .div-disclaimer-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-3);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(6, 11, 22, 0.55);
+      border-radius: 10px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+    .ms-k { font-size: 10px; color: var(--text-3); }
+    .ms-v { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+    .pick-actions { display: flex; gap: 8px; }
+    .pick-actions .btn { flex: 1; }
+
+    /* Fund Explorer Table */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      background: rgba(6, 11, 22, 0.72);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 14px;
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--axa-sky); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text-2);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--axa-blue); border-color: var(--axa-sky); color: #fff; }
+    .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-2); cursor: pointer; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(6, 11, 22, 0.45);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid rgba(148,163,184,0.1); }
+    th {
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--text-3);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      position: sticky;
+      top: 0;
+    }
+    tr:hover td { background: rgba(37, 99, 235, 0.08); }
+    .td-num { text-align: right; white-space: nowrap; }
+
+    /* Copywriting Studio */
+    .copy-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) { .copy-layout { grid-template-columns: 1fr; } }
+    .channel-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text-2);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .channel-btn:hover { border-color: var(--border-strong); color: #fff; }
+    .channel-btn.active {
+      background: rgba(37, 99, 235, 0.24);
+      border-color: var(--axa-sky);
+      color: #fff;
+    }
+    .channel-btn strong { display: block; font-size: 13.5px; margin-bottom: 3px; }
+    .channel-btn span { font-size: 11.5px; color: var(--text-3); }
+    textarea.copy-box {
+      width: 100%;
+      min-height: 360px;
+      background: rgba(6, 11, 22, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      color: var(--text-1);
+      font-size: 13.5px;
+      line-height: 1.75;
+      resize: vertical;
+      font-family: inherit;
+    }
+    .compliance-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      font-size: 12px;
+      color: #fde68a;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 6, 14, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 880px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0d1629;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    .kpi-box {
+      background: rgba(6, 11, 22, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 11px; color: var(--text-3); }
+    .kpi-value { font-size: 17px; font-weight: 800; margin-top: 3px; }
+
+    .chart-wrap {
+      background: rgba(6, 11, 22, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .chart-hover {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+
+    .code-block {
+      background: rgba(6, 11, 22, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #93c5fd;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: #1e293b;
+      border: 1px solid var(--axa-sky);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .text-up { color: var(--up); }
+    .text-down { color: var(--down); }
+    .muted { color: var(--text-3); }
+
+    /* Native Mobile App / iPhone PWA Design System (<= 768px) */
+    .mobile-quick-actions { display: none; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mob-icon-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-1);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    html[data-theme="light"] .mob-icon-btn {
+      background: #f1f5f9;
+      border-color: rgba(15, 23, 42, 0.10);
+      color: #0f172a;
+    }
+    .mobile-context-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mobile-context-bar select.plan-select {
+      flex: 1;
+      min-width: 0;
+      max-width: none;
+      font-size: 12.5px;
+      padding: 8px 10px;
+    }
+    .mobile-tabbar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(11, 18, 34, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    html[data-theme="light"] .mobile-tabbar {
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .mob-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px 2px;
+      border-radius: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mob-tab-btn .mob-tab-ico { font-size: 18px; line-height: 1.1; }
+    .mob-tab-btn.active { color: var(--axa-sky); background: rgba(37, 99, 235, 0.12); }
+    html[data-theme="light"] .mob-tab-btn.active { color: #00008f; background: rgba(0, 0, 143, 0.08); }
+
+    @media (max-width: 768px) {
+      /* Crisp solid opaque topbar on iOS (eliminates translucent status-bar blur haze) */
+      .topbar {
+        background: var(--bg-1) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        padding-top: calc(env(safe-area-inset-top) + 4px);
+      }
+      html[data-theme="light"] .topbar {
+        background: #ffffff !important;
+      }
+      .topbar-inner {
+        padding: 8px 12px;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+      .brand { gap: 9px; min-width: 0; flex: 1; }
+      .brand-logo { width: 34px; height: 34px; }
+      .brand-title { font-size: 14px; gap: 6px; flex-wrap: nowrap; overflow: hidden; }
+      .brand-person { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .brand-sep, .brand-practice, .brand-sub, .conn-prefix { display: none; }
+      #connPill { padding: 2px 7px; font-size: 10.5px; white-space: nowrap; flex-shrink: 0; }
+      .controls { display: none; }
+      .mobile-quick-actions { display: inline-flex; }
+      .mobile-context-bar { display: flex; }
+      .mobile-tabbar { display: grid; }
+      .nav-tabs { display: none; }
+
+      /* Collapse desktop Hero wall by default on mobile so interactive quotes & funds show immediately */
+      .hero { display: none; padding: 14px; border-radius: 13px; margin-bottom: 12px; }
+      .hero.mobile-open { display: grid; }
+      .hero h1 { font-size: 16.5px; }
+      .verify-grid { grid-template-columns: 1fr; gap: 6px; }
+
+      .container { padding: 10px 12px calc(86px + env(safe-area-inset-bottom)); }
+      .card { padding: 13px; border-radius: 12px; margin-bottom: 12px; }
+      .modal-backdrop {
+        padding: 14px 10px;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(3, 6, 14, 0.84);
+      }
+      html[data-theme="light"] .modal-backdrop { background: rgba(15, 23, 42, 0.52); }
+      .modal { padding: 15px; max-height: 90vh; border-radius: 16px; }
+      .modal-header { flex-direction: column; align-items: stretch; gap: 10px; position: relative; }
+      .modal-header > div:first-child { padding-right: 38px; }
+      .modal-close-btn { position: absolute; top: 0; right: 0; }
+      #mRangeSeg { width: 100%; justify-content: space-between; }
+      #mRangeSeg button { flex: 1; padding: 5px 6px; font-size: 12px; }
+      .mini-stats.cols-5 { grid-template-columns: repeat(3, 1fr); }
+
+      /* Compact 2-column Bloomberg/Futu-style market tiles so 8+ indices fit on Screen 1 */
+      .market-toolbar { gap: 7px; margin-bottom: 10px; }
+      .market-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 9px; margin-bottom: 14px; }
+      .m-card { padding: 10px 11px; border-radius: 11px; }
+      .m-name { font-size: 12px; }
+      .m-sym { font-size: 9.5px; padding: 1px 5px; }
+      .m-price { font-size: 16.5px; }
+      .m-spark { width: 48px; height: 22px; }
+      .m-foot { font-size: 10.5px; }
+      .m-sub-pill { display: none; }
+
+      .guide-banner { padding: 10px 12px; font-size: 12px; margin-bottom: 12px; }
+      .goal-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px; }
+      .goal-card { padding: 10px 11px; }
+      .goal-head { font-size: 13px; }
+      .goal-desc { font-size: 11px; }
+
+      .compare-dock { bottom: calc(74px + env(safe-area-inset-bottom)); padding: 8px 10px; }
+      .toast { bottom: calc(76px + env(safe-area-inset-bottom)); right: 12px; left: 12px; text-align: center; }
+    }
+    .pwa-steps { display: grid; gap: 10px; margin: 14px 0; font-size: 13.5px; color: var(--text-2); }
+    .pwa-step {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: rgba(6, 11, 22, 0.65); border: 1px solid var(--border);
+      border-radius: 11px; padding: 11px 13px;
+    }
+    .pwa-num {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      background: var(--axa-blue); color: #fff; font-weight: 800; font-size: 12px;
+      display: grid; place-items: center;
+    }
+
+    /* Theme Toggle Control */
+    .theme-seg button {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+    }
+
+    /* ==================== LIGHT MODE (CLEAN WHITE PRIVATE-WEALTH THEME) ==================== */
+    html[data-theme="light"],
+    html[data-theme="light"] body {
+      background:
+        radial-gradient(960px 440px at 6% -6%, rgba(0, 0, 143, 0.06), transparent 62%),
+        radial-gradient(760px 380px at 95% 0%, rgba(225, 29, 72, 0.035), transparent 55%),
+        var(--bg-0);
+      color: var(--text-1);
+    }
+    html[data-theme="light"] .topbar {
+      background: rgba(255, 255, 255, 0.90);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .brand-logo {
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 143, 0.22));
+    }
+    html[data-theme="light"] .brand-logo:hover {
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 143, 0.34));
+    }
+    html[data-theme="light"] .brand-sep {
+      background: linear-gradient(180deg, rgba(154, 110, 28, 0.15), rgba(154, 110, 28, 0.78), rgba(154, 110, 28, 0.15));
+    }
+    html[data-theme="light"] .footer-site-btn {
+      border-color: rgba(154, 110, 28, 0.36);
+      background: rgba(180, 136, 50, 0.09);
+      color: #855a12;
+    }
+    html[data-theme="light"] .footer-site-btn:hover {
+      background: rgba(180, 136, 50, 0.17);
+      border-color: rgba(154, 110, 28, 0.65);
+    }
+    html[data-theme="light"] .pill {
+      background: #f1f5f9;
+      border-color: rgba(15, 23, 42, 0.10);
+      color: var(--text-2);
+    }
+    html[data-theme="light"] .pill.live {
+      border-color: rgba(22, 163, 74, 0.28);
+      background: rgba(22, 163, 74, 0.10);
+      color: #15803d;
+    }
+    html[data-theme="light"] .pill.offline {
+      border-color: rgba(217, 119, 6, 0.32);
+      background: rgba(217, 119, 6, 0.10);
+      color: #b45309;
+    }
+    html[data-theme="light"] .dot {
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.16);
+    }
+    html[data-theme="light"] .seg {
+      background: #eef2f7;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .seg button {
+      color: #475569;
+    }
+    html[data-theme="light"] .seg button.active {
+      background: linear-gradient(135deg, #00008f, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 143, 0.24);
+    }
+    html[data-theme="light"] select.plan-select,
+    html[data-theme="light"] .bench-select {
+      background: #ffffff;
+      color: var(--text-1);
+      border-color: rgba(0, 0, 143, 0.20);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .btn {
+      background: #ffffff;
+      color: var(--text-1);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    html[data-theme="light"] .btn:hover {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+      color: #00008f;
+    }
+    html[data-theme="light"] .btn.primary {
+      background: linear-gradient(135deg, #00008f, #1d4ed8);
+      border-color: #00008f;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 143, 0.20);
+    }
+    html[data-theme="light"] .btn.primary:hover {
+      color: #ffffff;
+      filter: brightness(1.07);
+    }
+    html[data-theme="light"] .nav-tab {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.08);
+      color: #334155;
+    }
+    html[data-theme="light"] .nav-tab:hover {
+      background: #eff6ff;
+      border-color: rgba(29, 78, 216, 0.25);
+      color: #00008f;
+    }
+    html[data-theme="light"] .nav-tab.active {
+      background: linear-gradient(135deg, #00008f, #1d4ed8);
+      border-color: #00008f;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 143, 0.22);
+    }
+    html[data-theme="light"] .hero {
+      background: linear-gradient(125deg, #ffffff 0%, #f1f5ff 64%, #fff5f7 100%);
+      border: 1px solid rgba(0, 0, 143, 0.15);
+      border-top: 3px solid #00008f;
+      box-shadow: 0 10px 30px rgba(0, 0, 143, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .hero h1 {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .verify-box {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 143, 0.12);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .verify-box-title {
+      color: #9a6e1c;
+    }
+    html[data-theme="light"] .verify-item strong {
+      color: #15803d;
+    }
+    html[data-theme="light"] .m-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .m-card:hover {
+      border-color: #1d4ed8;
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 0, 143, 0.10);
+    }
+    html[data-theme="light"] .m-sym,
+    html[data-theme="light"] .m-sub-pill {
+      background: #f1f5f9;
+      color: #475569;
+    }
+    html[data-theme="light"] .m-price {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .badge-flat {
+      color: #475569;
+      background: #e2e8f0;
+    }
+    html[data-theme="light"] .bar-track,
+    html[data-theme="light"] .decomp-track {
+      background: #e2e8f0;
+    }
+    html[data-theme="light"] .decomp-zero {
+      background: rgba(15, 23, 42, 0.35);
+    }
+    html[data-theme="light"] .preset-btn,
+    html[data-theme="light"] .chip {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.11);
+      color: #334155;
+    }
+    html[data-theme="light"] .preset-btn:hover,
+    html[data-theme="light"] .chip:hover {
+      border-color: rgba(29, 78, 216, 0.35);
+      color: #00008f;
+    }
+    html[data-theme="light"] .preset-btn.active {
+      background: rgba(0, 0, 143, 0.09);
+      border-color: #00008f;
+      color: #00008f;
+    }
+    html[data-theme="light"] .chip.active {
+      background: #00008f;
+      border-color: #00008f;
+      color: #ffffff;
+    }
+    html[data-theme="light"] .slider-card,
+    html[data-theme="light"] .viz-subbox,
+    html[data-theme="light"] .bench-bar,
+    html[data-theme="light"] .kpi-box,
+    html[data-theme="light"] .chart-wrap,
+    html[data-theme="light"] .mini-stats,
+    html[data-theme="light"] .pwa-step {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .slider-val {
+      color: #00008f;
+    }
+    html[data-theme="light"] .pick-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="light"] .pick-card:hover {
+      border-color: #1d4ed8;
+      box-shadow: 0 12px 26px rgba(0, 0, 143, 0.10);
+    }
+    html[data-theme="light"] .rank-badge {
+      background: rgba(0, 0, 143, 0.08);
+      color: #00008f;
+      border-color: rgba(0, 0, 143, 0.22);
+    }
+    html[data-theme="light"] .score-num {
+      color: #00008f;
+    }
+    html[data-theme="light"] .pick-name {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .tag {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .tag.verified {
+      background: rgba(22, 163, 74, 0.10);
+      color: #15803d;
+      border-color: rgba(22, 163, 74, 0.26);
+    }
+    html[data-theme="light"] .tag.div,
+    html[data-theme="light"] .tag.income {
+      background: rgba(217, 119, 6, 0.11);
+      color: #92400e;
+      border-color: rgba(217, 119, 6, 0.30);
+    }
+    html[data-theme="light"] .tag.growth {
+      background: rgba(2, 132, 199, 0.10);
+      color: #0369a1;
+      border-color: rgba(2, 132, 199, 0.26);
+    }
+    html[data-theme="light"] .tag.quad {
+      background: rgba(109, 40, 217, 0.09);
+      color: #5b21b6;
+      border-color: rgba(109, 40, 217, 0.22);
+    }
+    html[data-theme="light"] .decomp-row {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.07);
+    }
+    html[data-theme="light"] .decomp-row:hover {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+    }
+    html[data-theme="light"] .div-payout-panel {
+      background: #fffbeb;
+      border-color: rgba(217, 119, 6, 0.28);
+    }
+    html[data-theme="light"] .div-bar-amt {
+      color: #b45309;
+    }
+    html[data-theme="light"] .search-input,
+    html[data-theme="light"] textarea.copy-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+    html[data-theme="light"] .search-input::placeholder {
+      color: #94a3b8;
+    }
+    html[data-theme="light"] .table-wrap {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    html[data-theme="light"] th {
+      background: #f1f5f9;
+      color: #475569;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.10);
+    }
+    html[data-theme="light"] td {
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="light"] tr:hover td {
+      background: #f0f7ff;
+    }
+    html[data-theme="light"] .channel-btn {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.10);
+      color: #334155;
+    }
+    html[data-theme="light"] .channel-btn:hover {
+      border-color: #1d4ed8;
+      color: #00008f;
+    }
+    html[data-theme="light"] .channel-btn.active {
+      background: rgba(0, 0, 143, 0.08);
+      border-color: #00008f;
+      color: #00008f;
+    }
+    html[data-theme="light"] .compliance-box {
+      background: #fffbeb;
+      border-color: rgba(217, 119, 6, 0.30);
+      color: #92400e;
+    }
+    html[data-theme="light"] .modal-backdrop {
+      background: rgba(15, 23, 42, 0.45);
+    }
+    html[data-theme="light"] .modal {
+      background: #ffffff;
+      border-color: rgba(0, 0, 143, 0.16);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
+    }
+    html[data-theme="light"] .code-block {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.10);
+      color: #1e3a8a;
+    }
+    html[data-theme="light"] .toast {
+      background: #0f172a;
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+    }
+    html[data-theme="light"] #scatterHoverInfo,
+    html[data-theme="light"] #chartHoverVal,
+    html[data-theme="light"] #mChartHoverVal {
+      color: #1d4ed8 !important;
+    }
+
+    /* ==================== GUIDED CLIENT NAVIGATOR & FUND DECODER ==================== */
+    .guide-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      border-radius: 13px;
+      background: linear-gradient(120deg, rgba(37, 99, 235, 0.14), rgba(226, 194, 117, 0.08));
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+    .guide-banner strong { color: var(--text-1); }
+    html[data-theme="light"] .guide-banner {
+      background: linear-gradient(120deg, #eff6ff, #fffbeb);
+      border-color: rgba(0, 0, 143, 0.16);
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 1024px) { .goal-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .goal-grid { grid-template-columns: 1fr; } }
+    .goal-card {
+      text-align: left;
+      padding: 14px 15px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(6, 11, 22, 0.56);
+      color: var(--text-1);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .goal-card:hover {
+      border-color: var(--axa-sky);
+      transform: translateY(-2px);
+      background: rgba(17, 29, 53, 0.85);
+    }
+    .goal-card.active {
+      border-color: var(--axa-sky);
+      background: linear-gradient(150deg, rgba(0, 0, 143, 0.36), rgba(37, 99, 235, 0.22));
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.22);
+    }
+    .goal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+    .goal-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--text-2);
+    }
+    .goal-card.active .goal-tag {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+    .goal-desc {
+      font-size: 12px;
+      color: var(--text-3);
+      line-height: 1.48;
+    }
+    .goal-card.active .goal-desc { color: var(--text-2); }
+    html[data-theme="light"] .goal-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .goal-card:hover {
+      background: #f8fbff;
+      border-color: #1d4ed8;
+    }
+    html[data-theme="light"] .goal-card.active {
+      background: linear-gradient(150deg, #eff6ff, #f8fbff);
+      border: 1.5px solid #00008f;
+      box-shadow: 0 8px 22px rgba(0, 0, 143, 0.11);
+    }
+    html[data-theme="light"] .goal-tag {
+      background: #f1f5f9;
+      color: #475569;
+    }
+    html[data-theme="light"] .goal-card.active .goal-tag {
+      background: #00008f;
+      color: #ffffff;
+    }
+
+    .goal-recipe-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(6, 11, 22, 0.50);
+      border: 1px dashed rgba(96, 165, 250, 0.30);
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    html[data-theme="light"] .goal-recipe-bar {
+      background: #f8fafc;
+      border-color: rgba(0, 0, 143, 0.22);
+    }
+    .cio-drawer-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 5-Bucket Shelf Map */
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 1100px) { .shelf-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .shelf-grid { grid-template-columns: repeat(2, 1fr); } }
+    .shelf-card {
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(6, 11, 22, 0.52);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .shelf-card:hover { border-color: var(--axa-sky); transform: translateY(-1px); }
+    .shelf-card.active {
+      border-color: var(--axa-sky);
+      background: rgba(37, 99, 235, 0.18);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.18);
+    }
+    .shelf-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+    .shelf-cnt {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--blue-text);
+    }
+    .shelf-desc {
+      font-size: 11.5px;
+      color: var(--text-3);
+      line-height: 1.42;
+    }
+    html[data-theme="light"] .shelf-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    html[data-theme="light"] .shelf-card.active {
+      background: #eff6ff;
+      border-color: #00008f;
+      box-shadow: 0 4px 14px rgba(0, 0, 143, 0.10);
+    }
+    html[data-theme="light"] .shelf-cnt {
+      background: rgba(0, 0, 143, 0.08);
+      color: #00008f;
+    }
+
+    /* Risk Thermometer Pills (R1 - R5) */
+    .risk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .risk-r1 { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.30); }
+    .risk-r2 { background: rgba(20, 184, 166, 0.14); color: #5eead4; border-color: rgba(20, 184, 166, 0.30); }
+    .risk-r3 { background: rgba(96, 165, 250, 0.15); color: #93c5fd; border-color: rgba(96, 165, 250, 0.30); }
+    .risk-r4 { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.34); }
+    .risk-r5 { background: rgba(244, 63, 94, 0.15); color: #fda4af; border-color: rgba(244, 63, 94, 0.34); }
+    html[data-theme="light"] .risk-r1 { background: #ecfdf5; color: #15803d; border-color: rgba(21, 128, 61, 0.25); }
+    html[data-theme="light"] .risk-r2 { background: #f0fdfa; color: #0f766e; border-color: rgba(15, 118, 110, 0.25); }
+    html[data-theme="light"] .risk-r3 { background: #eff6ff; color: #1d4ed8; border-color: rgba(29, 78, 216, 0.24); }
+    html[data-theme="light"] .risk-r4 { background: #fffbeb; color: #b45309; border-color: rgba(180, 83, 9, 0.28); }
+    html[data-theme="light"] .risk-r5 { background: #fff1f2; color: #be123c; border-color: rgba(190, 18, 60, 0.26); }
+
+    .pick-oneliner {
+      font-size: 12px;
+      color: var(--text-2);
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 2.5px solid var(--axa-sky);
+      padding: 6px 9px;
+      border-radius: 0 7px 7px 0;
+      line-height: 1.48;
+      margin-top: 8px;
+    }
+    html[data-theme="light"] .pick-oneliner {
+      background: #f8fafc;
+      border-left-color: #00008f;
+      color: #334155;
+    }
+    .tbl-oneliner {
+      font-size: 11px;
+      color: var(--text-3);
+      margin-top: 3px;
+      line-height: 1.4;
+      max-width: 390px;
+    }
+    .btn-cmp.selected {
+      background: rgba(245, 158, 11, 0.20) !important;
+      border-color: rgba(245, 158, 11, 0.55) !important;
+      color: var(--gold-text) !important;
+    }
+
+    /* Modal 1-Minute Plain-English Decoder + Peer Switcher */
+    .modal-decoder {
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(96, 165, 250, 0.24);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+    html[data-theme="light"] .modal-decoder {
+      background: #f8fbff;
+      border-color: rgba(0, 0, 143, 0.16);
+    }
+    .decoder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px 14px;
+      margin-top: 8px;
+      font-size: 12.5px;
+    }
+    @media (max-width: 640px) { .decoder-grid { grid-template-columns: 1fr; } }
+    .decoder-cell {
+      background: rgba(6, 11, 22, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    html[data-theme="light"] .decoder-cell { background: #ffffff; }
+    .decoder-k { font-size: 11px; font-weight: 700; color: var(--text-3); margin-bottom: 2px; }
+    .decoder-v { color: var(--text-1); line-height: 1.45; }
+    .peer-strip {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+    }
+    .peer-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-2);
+      color: var(--text-1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .peer-chip:hover { border-color: var(--axa-sky); color: var(--blue-text); }
+    html[data-theme="light"] .peer-chip { background: #ffffff; }
+
+    /* Sticky 3-Fund Compare Dock & Modal */
+    .compare-dock {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 65;
+      background: rgba(13, 22, 41, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 24px);
+    }
+    .compare-dock.show { display: flex; }
+    html[data-theme="light"] .compare-dock {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(0, 0, 143, 0.24);
+      box-shadow: 0 14px 38px rgba(15, 23, 42, 0.18);
+    }
+    .cmp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+    .cmp-pill button {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .cmp-table th, .cmp-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .cmp-table th { width: 130px; color: var(--text-3); font-weight: 700; background: var(--bg-inset); position: static; text-transform: none; }
+    .blend-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    html[data-theme="light"] .blend-box {
+      background: #ecfdf5;
+      border-color: rgba(21, 128, 61, 0.25);
+    }
+
+    /* ==================== WSJ / CNBC MARKET-MOVING NEWS STRIP ==================== */
+    .news-list {
+      display: grid;
+      gap: 0;
+    }
+    .news-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text-1);
+      border-radius: 8px;
+      transition: background 0.14s ease;
+    }
+    .news-row:last-child { border-bottom: none; }
+    .news-row:hover {
+      background: rgba(37, 99, 235, 0.08);
+      text-decoration: none;
+    }
+    html[data-theme="light"] .news-row:hover { background: #f0f7ff; }
+    .news-line1 {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+    .news-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-1);
+      flex: 1;
+    }
+    .news-row:hover .news-title { color: var(--blue-text); }
+    .news-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border: 1px solid transparent;
+    }
+    .nt-us { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.28); }
+    .nt-rates { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.30); }
+    .nt-apac { background: rgba(167, 139, 250, 0.14); color: #ddd6fe; border-color: rgba(167, 139, 250, 0.28); }
+    .nt-comm { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.28); }
+    html[data-theme="light"] .nt-us { background: #eff6ff; color: #1d4ed8; border-color: rgba(29, 78, 216, 0.22); }
+    html[data-theme="light"] .nt-rates { background: #fffbeb; color: #b45309; border-color: rgba(180, 83, 9, 0.26); }
+    html[data-theme="light"] .nt-apac { background: #f5f3ff; color: #6d28d9; border-color: rgba(109, 40, 217, 0.22); }
+    html[data-theme="light"] .nt-comm { background: #ecfdf5; color: #15803d; border-color: rgba(21, 128, 61, 0.24); }
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-3);
+      padding-left: 2px;
+    }
+    .news-src {
+      font-weight: 800;
+      font-size: 10.5px;
+      letter-spacing: 0.3px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-2);
+    }
+    html[data-theme="light"] .news-src { background: #f1f5f9; color: #334155; }
+    .news-src.free-src {
+      background: rgba(34, 197, 94, 0.13);
+      color: var(--green-text);
+    }
+    .news-src.wsj-pay {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-text);
+    }
+    .news-free-pill {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--green-text);
+      opacity: 0.92;
+    }
+    .news-row-pay {
+      cursor: default;
+    }
+    .news-row-pay:hover .news-title {
+      color: var(--text-1);
+    }
+    .news-summary {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--text-2);
+      padding: 4px 0 2px 2px;
+      border-left: 2px solid rgba(245, 158, 11, 0.45);
+      padding-left: 8px;
+      margin: 2px 0;
+    }
+    .news-actions {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .news-act-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--blue-text);
+      white-space: nowrap;
+    }
+    .news-act-btn:hover {
+      background: rgba(37, 99, 235, 0.24);
+      text-decoration: none;
+    }
+    .news-act-btn.wsj-orig {
+      border-color: var(--border);
+      background: transparent;
+      color: var(--text-3);
+      font-weight: 600;
+    }
+    .news-act-btn.wsj-orig:hover {
+      color: var(--text-1);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    html[data-theme="light"] .news-act-btn {
+      background: #eff6ff;
+      border-color: rgba(29, 78, 216, 0.25);
+      color: #1d4ed8;
+    }
+    html[data-theme="light"] .news-act-btn.wsj-orig {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #64748b;
+    }
+    .modal-news-box {
+      margin-bottom: 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+    }
+    .modal-news-head {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-2);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-news-box .news-row { padding: 7px 4px; }
+    .modal-news-box .news-title { font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a class="brand-logo" href="./" title="AXA HK ILAS Research Hub">
+          <img src="./logo.png?v=202612192255" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
+        </a>
+        <div>
+          <div class="brand-title">
+            <span class="brand-person" data-i18n="brandPerson">AXA 安盛投连量化投研</span>
+            <span class="brand-sep" aria-hidden="true"></span>
+            <span class="brand-practice" data-i18n="brandPractice">HK ILAS Hub</span>
+            <span id="connPill" class="pill offline"><span class="dot"></span><span id="connText">载入中...</span></span>
+          </div>
+          <div class="brand-sub" data-i18n="appSub">香港安盛投连险公开数据库直连 × Yahoo Finance 全球大盘 × 含息总回报与五维量化</div>
+        </div>
+      </div>
+
+      <div class="mobile-quick-actions">
+        <button id="btnMobTheme" class="mob-icon-btn" type="button" onclick="toggleThemeQuick()" aria-label="Toggle Theme">🌙</button>
+        <button id="btnMobLang" class="mob-icon-btn" type="button" onclick="cycleLangQuick()" aria-label="Switch Language">简</button>
+      </div>
+
+      <div class="controls">
+        <div class="seg theme-seg" role="group" aria-label="Theme">
+          <button id="btnThemeLight" type="button" onclick="setTheme('light')">☀️ <span data-i18n="themeLight">日间</span></button>
+          <button id="btnThemeDark" type="button" class="active" onclick="setTheme('dark')">🌙 <span data-i18n="themeDark">夜间</span></button>
+        </div>
+        <div class="seg" role="group" aria-label="Language">
+          <button id="btnLangSC" class="active" onclick="setLang('sc')">简体中文</button>
+          <button id="btnLangTC" onclick="setLang('tc')">繁體中文</button>
+          <button id="btnLangEN" onclick="setLang('en')">English</button>
+        </div>
+        <select id="planSelect" class="plan-select" onchange="onPlanChange(this.value)"></select>
+        <button id="btnRefresh" class="btn primary" onclick="refreshAllLive()">
+          <span data-i18n="btnRefresh">↻ 刷新实时数据</span>
+        </button>
+        <button id="btnInstallApp" class="footer-site-btn" type="button" onclick="handleInstallApp()" style="display:none; cursor:pointer;" data-i18n="btnInstallApp">📱 安装手机 App</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Mobile Slim Non-Sticky Context Strip (Plan Picker + Optional Info Toggle) -->
+    <div class="mobile-context-bar" id="mobileContextBar">
+      <select id="planSelectMobile" class="plan-select" onchange="onPlanChange(this.value)"></select>
+      <button type="button" class="btn sm" id="btnMobHeroToggle" onclick="toggleMobileHero()" style="flex-shrink:0;" data-i18n="btnMobInfo">ⓘ 简介</button>
+    </div>
+
+    <!-- Hero Summary -->
+    <section class="hero" id="heroSection">
+      <div>
+        <h1 data-i18n="heroTitle">AXA 香港 20+ 投连险计划全量直连 × CIO 买方量化投研台</h1>
+        <p data-i18n="heroDesc">
+          直接对接安盛香港官网公开基金接口（getLatestFundPrice 全量净值表 + getHistoricalFundPrice 日频历史净值）与全球市场实时行情。
+          支持按需秒拉任意基金历史净值、实时真算年化波动率 / 夏普比率 / 最大回撤，并自动联动生成香港合规客户沟通文案。
+        </p>
+      </div>
+      <div class="verify-box">
+        <div class="verify-box-title" data-i18n="verifyTitle">AXA 香港官网公开接口实测验证</div>
+        <div class="verify-grid" id="verifyGrid">
+          <div class="verify-item"><span data-i18n="planPolaris">星耀 (Polaris)</span><strong class="mono" id="vPolaris">--</strong></div>
+          <div class="verify-item"><span data-i18n="planPulsar2">隽宇 II (Pulsar II)</span><strong class="mono" id="vPulsar2">--</strong></div>
+          <div class="verify-item"><span data-i18n="planOrion2">盛域 II (Orion II)</span><strong class="mono" id="vOrion2">--</strong></div>
+          <div class="verify-item"><span data-i18n="planSig3">盛名 III (Signature III)</span><strong class="mono" id="vSig3">--</strong></div>
+          <div class="verify-item"><span data-i18n="totalPlans">覆盖 AXA 计划</span><strong class="mono" id="vTotalPlans">--</strong></div>
+          <div class="verify-item"><span data-i18n="dataSyncTime">最新同步</span><strong class="mono" id="vSyncTime">--</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="market" onclick="switchTab('market')">🌍 <span data-i18n="tabMarket">全球市场快照</span></button>
+      <button class="nav-tab" data-tab="funds" onclick="switchTab('funds')">📊 <span data-i18n="tabFunds">AXA 全量基金 & 五维打分</span></button>
+      <button class="nav-tab" id="navTabCopy" data-tab="copy" onclick="switchTab('copy')">✍️ <span data-i18n="tabCopy">投连险客户高频发文</span></button>
+      <button class="nav-tab" id="navTabSources" data-tab="sources" onclick="switchTab('sources')">⚙️ <span id="tabSourcesLabel" data-i18n="tabSources">数据源、定时同步与研报箱</span></button>
+    </nav>
+
+    <!-- TAB 1: Global Market -->
+    <section id="tab-market" class="tab-pane active">
+      <div class="market-toolbar">
+        <div class="market-toolbar-left">
+          <span id="yahooStatusPill" class="pill live"><span class="dot"></span><span id="yahooStatusText">Yahoo Finance 实时大盘</span></span>
+          <div class="chips" id="marketGroupChips" style="margin-bottom:0;"></div>
+        </div>
+        <div class="market-toolbar-right">
+          <div class="seg" role="group" aria-label="Market Horizon">
+            <button id="btnHorizon1d" class="active" onclick="setMarketHorizon('1d')">1D</button>
+            <button id="btnHorizon1m" onclick="setMarketHorizon('1m')">1M</button>
+            <button id="btnHorizonYtd" onclick="setMarketHorizon('ytd')">YTD</button>
+            <button id="btnHorizon1y" onclick="setMarketHorizon('1y')">1Y</button>
+          </div>
+          <button id="btnRefreshMarket" class="btn sm" onclick="refreshMarketLive()">
+            <span data-i18n="btnRefreshMarket">↻ 刷新 Yahoo 大盘</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="market-grid" id="marketGrid"></div>
+
+      <!-- Curated WSJ & CNBC Market-Moving News (Why Markets Are Moving) -->
+      <div class="card" id="marketNewsCard">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <div class="card-title">📰 <span data-i18n="newsTitle">市场异动驱动头条 · Why Markets Are Moving</span></div>
+            <div class="card-sub" id="newsSourceMeta" data-i18n="newsSub">CNBC / Yahoo Finance / BBC 免费直读 + WSJ 摘要免登录 · 仅筛选 12 项大盘相关宏观催化 · 每 10 分钟同步</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="btn sm" id="btnRefreshNews" onclick="refreshMarketNews(false)">↻ <span data-i18n="btnRefreshNews">刷新头条</span></button>
+          </div>
+        </div>
+        <div class="news-list" id="marketNewsList"></div>
+        <div id="newsExpandWrap" style="margin-top:8px; text-align:center; display:none;">
+          <button type="button" class="btn sm" id="btnToggleMoreNews" onclick="toggleMoreNews()">展开更多 ▾</button>
+        </div>
+      </div>
+
+      <div class="insight-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🧭 <span data-i18n="macroPulseTitle">今日大类资产速读脉络（基于实时收盘自动生成）</span></div>
+              <div class="card-sub" id="marketSourceMeta">Yahoo Finance Public API</div>
+            </div>
+          </div>
+          <div id="macroCommentary" style="font-size: 13.5px; color: var(--text-2); display: grid; gap: 10px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📈 <span data-i18n="assetStrengthTitle">全球大类资产日涨跌幅强弱对比</span></div>
+              <div class="card-sub" data-i18n="assetStrengthSub">绿色走强 · 红色承压 · 实时联动策略偏好</div>
+            </div>
+          </div>
+          <div id="strengthBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AXA Funds + Guided Client Navigator + 5D CIO Scoring -->
+    <section id="tab-funds" class="tab-pane">
+      <!-- 30-Second Plain-English De-Mystifier Banner -->
+      <div class="guide-banner">
+        <div id="guideBannerText">
+          💡 <strong>30 秒看懂安盛基金库（消除选择困难）</strong>：为什么安盛有 20 个计划、上千个代码？其实各计划<strong>共用同一套约 200 只全球一线底层基金</strong>（联博、贝莱德、富达、施罗德、富兰克林等），只是保单外壳不同。下面先按<strong>四大投资目标</strong>或<strong>五大资产篮子</strong>筛选，再点击任意基金查看白话解读，并保留完整官方代码与名称方便核对下单。
+        </div>
+      </div>
+
+      <!-- Step 1: 4 Client-Facing Goal Cards + Collapsible CIO 5D Model -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🧭 <span data-i18n="goalSectionTitle">第一步：先选您的投资目标（一键匹配精选方案）</span></div>
+            <div class="card-sub" data-i18n="goalSectionSub">无需死记 200 只基金名字，点选最贴合您现阶段心态的目标，系统自动同步 Top 6 精选与参考搭配比例</div>
+          </div>
+          <button type="button" class="btn sm" id="btnToggleCio" onclick="toggleCioDrawer()">
+            🎛️ <span data-i18n="btnToggleCio">专业 CIO 五维权重参数 ▾</span>
+          </button>
+        </div>
+
+        <div class="goal-grid" id="goalGrid">
+          <button type="button" class="goal-card" id="goalIncome" onclick="selectClientGoal('income')">
+            <div class="goal-head">
+              <span data-i18n="goalIncomeTitle">💰 稳健收息</span>
+              <span class="goal-tag" data-i18n="goalIncomeTag">月月现金流</span>
+            </div>
+            <div class="goal-desc" data-i18n="goalIncomeDesc">主打年化 5%~11% 官方派息基金，用分红平抑净值波动，适合追求现金流、不想天天盯盘的客户</div>
+          </button>
+          <button type="button" class="goal-card active" id="goalBalanced" onclick="selectClientGoal('balanced')">
+            <div class="goal-head">
+              <span data-i18n="goalBalancedTitle">⚖️ 攻守平衡</span>
+              <span class="goal-tag" data-i18n="goalBalancedTag">核心主力推荐</span>
+            </div>
+            <div class="goal-desc" data-i18n="goalBalancedDesc">股债跨赛道均衡配置，兼顾长期复利与下行抗跌，适合作为投连险长期核心底仓</div>
+          </button>
+          <button type="button" class="goal-card" id="goalGrowth" onclick="selectClientGoal('growth')">
+            <div class="goal-head">
+              <span data-i18n="goalGrowthTitle">🚀 趋势成长</span>
+              <span class="goal-tag" data-i18n="goalGrowthTag">高弹资本增值</span>
+            </div>
+            <div class="goal-desc" data-i18n="goalGrowthDesc">重点捕捉美股、科技、能源与高动量成长机会，适合能承受 15%+ 波动的进取型客户</div>
+          </button>
+          <button type="button" class="goal-card" id="goalShield" onclick="selectClientGoal('shield')">
+            <div class="goal-head">
+              <span data-i18n="goalShieldTitle">🛡️ 避险停泊</span>
+              <span class="goal-tag" data-i18n="goalShieldTag">低波避风港</span>
+            </div>
+            <div class="goal-desc" data-i18n="goalShieldDesc">优先锁定货币基金、短债与极低回撤防线，适合市场动荡期暂避风头或保守稳健资金</div>
+          </button>
+        </div>
+
+        <div class="goal-recipe-bar" id="goalRecipeBar"></div>
+
+        <!-- Collapsible Institutional 5D CIO Quant Sliders -->
+        <div class="cio-drawer-body" id="cioDrawerBody" style="display:none;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div>
+              <div class="card-title" style="font-size:14.5px;">🧠 <span data-i18n="cioTitle">CIO 买方投研五维量化打分模型（满分 100 分）</span></div>
+              <div class="card-sub" data-i18n="cioSub">拖动下方权重滑块或切换场景，实时重算当前 AXA 计划全量基金评分与 Top 6 核心精选</div>
+            </div>
+            <div class="preset-row" style="margin-bottom:0;">
+              <button class="preset-btn active" id="preBalanced" onclick="applyPreset('balanced')" data-i18n="preBalanced">⚖️ 攻守均衡</button>
+              <button class="preset-btn" id="preDefense" onclick="applyPreset('defense')" data-i18n="preDefense">🛡️ 动荡防守（重抗跌/派息）</button>
+              <button class="preset-btn" id="preGrowth" onclick="applyPreset('growth')" data-i18n="preGrowth">🚀 趋势进攻（重动量/弹性）</button>
+            </div>
+          </div>
+
+          <div class="sliders-grid">
+            <div class="slider-card">
+              <div class="slider-head">
+                <span class="slider-label" data-i18n="wMacro">① 宏观顺风</span>
+                <span class="slider-val mono" id="valMacro">22%</span>
+              </div>
+              <input type="range" id="slMacro" min="0" max="50" value="22" oninput="onWeightChange()" />
+              <div class="slider-desc" data-i18n="wMacroDesc">近 30D/6M/1Y 真实动量与当前宏观赛道顺风契合度</div>
+            </div>
+            <div class="slider-card">
+              <div class="slider-head">
+                <span class="slider-label" data-i18n="wSharpe">② 夏普收益效率</span>
+                <span class="slider-val mono" id="valSharpe">22%</span>
+              </div>
+              <input type="range" id="slSharpe" min="0" max="50" value="22" oninput="onWeightChange()" />
+              <div class="slider-desc" data-i18n="wSharpeDesc">单位波动率带来的超额回报（相对无风险利率真算）</div>
+            </div>
+            <div class="slider-card">
+              <div class="slider-head">
+                <span class="slider-label" data-i18n="wMoat">③ 资管与赛道护城河</span>
+                <span class="slider-val mono" id="valMoat">18%</span>
+              </div>
+              <input type="range" id="slMoat" min="0" max="50" value="18" oninput="onWeightChange()" />
+              <div class="slider-desc" data-i18n="wMoatDesc">国际一线基金公司品牌、净值稳定性与运作延续性</div>
+            </div>
+            <div class="slider-card">
+              <div class="slider-head">
+                <span class="slider-label" data-i18n="wDefense">④ 下行抗跌与派息</span>
+                <span class="slider-val mono" id="valDefense">24%</span>
+              </div>
+              <input type="range" id="slDefense" min="0" max="50" value="24" oninput="onWeightChange()" />
+              <div class="slider-desc" data-i18n="wDefenseDesc">最大回撤（MDD）控制能力与派息份额现金流保护</div>
+            </div>
+            <div class="slider-card">
+              <div class="slider-head">
+                <span class="slider-label" data-i18n="wDiversify">⑤ 跨象限分散度</span>
+                <span class="slider-val mono" id="valDiversify">14%</span>
+              </div>
+              <input type="range" id="slDiversify" min="0" max="50" value="14" oninput="onWeightChange()" />
+              <div class="slider-desc" data-i18n="wDiversifyDesc">股债/多资产低相关性，避免单一赛道追高套牢</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top 6 Picks -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🏆 <span id="top6Title">当前计划 Top 6 核心精选</span></div>
+            <div class="card-sub" data-i18n="top6Sub">默认启用「跨赛道分散约束」，并优先纳入已完成真实历史净值真算的基金（点击任意基金可现场拉取历史净值加入真算池）</div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="chkDiversifyTop6" checked onchange="renderFundsView()" />
+            <span data-i18n="chkDivTop6">跨赛道分散约束（每赛道最多 2 只）</span>
+          </label>
+        </div>
+        <div class="picks-grid" id="top6Grid"></div>
+      </div>
+
+      <!-- Dividend vs Volatility Return Decomposition Visualization -->
+      <div class="card" id="divVisualCard">
+        <div class="card-header">
+          <div>
+            <div class="card-title">💰 <span data-i18n="divVizTitle">分红派息 vs. 纯波动收益可视化（含息总回报归因对比）</span></div>
+            <div class="card-sub" data-i18n="divVizSub">直观区分「吃分红现金流」与「纯波动资本增值」基金：为什么高派息基金净值微跌，加上官方分红后总回报仍保持稳健</div>
+          </div>
+          <div class="seg" role="group" aria-label="Return Style Filter">
+            <button id="btnStyleAll" class="active" onclick="setDivVizFilter('all')" data-i18n="styleAll">全部旗舰</button>
+            <button id="btnStyleIncome" onclick="setDivVizFilter('income')" data-i18n="styleIncome">💰 吃分红高息</button>
+            <button id="btnStyleGrowth" onclick="setDivVizFilter('growth')" data-i18n="styleGrowth">📈 纯波动成长</button>
+          </div>
+        </div>
+
+        <div class="div-viz-grid">
+          <div class="viz-subbox">
+            <div class="viz-subhead">
+              <span data-i18n="decompTitle">收益拆解：纯净值涨跌 + 12M 官方分红 = 含息总回报</span>
+              <div class="legend-row" style="font-size:11px;">
+                <span><span class="legend-dot" style="background:#38bdf8;"></span><span data-i18n="legPrice">纯净值</span></span>
+                <span><span class="legend-dot" style="background:#f59e0b;"></span><span data-i18n="legDiv">分红收益</span></span>
+                <span><span class="legend-dot" style="background:#22c55e; width:8px; height:8px; border-radius:50%;"></span><span data-i18n="legTotal">含息总回报</span></span>
+              </div>
+            </div>
+            <div class="decomp-list" id="decompChartBox"></div>
+          </div>
+
+          <div class="viz-subbox">
+            <div class="viz-subhead">
+              <span data-i18n="scatterTitle">波动率 vs. 含息总回报分布（金环 = 高分红）</span>
+              <span class="mono" id="scatterHoverInfo" style="font-size:11.5px; color:#93c5fd; font-weight:600;">--</span>
+            </div>
+            <div id="scatterSvgBox" style="width:100%; height:290px;"></div>
+          </div>
+        </div>
+
+        <div class="div-disclaimer-note">
+          <span id="divSourceCitation">--</span>
+          <a id="divOfficialPdfLink" href="https://www.axa.com.hk/en/downloads/investment/polaris-investment-insurance-plan" target="_blank" rel="noopener noreferrer" data-i18n="btnOfficialDivPdf">📄 AXA 官方派息总览 PDF ↗</a>
+        </div>
+      </div>
+
+      <!-- Full Fund Explorer with 5-Bucket Visual Shelf Map -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🗂️ <span id="explorerTitle">第二步：按 5 大易懂资产篮子逛全量基金库</span></div>
+            <div class="card-sub" id="explorerMeta">--</div>
+          </div>
+          <button type="button" class="btn sm" id="btnResetShelf" onclick="setShelfBucket('all')" style="display:none;" data-i18n="btnShowAllBuckets">查看全部篮子</button>
+        </div>
+
+        <div class="shelf-grid" id="shelfGrid"></div>
+
+        <div class="filter-bar">
+          <input id="searchInput" class="search-input" type="text" placeholder="搜索基金代码 / 中英文名 / 基金公司（如 聯博、貝萊德、PIMCO、科技、派息、HKD）..." oninput="renderFundTable()" />
+          <label class="check-label"><input type="checkbox" id="chkActiveOnly" checked onchange="renderFundTable()" /> <span data-i18n="chkActive">仅看在售活跃</span></label>
+          <label class="check-label"><input type="checkbox" id="chkHighDivOnly" onchange="renderFundTable()" /> <span data-i18n="chkHighDiv">仅看吃分红 (≥4%)</span></label>
+          <label class="check-label"><input type="checkbox" id="chkDivOnly" onchange="renderFundTable()" /> <span data-i18n="chkDiv">仅看派息份额</span></label>
+          <label class="check-label"><input type="checkbox" id="chkVerifiedOnly" onchange="renderFundTable()" /> <span data-i18n="chkVerified">仅看已真算历史</span></label>
+        </div>
+
+        <div class="chips" id="sectorChips"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thCode">代码</th>
+                <th data-i18n="thName">基金名称 / 管理人</th>
+                <th data-i18n="thSector">赛道 / 特征</th>
+                <th class="td-num" data-i18n="thNav">最新净值 / 估值日</th>
+                <th class="td-num" data-i18n="th1Y">近1年 / 波动率 / 回撤</th>
+                <th class="td-num" data-i18n="thScore">五维总分</th>
+                <th class="td-num" data-i18n="thAction">按需深拉 & 官方单张</th>
+              </tr>
+            </thead>
+            <tbody id="fundTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Copywriting Studio -->
+    <section id="tab-copy" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">✍️ <span data-i18n="copyStudioTitle">香港安盛投连险 · 客户高频发文智库</span></div>
+            <div class="card-sub" data-i18n="copyStudioSub">自动注入今日真实市场行情 + 当前选中 AXA 计划及 Top 精选基金真实净值数据，内置香港合规声明</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="regenerateCopy()">↻ <span data-i18n="btnRegen">重新生成</span></button>
+            <button class="btn primary" onclick="copyCurrentText()">📋 <span data-i18n="btnCopyText">一键复制全文</span></button>
+          </div>
+        </div>
+
+        <div class="copy-layout">
+          <div>
+            <button class="channel-btn active" id="chWechat" onclick="selectChannel('wechat')">
+              <strong data-i18n="chWechat">💬 微信朋友圈速评</strong>
+              <span data-i18n="chWechatSub">克制专业、有记忆点，适合午间或晚间发圈</span>
+            </button>
+            <button class="channel-btn" id="chWhatsapp" onclick="selectChannel('whatsapp')">
+              <strong data-i18n="chWhatsapp">📱 WhatsApp 客户跟进</strong>
+              <span data-i18n="chWhatsappSub">适合港人/跨境客户一对一问候与组合检视邀约</span>
+            </button>
+            <button class="channel-btn" id="chArticle" onclick="selectChannel('article')">
+              <strong data-i18n="chArticle">📰 小红书 / 公众号深度长文</strong>
+              <span data-i18n="chArticleSub">宏观 + AXA 投连险五维筛选逻辑 + 风险教育</span>
+            </button>
+            <button class="channel-btn" id="chVip" onclick="selectChannel('vip')">
+              <strong data-i18n="chVip">💎 VIP 持仓检视私信</strong>
+              <span data-i18n="chVipSub">针对已持有星耀/隽宇II保单客户的再平衡建议</span>
+            </button>
+          </div>
+
+          <div>
+            <textarea id="copyTextarea" class="copy-box"></textarea>
+            <div class="compliance-box" id="complianceBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Sources & Scheduler -->
+    <section id="tab-sources" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🔌 <span data-i18n="srcTitle">AXA 香港官网公开数据接口 & 行情源架构</span></div>
+            <div class="card-sub" data-i18n="srcSub">零第三方库依赖 · 纯 Python 标准库直连 · 本地磁盘持久化缓存</div>
+          </div>
+          <button id="btnCheckStatus" class="btn" onclick="checkServerStatus()">🔄 <span data-i18n="btnCheckStatus">检测接口状态</span></button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="srcCol1">数据源模块</th>
+                <th data-i18n="srcCol2">公开接口地址 (Endpoint)</th>
+                <th data-i18n="srcCol3">用途说明</th>
+                <th data-i18n="srcCol4">状态</th>
+              </tr>
+            </thead>
+            <tbody id="sourceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="publicMethodCard" style="display:none;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📐 <span data-i18n="methodTitle">量化指标与五维打分方法论</span></div>
+            <div class="card-sub" data-i18n="methodSub">基于 AXA 香港公开历史日净值与 Yahoo Finance 基准序列真算</div>
+          </div>
+        </div>
+        <div id="methodBody" style="font-size: 13.5px; color: var(--text-2); display: grid; gap: 10px;"></div>
+      </div>
+
+      <div class="insight-grid" id="localAdminGrid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">⏱️ <span data-i18n="cronTitle">每周一 / 三 / 五 自动同步配置 (macOS)</span></div>
+              <div class="card-sub" data-i18n="cronSub">自动更新 data/snapshot.json 与 web/initial_data.js</div>
+            </div>
+            <button class="btn sm" onclick="copyCronCmd()">📋 <span data-i18n="btnCopyCmd">复制命令</span></button>
+          </div>
+          <div class="code-block mono" id="cronCodeBlock"># 1. 手动立即同步全量缓存
+python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
+
+# 2. 加入 macOS crontab（每周一/三/五 09:30 自动更新）
+30 9 * * 1,3,5 /usr/bin/python3 /Users/davidzhang/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py >> /Users/davidzhang/Documents/AXA-ILAS-Research/data/sync.log 2>&1</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📂 <span data-i18n="inboxTitle">本地研报与晨星 PDF 投喂箱 (inbox/)</span></div>
+              <div class="card-sub" data-i18n="inboxSub">放入 ~/Documents/AXA-ILAS-Research/inbox/ 的资料将在此显示</div>
+            </div>
+          </div>
+          <div id="inboxList" style="font-size: 13px; color: var(--text-2);"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <img src="./logo.png?v=202612192255" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
+        <span data-i18n="footerCredit">AXA HK ILAS Hub · 香港安盛投连险量化投研与含息数据平台（仅供研究与一般资讯参考，非投资建议或保单招揽）</span>
+      </div>
+      <div class="footer-links">
+        <button id="btnFooterInstall" type="button" class="footer-site-btn" onclick="handleInstallApp()" style="cursor:pointer;" data-i18n="btnInstallApp">📱 添加到手机主屏</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Deep Fund Quant Modal -->
+  <div class="modal-backdrop" id="fundModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="tag-row" style="margin-top:0; margin-bottom:6px;" id="modalTags"></div>
+          <h2 id="modalTitle" style="font-size:19px; font-weight:800;">--</h2>
+          <div id="modalSub" style="font-size:12.5px; color:var(--text-3); margin-top:2px;">--</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn sm btn-cmp" id="btnModalCompare" onclick="toggleCompareFund(state.modalFund?.fund_id)">⚖️ <span data-i18n="btnAddCompare">加入对比</span></button>
+          <button class="btn sm" id="btnPull1Y" onclick="pullModalHistory(1)" data-i18n="btnPull1Y">1Y 真算</button>
+          <button class="btn sm" id="btnPull2Y" onclick="pullModalHistory(2)" data-i18n="btnPull2Y">2Y 真算</button>
+          <button class="btn sm modal-close-btn" onclick="closeModal()">✕</button>
+        </div>
+      </div>
+
+      <!-- 1-Minute Plain-English Fund Decoder + Peer Switcher -->
+      <div class="modal-decoder" id="modalDecoderBox"></div>
+
+      <div class="kpi-grid" id="modalKpis"></div>
+
+      <div class="bench-bar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="color:var(--text-2); font-weight:600;" data-i18n="benchCompareLabel">📉 Yahoo Finance 大盘对比：</span>
+          <select id="benchSelect" class="bench-select" onchange="onBenchmarkChange(this.value)"></select>
+          <span id="benchAlphaPill" class="pill" style="display:none;"></span>
+        </div>
+        <div class="legend-row" id="modalLegend"></div>
+      </div>
+
+      <div class="bench-bar" id="divCurveModeBar" style="display:none;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="color:var(--text-2); font-weight:700;" data-i18n="divCurveToggleLabel">📊 曲线模式（含分红 vs 不含分红）：</span>
+          <div class="seg" role="group" aria-label="Dividend Curve Mode" id="divCurveModeSeg">
+            <button type="button" id="btnCurveBoth" class="active" onclick="setDivCurveMode('both')" data-i18n="curveBoth">双线叠加对比</button>
+            <button type="button" id="btnCurveWithDiv" onclick="setDivCurveMode('with_div')" data-i18n="curveWithDiv">💰 仅看含分红</button>
+            <button type="button" id="btnCurveNoDiv" onclick="setDivCurveMode('no_div')" data-i18n="curveNoDiv">📉 仅看不含分红</button>
+          </div>
+        </div>
+        <span id="divCurveHint" style="font-size:11.5px; color:var(--text-3);">--</span>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-hover">
+          <span id="chartRangeInfo">--</span>
+          <span class="mono" id="chartHoverVal" style="color:#93c5fd; font-weight:700;">--</span>
+        </div>
+        <div id="svgChartBox" style="width:100%; height:240px;"></div>
+      </div>
+
+      <div id="modalDivHistoryWrap" class="div-payout-panel" style="display:none;"></div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px; color:var(--text-3);">
+        <span id="modalYearlyText">--</span>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <a id="modalDocLink" href="#" target="_blank" rel="noopener noreferrer" class="btn sm" data-i18n="btnDirectPdf">📄 直开基金报告 PDF ↗</a>
+          <a id="modalKfsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn sm" style="display:none;" data-i18n="btnKfs">📋 产品资料概要 KFS ↗</a>
+          <a id="modalAxaPageLink" href="#" target="_blank" rel="noopener noreferrer" class="btn sm primary" data-i18n="btnAxaOfficialPage">🏛️ 安盛官网该基金文件页 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yahoo Finance Market Index Modal -->
+  <div class="modal-backdrop" id="marketModal" onclick="if(event.target===this) closeMarketModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="tag-row" style="margin-top:0; margin-bottom:6px;" id="mModalTags"></div>
+          <h2 id="mModalTitle" style="font-size:19px; font-weight:800;">--</h2>
+          <div id="mModalSub" style="font-size:12.5px; color:var(--text-3); margin-top:2px;">--</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <div class="seg" role="group" aria-label="Chart Range" id="mRangeSeg">
+            <button data-range="1mo" onclick="loadMarketModalRange('1mo')">1M</button>
+            <button data-range="3mo" onclick="loadMarketModalRange('3mo')">3M</button>
+            <button data-range="6mo" onclick="loadMarketModalRange('6mo')">6M</button>
+            <button data-range="ytd" onclick="loadMarketModalRange('ytd')">YTD</button>
+            <button data-range="1y" class="active" onclick="loadMarketModalRange('1y')">1Y</button>
+            <button data-range="2y" onclick="loadMarketModalRange('2y')">2Y</button>
+          </div>
+          <button class="btn sm modal-close-btn" onclick="closeMarketModal()">✕</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="mModalKpis"></div>
+
+      <div class="chart-wrap">
+        <div class="chart-hover">
+          <span id="mChartRangeInfo">--</span>
+          <span class="mono" id="mChartHoverVal" style="color:#93c5fd; font-weight:700;">--</span>
+        </div>
+        <div id="mSvgChartBox" style="width:100%; height:240px;"></div>
+      </div>
+
+      <div class="modal-news-box" id="mModalNewsBox" style="display:none;"></div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px; color:var(--text-3);">
+        <span id="mModalFooterText">--</span>
+        <a id="mModalYahooLink" href="#" target="_blank" rel="noopener noreferrer" class="btn sm primary" data-i18n="btnOpenYahoo">📈 在 Yahoo Finance 查看 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile App Install Guide Modal (iOS Safari / Android) -->
+  <div class="modal-backdrop" id="pwaModal" onclick="if(event.target===this) closePwaModal()">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="./apple-touch-icon.png?v=202612192255" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
+          <div>
+            <h2 style="font-size:17px; font-weight:800;" data-i18n="pwaModalTitle">添加到手机主屏幕（独立 App 模式）</h2>
+            <div style="font-size:12px; color:var(--text-3);" data-i18n="pwaModalSub">桌面直接显示专属 Logo，全屏秒开、数据自动同步</div>
+          </div>
+        </div>
+        <button class="btn sm" onclick="closePwaModal()">✕</button>
+      </div>
+      <div class="pwa-steps" id="pwaStepsBody"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn sm primary" onclick="closePwaModal()" data-i18n="btnGotIt">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side 3-Fund Comparison Modal -->
+  <div class="modal-backdrop" id="compareModal" onclick="if(event.target===this) closeCompareModal()">
+    <div class="modal" style="max-width:960px;">
+      <div class="modal-header">
+        <div>
+          <h2 style="font-size:18px; font-weight:800;" data-i18n="cmpModalTitle">⚖️ 基金横向 PK 对比（白话定位 × 风险 × 含息收益）</h2>
+          <div style="font-size:12.5px; color:var(--text-3); margin-top:2px;" data-i18n="cmpModalSub">一眼看清不同基金之间的互补关系，保留官方全称与代码方便实际配置核对</div>
+        </div>
+        <button class="btn sm" onclick="closeCompareModal()">✕</button>
+      </div>
+      <div class="table-wrap" id="compareModalBody"></div>
+      <div class="blend-box" id="compareBlendBox" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- Native Mobile Bottom Tab Bar (iOS HIG style, visible <= 768px) -->
+  <nav class="mobile-tabbar" id="mobileTabBar" aria-label="Mobile Navigation">
+    <button type="button" class="mob-tab-btn active" data-tab="market" onclick="switchTab('market')">
+      <span class="mob-tab-ico">🌍</span>
+      <span data-i18n="mobTabMarket">全球大盘</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-tab="funds" onclick="switchTab('funds')">
+      <span class="mob-tab-ico">📊</span>
+      <span data-i18n="mobTabFunds">AXA 基金</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-tab="sources" onclick="switchTab('sources')">
+      <span class="mob-tab-ico">⚙️</span>
+      <span data-i18n="mobTabSources">数据方法</span>
+    </button>
+  </nav>
+
+  <!-- Sticky Compare Dock -->
+  <div class="compare-dock" id="compareDock"></div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Optional offline snapshot fallback -->
+  <script src="./initial_data.js?v=202612192255"></script>
+  <script src="./app.js?v=202612192255"></script>
+</body>
+</html>
