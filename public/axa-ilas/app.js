@@ -127,7 +127,12 @@ const I18N = {
     btnDeepChart: "深度走势 & 真算",
     btnDeepShort: "深度真算",
     btnFactsheetShort: "官网单张",
-    btnFactsheet: "📄 查看 AXA 官网官方基金单张 ↗",
+    btnFactsheet: "📄 直达官方基金报告 PDF ↗",
+    btnKfs: "📋 产品资料概要 KFS ↗",
+    divCurveToggleLabel: "📊 曲线模式（含分红 vs 不含分红）：",
+    curveBoth: "双线叠加对比",
+    curveWithDiv: "💰 仅看含分红",
+    curveNoDiv: "📉 仅看不含分红",
     btnOpenYahoo: "📈 在 Yahoo Finance 查看 ↗",
     btnPull1Y: "1Y 真算",
     btnPull2Y: "2Y 真算",
@@ -341,7 +346,12 @@ const I18N = {
     btnDeepChart: "深度走勢 & 真算",
     btnDeepShort: "深度真算",
     btnFactsheetShort: "官網單張",
-    btnFactsheet: "📄 查看 AXA 官網官方基金單張 ↗",
+    btnFactsheet: "📄 直達官方基金報告 PDF ↗",
+    btnKfs: "📋 產品資料概要 KFS ↗",
+    divCurveToggleLabel: "📊 曲線模式（含分紅 vs 不含分紅）：",
+    curveBoth: "雙線疊加對比",
+    curveWithDiv: "💰 僅看含分紅",
+    curveNoDiv: "📉 僅看不含分紅",
     btnOpenYahoo: "📈 在 Yahoo Finance 查看 ↗",
     btnPull1Y: "1Y 真算",
     btnPull2Y: "2Y 真算",
@@ -555,7 +565,12 @@ const I18N = {
     btnDeepChart: "Deep Chart & Quant",
     btnDeepShort: "Deep Quant",
     btnFactsheetShort: "Factsheet",
-    btnFactsheet: "📄 View Official AXA Factsheet ↗",
+    btnFactsheet: "📄 Open Official Factsheet PDF ↗",
+    btnKfs: "📋 Key Facts Statement (KFS) ↗",
+    divCurveToggleLabel: "📊 Curve Mode (With vs Without Dividend):",
+    curveBoth: "Both Curves",
+    curveWithDiv: "💰 With Dividend",
+    curveNoDiv: "📉 Without Dividend",
     btnOpenYahoo: "📈 View on Yahoo Finance ↗",
     btnPull1Y: "1Y Quant",
     btnPull2Y: "2Y Quant",
@@ -712,6 +727,7 @@ const state = {
   generatedAt: "--",
   modalFund: null,
   modalBenchmark: "",
+  divCurveMode: "both",
   marketModalItem: null,
   marketModalRange: "1y",
   statusInfo: null
@@ -753,6 +769,12 @@ function getDocUrl(f) {
   if (!f) return "";
   if (state.lang === "en") return f.doc_en || f.doc_tc || "";
   return f.doc_tc || f.doc_en || "";
+}
+
+function getKfsUrl(f) {
+  if (!f) return "";
+  if (state.lang === "en") return f.kfs_en || f.kfs_tc || "";
+  return f.kfs_tc || f.kfs_en || "";
 }
 
 function getTickerName(item) {
@@ -2565,7 +2587,20 @@ function renderModalSkeleton(fund) {
   const divWrap = document.getElementById("modalDivHistoryWrap");
   if (divWrap) divWrap.style.display = "none";
   const docUrl = getDocUrl(fund) || "https://www.axa.com.hk/en/fund-prices";
-  document.getElementById("modalDocLink").href = docUrl;
+  const docLink = document.getElementById("modalDocLink");
+  if (docLink) docLink.href = docUrl;
+  const kfsUrl = getKfsUrl(fund);
+  const kfsLink = document.getElementById("modalKfsLink");
+  if (kfsLink) {
+    if (kfsUrl) {
+      kfsLink.href = kfsUrl;
+      kfsLink.style.display = "inline-flex";
+    } else {
+      kfsLink.style.display = "none";
+    }
+  }
+  const curveBar = document.getElementById("divCurveModeBar");
+  if (curveBar) curveBar.style.display = "none";
   document.getElementById("modalKpis").innerHTML = `
     <div class="kpi-box"><div class="kpi-label">${t("kpi30d")}</div><div class="kpi-value mono muted">...</div></div>
     <div class="kpi-box"><div class="kpi-label">${t("kpi6m")}</div><div class="kpi-value mono muted">...</div></div>
@@ -2691,8 +2726,10 @@ async function renderModalHistory(fund, hist) {
   const benchSym = state.modalBenchmark;
   const alphaPill = document.getElementById("benchAlphaPill");
   const legendEl = document.getElementById("modalLegend");
+  const curveBar = document.getElementById("divCurveModeBar");
 
   if (benchSym && series.length >= 5) {
+    if (curveBar) curveBar.style.display = "none";
     const benchData = await fetchBenchmarkSeries(benchSym, hist.years || 1);
     if (benchData && benchData.series && benchData.series.length >= 5) {
       drawComparisonSvgChart(series, benchData.series, fund, benchData);
@@ -2700,13 +2737,16 @@ async function renderModalHistory(fund, hist) {
     }
   }
 
-  // If dividend payouts exist on the series, render the flagship Dual-Curve: Gold Total Return vs Blue Dashed Price Return!
+  // If dividend payouts exist on the series, show the 3-mode curve toggle (Both / With Dividend / Without Dividend)!
   const hasTrDivergence = series.some(pt => pt.div && pt.div > 0) || payouts.length > 0;
   if (hasTrDivergence && series.length >= 3) {
+    if (curveBar) curveBar.style.display = "flex";
+    updateDivCurveModeButtons();
     drawTotalReturnVsPriceChart(series, fund, m);
     return;
   }
 
+  if (curveBar) curveBar.style.display = "none";
   alphaPill.style.display = "none";
   legendEl.innerHTML = `<span><span class="legend-dot" style="background:#38bdf8;"></span>${escHtml(fund.fund_id)} (${escHtml(fund.ccy)} NAV · ${t("styleTagGrowth")})</span>`;
   drawGenericSvgChart({
@@ -2769,10 +2809,31 @@ function renderModalDividendPanel(fund, hist, m, payouts) {
   `;
 }
 
+function updateDivCurveModeButtons() {
+  const m = state.divCurveMode || "both";
+  document.getElementById("btnCurveBoth")?.classList.toggle("active", m === "both");
+  document.getElementById("btnCurveWithDiv")?.classList.toggle("active", m === "with_div");
+  document.getElementById("btnCurveNoDiv")?.classList.toggle("active", m === "no_div");
+}
+
+function setDivCurveMode(mode) {
+  state.divCurveMode = ["both", "with_div", "no_div"].includes(mode) ? mode : "both";
+  updateDivCurveModeButtons();
+  const fund = state.modalFund;
+  if (!fund) return;
+  const key = `${state.currentPlan}:${fund.fund_id}`;
+  const hist = state.histories[key];
+  if (hist && hist.series && hist.series.length >= 3) {
+    drawTotalReturnVsPriceChart(hist.series, fund, hist.metrics || {});
+  }
+}
+
 function drawTotalReturnVsPriceChart(series, fund, m) {
   const box = document.getElementById("svgChartBox");
   const alphaPill = document.getElementById("benchAlphaPill");
   const legendEl = document.getElementById("modalLegend");
+  const hintEl = document.getElementById("divCurveHint");
+  const mode = state.divCurveMode || "both";
 
   const p0 = series[0].price;
   const tr0 = series[0].tr || p0;
@@ -2795,30 +2856,65 @@ function drawTotalReturnVsPriceChart(series, fund, m) {
   alphaPill.className = "pill live";
   alphaPill.innerHTML = `${pick({ sc: "分红增厚", tc: "分紅增厚", en: "Dividend Boost" })}: <strong class="mono">+${divLift.toFixed(2)}%</strong>`;
 
-  legendEl.innerHTML = `
-    <span><span class="legend-dot" style="background:#f59e0b;"></span>${t("legTotal")} (${fmtPct(last.tRet)})</span>
-    <span><span class="legend-dot" style="background:#38bdf8;"></span>${t("legPrice")} (${fmtPct(last.pRet)})</span>
-  `;
+  const isLight = state.theme === "light";
+  const trPrCol = mode === "no_div" && last.pRet < 0
+    ? (isLight ? "#e11d48" : "#fb7185")
+    : (isLight ? "#0284c7" : "#38bdf8");
+  const trTotCol = isLight ? "#d97706" : "#f59e0b";
+
+  if (mode === "with_div") {
+    legendEl.innerHTML = `<span><span class="legend-dot" style="background:${trTotCol};"></span>${t("legTotal")} (${fmtPct(last.tRet)})</span>`;
+    if (hintEl) hintEl.textContent = pick({
+      sc: "已计入每次官方派息再投资后的真实累积走势（金色圆点 = 派息日）",
+      tc: "已計入每次官方派息再投資後的真實累積走勢（金色圓點 = 派息日）",
+      en: "Shows true total return with every official dividend reinvested (gold dots = payout dates)"
+    });
+  } else if (mode === "no_div") {
+    legendEl.innerHTML = `<span><span class="legend-dot" style="background:${trPrCol};"></span>${t("legPrice")} (${fmtPct(last.pRet)})</span>`;
+    if (hintEl) hintEl.textContent = pick({
+      sc: "仅看每日价格净值波动，未计入已派发给客户的现金分红",
+      tc: "僅看每日價格淨值波動，未計入已派發給客戶的現金分紅",
+      en: "Price-only NAV trajectory excluding cash dividends already distributed to investors"
+    });
+  } else {
+    legendEl.innerHTML = `
+      <span><span class="legend-dot" style="background:${trTotCol};"></span>${t("legTotal")} (${fmtPct(last.tRet)})</span>
+      <span><span class="legend-dot" style="background:${trPrCol};"></span>${t("legPrice")} (${fmtPct(last.pRet)})</span>
+    `;
+    if (hintEl) hintEl.textContent = pick({
+      sc: `金色阴影区即过去一年分红为客户额外增厚的 +${divLift.toFixed(2)}% 收益`,
+      tc: `金色陰影區即過去一年分紅為客戶額外增厚的 +${divLift.toFixed(2)}% 回報`,
+      en: `Shaded gold band highlights the +${divLift.toFixed(2)}% return boost from official dividends`
+    });
+  }
 
   const W = 800, H = 230, padL = 56, padR = 14, padT = 16, padB = 28;
-  const allVals = pts.flatMap(p => [p.pRet, p.tRet]);
-  const minV = Math.min(...allVals, 0);
-  const maxV = Math.max(...allVals, 0);
+  const activeVals = mode === "with_div"
+    ? pts.map(p => p.tRet)
+    : mode === "no_div"
+      ? pts.map(p => p.pRet)
+      : pts.flatMap(p => [p.pRet, p.tRet]);
+  const minV = Math.min(...activeVals, 0);
+  const maxV = Math.max(...activeVals, 0);
   const span = Math.max(0.5, maxV - minV);
   const xAt = i => padL + (i / (pts.length - 1)) * (W - padL - padR);
   const yAt = v => padT + (1 - (v - minV) / span) * (H - padT - padB);
 
   const trLine = pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.tRet).toFixed(1)}`).join(" ");
   const prLine = pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.pRet).toFixed(1)}`).join(" ");
+  const zeroY = yAt(0);
   const gapPoly = [
     ...pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.tRet).toFixed(1)}`),
     ...[...pts].reverse().map((p, ri) => `${xAt(pts.length - 1 - ri).toFixed(1)},${yAt(p.pRet).toFixed(1)}`)
   ].join(" ");
-  const divDots = pts.map((p, i) => p.div > 0
-    ? `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(p.tRet).toFixed(1)}" r="3.4" fill="#f59e0b" stroke="var(--chart-dot-stroke)" stroke-width="1.2"/>`
-    : ""
-  ).join("");
-  const zeroY = yAt(0);
+  const singleAreaT = `${padL},${H - padB} ${trLine} ${xAt(pts.length - 1).toFixed(1)},${H - padB}`;
+  const singleAreaP = `${padL},${H - padB} ${prLine} ${xAt(pts.length - 1).toFixed(1)},${H - padB}`;
+  const divDots = (mode === "both" || mode === "with_div")
+    ? pts.map((p, i) => p.div > 0
+        ? `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(p.tRet).toFixed(1)}" r="3.6" fill="#f59e0b" stroke="var(--chart-dot-stroke)" stroke-width="1.2"/>`
+        : ""
+      ).join("")
+    : "";
 
   const gridY = [0, 0.5, 1].map(r => {
     const v = maxV - r * span;
@@ -2833,20 +2929,41 @@ function drawTotalReturnVsPriceChart(series, fund, m) {
     <text x="${xAt(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"}" fill="var(--chart-text)" font-size="11" font-family="monospace">${pts[i].date}</text>
   `).join("");
 
-  const trPrCol = state.theme === "light" ? "#0284c7" : "#38bdf8";
-  const trTotCol = state.theme === "light" ? "#d97706" : "#f59e0b";
+  const gradId = `trGrad_${mode}_${isLight ? "l" : "d"}`;
+  const gradCol = mode === "no_div" ? trPrCol : trTotCol;
+  const curveLayers = mode === "with_div"
+    ? `
+      <polygon points="${singleAreaT}" fill="url(#${gradId})" />
+      <polyline points="${trLine}" fill="none" stroke="${trTotCol}" stroke-width="2.6" stroke-linejoin="round"/>
+      ${divDots}
+    `
+    : mode === "no_div"
+      ? `
+        <polygon points="${singleAreaP}" fill="url(#${gradId})" />
+        <polyline points="${prLine}" fill="none" stroke="${trPrCol}" stroke-width="2.4" stroke-linejoin="round"/>
+      `
+      : `
+        <polygon points="${gapPoly}" fill="rgba(245,158,11,0.16)" />
+        <polyline points="${prLine}" fill="none" stroke="${trPrCol}" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+        <polyline points="${trLine}" fill="none" stroke="${trTotCol}" stroke-width="2.5" stroke-linejoin="round"/>
+        ${divDots}
+      `;
+
   box.innerHTML = `
     <svg id="trSvg" viewBox="0 0 ${W} ${H}" style="width:100%; height:240px; display:block; cursor:crosshair;">
+      <defs>
+        <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${gradCol}" stop-opacity="${isLight ? "0.24" : "0.32"}"/>
+          <stop offset="100%" stop-color="${gradCol}" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
       ${gridY}
       <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="var(--chart-zero)" stroke-width="1"/>
-      <polygon points="${gapPoly}" fill="rgba(245,158,11,0.16)" />
-      <polyline points="${prLine}" fill="none" stroke="${trPrCol}" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-      <polyline points="${trLine}" fill="none" stroke="${trTotCol}" stroke-width="2.5" stroke-linejoin="round"/>
-      ${divDots}
+      ${curveLayers}
       ${xTicks}
       <line id="trCross" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="var(--chart-cross)" stroke-dasharray="3 3" visibility="hidden"/>
       <circle id="trDotT" cx="0" cy="0" r="4.5" fill="${trTotCol}" stroke="#fff" stroke-width="1.8" visibility="hidden"/>
-      <circle id="trDotP" cx="0" cy="0" r="4" fill="${trPrCol}" stroke="#fff" stroke-width="1.5" visibility="hidden"/>
+      <circle id="trDotP" cx="0" cy="0" r="4.2" fill="${trPrCol}" stroke="#fff" stroke-width="1.6" visibility="hidden"/>
     </svg>
   `;
 
@@ -2855,7 +2972,15 @@ function drawTotalReturnVsPriceChart(series, fund, m) {
   const dotT = document.getElementById("trDotT");
   const dotP = document.getElementById("trDotP");
   const hoverVal = document.getElementById("chartHoverVal");
-  const fmtPt = p => `${p.date} · ${t("legTotal")} ${fmtPct(p.tRet)} | ${t("legPrice")} ${fmtPct(p.pRet)} | ${t("legDiv")} +${p.cumDivPct.toFixed(2)}%${p.div > 0 ? ` (💰 ${fund.ccy} ${p.div.toFixed(4)})` : ""}`;
+  const fmtPt = p => {
+    if (mode === "with_div") {
+      return `${p.date} · ${t("legTotal")} ${fmtPct(p.tRet)} | ${t("legDiv")} +${p.cumDivPct.toFixed(2)}%${p.div > 0 ? ` (💰 ${fund.ccy} ${p.div.toFixed(4)})` : ""}`;
+    }
+    if (mode === "no_div") {
+      return `${p.date} · ${t("legPrice")} ${fmtPct(p.pRet)} | NAV ${fund.ccy} ${fmtNum(p.price, 4)}`;
+    }
+    return `${p.date} · ${t("legTotal")} ${fmtPct(p.tRet)} | ${t("legPrice")} ${fmtPct(p.pRet)} | ${t("legDiv")} +${p.cumDivPct.toFixed(2)}%${p.div > 0 ? ` (💰 ${fund.ccy} ${p.div.toFixed(4)})` : ""}`;
+  };
   hoverVal.textContent = fmtPt(last);
 
   svg.addEventListener("mousemove", e => {
@@ -2866,8 +2991,16 @@ function drawTotalReturnVsPriceChart(series, fund, m) {
     const p = pts[idx];
     const cx = xAt(idx);
     cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
-    dotT.setAttribute("cx", cx); dotT.setAttribute("cy", yAt(p.tRet)); dotT.setAttribute("visibility", "visible");
-    dotP.setAttribute("cx", cx); dotP.setAttribute("cy", yAt(p.pRet)); dotP.setAttribute("visibility", "visible");
+    if (mode === "both" || mode === "with_div") {
+      dotT.setAttribute("cx", cx); dotT.setAttribute("cy", yAt(p.tRet)); dotT.setAttribute("visibility", "visible");
+    } else {
+      dotT.setAttribute("visibility", "hidden");
+    }
+    if (mode === "both" || mode === "no_div") {
+      dotP.setAttribute("cx", cx); dotP.setAttribute("cy", yAt(p.pRet)); dotP.setAttribute("visibility", "visible");
+    } else {
+      dotP.setAttribute("visibility", "hidden");
+    }
     hoverVal.textContent = fmtPt(p);
   });
   svg.addEventListener("mouseleave", () => {

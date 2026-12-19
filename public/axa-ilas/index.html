@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AXA ILAS" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="./manifest.webmanifest?v=202612191108" />
-  <link rel="icon" type="image/png" href="./favicon.png?v=202612191108" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612191108" />
+  <link rel="manifest" href="./manifest.webmanifest?v=202612191118" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=202612191118" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612191118" />
   <script>
     (function () {
       try {
@@ -1684,7 +1684,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <a class="brand-logo" href="./" title="AXA HK ILAS Research Hub">
-          <img src="./logo.png?v=202612191108" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
+          <img src="./logo.png?v=202612191118" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
         </a>
         <div>
           <div class="brand-title">
@@ -2110,7 +2110,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
     <footer class="site-footer">
       <div class="footer-brand">
-        <img src="./logo.png?v=202612191108" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
+        <img src="./logo.png?v=202612191118" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
         <span data-i18n="footerCredit">AXA HK ILAS Hub · 香港安盛投连险量化投研与含息数据平台（仅供研究与一般资讯参考，非投资建议或保单招揽）</span>
       </div>
       <div class="footer-links">
@@ -2150,6 +2150,18 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
         <div class="legend-row" id="modalLegend"></div>
       </div>
 
+      <div class="bench-bar" id="divCurveModeBar" style="display:none;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="color:var(--text-2); font-weight:700;" data-i18n="divCurveToggleLabel">📊 曲线模式（含分红 vs 不含分红）：</span>
+          <div class="seg" role="group" aria-label="Dividend Curve Mode" id="divCurveModeSeg">
+            <button type="button" id="btnCurveBoth" class="active" onclick="setDivCurveMode('both')" data-i18n="curveBoth">双线叠加对比</button>
+            <button type="button" id="btnCurveWithDiv" onclick="setDivCurveMode('with_div')" data-i18n="curveWithDiv">💰 仅看含分红</button>
+            <button type="button" id="btnCurveNoDiv" onclick="setDivCurveMode('no_div')" data-i18n="curveNoDiv">📉 仅看不含分红</button>
+          </div>
+        </div>
+        <span id="divCurveHint" style="font-size:11.5px; color:var(--text-3);">--</span>
+      </div>
+
       <div class="chart-wrap">
         <div class="chart-hover">
           <span id="chartRangeInfo">--</span>
@@ -2162,7 +2174,10 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px; color:var(--text-3);">
         <span id="modalYearlyText">--</span>
-        <a id="modalDocLink" href="#" target="_blank" rel="noopener noreferrer" class="btn sm primary" data-i18n="btnFactsheet">📄 查看 AXA 官网官方基金单张 ↗</a>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <a id="modalKfsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn sm" style="display:none;" data-i18n="btnKfs">📋 产品资料概要 KFS ↗</a>
+          <a id="modalDocLink" href="#" target="_blank" rel="noopener noreferrer" class="btn sm primary" data-i18n="btnFactsheet">📄 直达官方基金报告 PDF ↗</a>
+        </div>
       </div>
     </div>
   </div>
@@ -2191,6 +2206,18 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
       <div class="kpi-grid" id="mModalKpis"></div>
 
+      <div class="bench-bar" id="divCurveModeBar" style="display:none;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="color:var(--text-2); font-weight:700;" data-i18n="divCurveToggleLabel">📊 曲线模式（含分红 vs 不含分红）：</span>
+          <div class="seg" role="group" aria-label="Dividend Curve Mode" id="divCurveModeSeg">
+            <button type="button" id="btnCurveBoth" class="active" onclick="setDivCurveMode('both')" data-i18n="curveBoth">双线叠加对比</button>
+            <button type="button" id="btnCurveWithDiv" onclick="setDivCurveMode('with_div')" data-i18n="curveWithDiv">💰 仅看含分红</button>
+            <button type="button" id="btnCurveNoDiv" onclick="setDivCurveMode('no_div')" data-i18n="curveNoDiv">📉 仅看不含分红</button>
+          </div>
+        </div>
+        <span id="divCurveHint" style="font-size:11.5px; color:var(--text-3);">--</span>
+      </div>
+
       <div class="chart-wrap">
         <div class="chart-hover">
           <span id="mChartRangeInfo">--</span>
@@ -2211,7 +2238,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
     <div class="modal" style="max-width:500px;">
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:12px;">
-          <img src="./apple-touch-icon.png?v=202612191108" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
+          <img src="./apple-touch-icon.png?v=202612191118" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
           <div>
             <h2 style="font-size:17px; font-weight:800;" data-i18n="pwaModalTitle">添加到手机主屏幕（独立 App 模式）</h2>
             <div style="font-size:12px; color:var(--text-3);" data-i18n="pwaModalSub">桌面直接显示专属 Logo，全屏秒开、数据自动同步</div>
@@ -2247,7 +2274,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
   <div id="toast" class="toast"></div>
 
   <!-- Optional offline snapshot fallback -->
-  <script src="./initial_data.js?v=202612191108"></script>
-  <script src="./app.js?v=202612191108"></script>
+  <script src="./initial_data.js?v=202612191118"></script>
+  <script src="./app.js?v=202612191118"></script>
 </body>
 </html>
