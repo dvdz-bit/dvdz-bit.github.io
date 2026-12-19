@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="AXA ILAS" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="./manifest.webmanifest?v=202612192228" />
-  <link rel="icon" type="image/png" href="./favicon.png?v=202612192228" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612192228" />
+  <link rel="manifest" href="./manifest.webmanifest?v=202612192255" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=202612192255" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612192255" />
   <script>
     (function () {
       try {
@@ -1877,6 +1877,78 @@
       color: var(--text-2);
     }
     html[data-theme="light"] .news-src { background: #f1f5f9; color: #334155; }
+    .news-src.free-src {
+      background: rgba(34, 197, 94, 0.13);
+      color: var(--green-text);
+    }
+    .news-src.wsj-pay {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-text);
+    }
+    .news-free-pill {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--green-text);
+      opacity: 0.92;
+    }
+    .news-row-pay {
+      cursor: default;
+    }
+    .news-row-pay:hover .news-title {
+      color: var(--text-1);
+    }
+    .news-summary {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--text-2);
+      padding: 4px 0 2px 2px;
+      border-left: 2px solid rgba(245, 158, 11, 0.45);
+      padding-left: 8px;
+      margin: 2px 0;
+    }
+    .news-actions {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .news-act-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--blue-text);
+      white-space: nowrap;
+    }
+    .news-act-btn:hover {
+      background: rgba(37, 99, 235, 0.24);
+      text-decoration: none;
+    }
+    .news-act-btn.wsj-orig {
+      border-color: var(--border);
+      background: transparent;
+      color: var(--text-3);
+      font-weight: 600;
+    }
+    .news-act-btn.wsj-orig:hover {
+      color: var(--text-1);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    html[data-theme="light"] .news-act-btn {
+      background: #eff6ff;
+      border-color: rgba(29, 78, 216, 0.25);
+      color: #1d4ed8;
+    }
+    html[data-theme="light"] .news-act-btn.wsj-orig {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #64748b;
+    }
     .modal-news-box {
       margin-bottom: 14px;
       padding: 11px 13px;
@@ -1903,7 +1975,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <a class="brand-logo" href="./" title="AXA HK ILAS Research Hub">
-          <img src="./logo.png?v=202612192228" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
+          <img src="./logo.png?v=202612192255" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
         </a>
         <div>
           <div class="brand-title">
@@ -2004,7 +2076,7 @@
         <div class="card-header" style="margin-bottom:8px;">
           <div>
             <div class="card-title">📰 <span data-i18n="newsTitle">市场异动驱动头条 · Why Markets Are Moving</span></div>
-            <div class="card-sub" id="newsSourceMeta" data-i18n="newsSub">WSJ / CNBC 一线市场信源 · 仅筛选与 12 项大盘波动相关的宏观催化 · 每 10 分钟自动同步</div>
+            <div class="card-sub" id="newsSourceMeta" data-i18n="newsSub">CNBC / Yahoo Finance / BBC 免费直读 + WSJ 摘要免登录 · 仅筛选 12 项大盘相关宏观催化 · 每 10 分钟同步</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
             <button type="button" class="btn sm" id="btnRefreshNews" onclick="refreshMarketNews(false)">↻ <span data-i18n="btnRefreshNews">刷新头条</span></button>
@@ -2357,7 +2429,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
     <footer class="site-footer">
       <div class="footer-brand">
-        <img src="./logo.png?v=202612192228" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
+        <img src="./logo.png?v=202612192255" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
         <span data-i18n="footerCredit">AXA HK ILAS Hub · 香港安盛投连险量化投研与含息数据平台（仅供研究与一般资讯参考，非投资建议或保单招揽）</span>
       </div>
       <div class="footer-links">
@@ -2476,7 +2548,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
     <div class="modal" style="max-width:500px;">
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:12px;">
-          <img src="./apple-touch-icon.png?v=202612192228" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
+          <img src="./apple-touch-icon.png?v=202612192255" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
           <div>
             <h2 style="font-size:17px; font-weight:800;" data-i18n="pwaModalTitle">添加到手机主屏幕（独立 App 模式）</h2>
             <div style="font-size:12px; color:var(--text-3);" data-i18n="pwaModalSub">桌面直接显示专属 Logo，全屏秒开、数据自动同步</div>
@@ -2528,7 +2600,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
   <div id="toast" class="toast"></div>
 
   <!-- Optional offline snapshot fallback -->
-  <script src="./initial_data.js?v=202612192228"></script>
-  <script src="./app.js?v=202612192228"></script>
+  <script src="./initial_data.js?v=202612192255"></script>
+  <script src="./app.js?v=202612192255"></script>
 </body>
 </html>

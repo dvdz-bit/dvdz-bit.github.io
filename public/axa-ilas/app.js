@@ -17,7 +17,7 @@ const I18N = {
     mobTabFunds: "AXA 基金",
     mobTabSources: "数据方法",
     newsTitle: "市场异动驱动头条 · Why Markets Are Moving",
-    newsSub: "WSJ / CNBC 一线市场信源 · 仅筛选与 12 项大盘波动相关的宏观催化 · 每 10 分钟自动同步",
+    newsSub: "CNBC / Yahoo Finance / BBC 免费直读 + WSJ 摘要免登录 · 仅筛选 12 项大盘相关宏观催化 · 每 10 分钟同步",
     btnRefreshNews: "刷新头条",
     goalSectionTitle: "第一步：先选您的投资目标（一键匹配精选方案）",
     goalSectionSub: "无需死记 200 只基金名字，点选最贴合您现阶段心态的目标，系统自动同步 Top 6 精选与参考搭配比例",
@@ -50,7 +50,7 @@ const I18N = {
     statusSnapshot: "已同步",
     methodTitle: "量化指标与五维打分方法论",
     methodSub: "基于 AXA 香港官网公开历史日净值与 Yahoo Finance 全球基准序列真算",
-    publicNoHist: "该冷门基金暂未纳入在线版预热历史池（当前已展示最新官方 NAV 与基础评估）。<br/>您可直接点击右下角查看 <b>AXA 官网官方基金单张 PDF</b>，或体验 Top 6 核心精选及已标记 ✓ 的旗舰基金交互走势与大盘 Alpha 对比。",
+    publicNoHist: "AXA 官网暂未返回该基金的日频历史净值（可能为新成立或已停止交易的选项，上方已展示最新官方 NAV 与基础评估）。<br/>您可直接点击右下角进入 <b>AXA 官网核实官方基金单张 PDF</b>。",
     heroTitle: "AXA 香港 20+ 投连险计划全量直连 × Yahoo Finance 大盘 × CIO 量化投研台",
     heroDesc: "直接对接安盛香港官网公开基金接口（getLatestFundPrice 全量净值表 + getHistoricalFundPrice 日频历史净值）与 Yahoo Finance 全球实时大盘行情。支持任意基金按需深拉历史净值、大盘相对收益（Alpha）对比、实时真算年化波动率 / 夏普比率 / 最大回撤，并自动生成简/繁/英三语香港合规客户文案。",
     verifyTitle: "AXA 香港官网公开接口实测验证",
@@ -245,7 +245,7 @@ const I18N = {
     mobTabFunds: "AXA 基金",
     mobTabSources: "數據方法",
     newsTitle: "市場異動驅動頭條 · Why Markets Are Moving",
-    newsSub: "WSJ / CNBC 一線市場信源 · 僅篩選與 12 項大市波動相關的宏觀催化 · 每 10 分鐘自動同步",
+    newsSub: "CNBC / Yahoo Finance / BBC 免費直讀 + WSJ 摘要免登入 · 僅篩選 12 項大市相關宏觀催化 · 每 10 分鐘同步",
     btnRefreshNews: "刷新頭條",
     goalSectionTitle: "第一步：先選您的投資目標（一鍵匹配精選方案）",
     goalSectionSub: "無需死記 200 隻基金名字，點選最貼合您現階段心態的目標，系統自動同步 Top 6 精選與參考搭配比例",
@@ -278,7 +278,7 @@ const I18N = {
     statusSnapshot: "已同步",
     methodTitle: "量化指標與五維打分方法論",
     methodSub: "基於 AXA 香港官網公開歷史日淨值與 Yahoo Finance 環球基準序列真算",
-    publicNoHist: "該基金暫未納入在線版預熱歷史池（當前已展示最新官方 NAV 與基礎評估）。<br/>您可直接點擊右下角查閱 <b>AXA 官網官方基金單張 PDF</b>，或體驗 Top 6 核心精選及已標記 ✓ 的旗艦基金互動走勢與大市 Alpha 對比。",
+    publicNoHist: "AXA 官網暫未返回該基金的日頻歷史淨值（可能為新成立或已停止交易的選項，上方已展示最新官方 NAV 與基礎評估）。<br/>您可直接點擊右下角進入 <b>AXA 官網核實官方基金單張 PDF</b>。",
     heroTitle: "AXA 香港 20+ 投連險計劃全量直連 × Yahoo Finance 大市 × CIO 量化投研台",
     heroDesc: "直接對接安盛香港官網公開基金接口（getLatestFundPrice 全量淨值表 + getHistoricalFundPrice 日頻歷史淨值）與 Yahoo Finance 環球即時大市行情。支援按需秒拉任意基金歷史淨值、大市相對回報（Alpha）對比、即時真算年化波動率 / 夏普比率 / 最大回撤，並自動生成簡/繁/英三語香港合規客戶文案。",
     verifyTitle: "AXA 香港官網公開接口實測驗證",
@@ -473,7 +473,7 @@ const I18N = {
     mobTabFunds: "AXA Funds",
     mobTabSources: "Data",
     newsTitle: "Why Markets Are Moving · Curated Headlines",
-    newsSub: "WSJ & CNBC Markets only · Filtered strictly for catalysts driving our 12 benchmarks · Auto-syncs every 10m",
+    newsSub: "CNBC / Yahoo Finance / BBC free full articles + WSJ key summaries · Filtered for our 12 benchmarks · Syncs every 10m",
     btnRefreshNews: "Refresh",
     goalSectionTitle: "Step 1: Choose Your Investment Goal (Instant Guided Picks)",
     goalSectionSub: "No need to memorize 200 fund names — pick the goal that matches your mindset to unlock Top 6 picks & a plain-English recipe",
@@ -506,7 +506,7 @@ const I18N = {
     statusSnapshot: "Synced",
     methodTitle: "Quantitative Metrics & 5D Scoring Methodology",
     methodSub: "Computed directly from public AXA HK daily NAV series and Yahoo Finance global benchmarks",
-    publicNoHist: "Daily NAV history is not pre-cached in this static demo for this niche option (latest official NAV is shown above).<br/>Click the button below to view the <b>official AXA HK Factsheet PDF</b>, or explore any ✓ verified flagship fund for interactive 1Y NAV & Yahoo Finance Alpha overlays.",
+    publicNoHist: "AXA HK returned no daily NAV history for this option (it may be newly launched or discontinued; latest official NAV is shown above).<br/>Click below to check the <b>official AXA HK Factsheet PDF</b>.",
     heroTitle: "AXA HK 20+ ILAS Plans Direct Feed × Yahoo Finance Markets × CIO Quant Workbench",
     heroDesc: "Connects directly to AXA Hong Kong's public fund-price endpoints (getLatestFundPrice + getHistoricalFundPrice) and live Yahoo Finance global market indices. Pull real daily NAV history on demand, benchmark any fund against Yahoo Finance indices for Alpha, compute true volatility / Sharpe / max drawdown, and generate trilingual (SC / TC / EN) HK-compliant client notes.",
     verifyTitle: "AXA HK Public API Verification",
@@ -756,6 +756,7 @@ const state = {
   plans: [],
   plansFunds: {},
   histories: {},
+  dividendsByFund: {},
   market: { items: [], fetched_iso: "--" },
   marketHistories: {},
   news: { items: [], fetched_iso: "", loading: false },
@@ -878,6 +879,7 @@ async function initApp() {
   state.plans = data.plans || [];
   state.plansFunds = data.plans_funds || {};
   state.histories = data.histories || {};
+  state.dividendsByFund = data.dividends_by_fund || {};
   state.market = data.market || { items: [] };
   state.marketHistories = data.market_histories || {};
   state.dividendSummary = data.dividend_summary || {};
@@ -1019,7 +1021,7 @@ function applyModeLayout() {
   setDisp("btnCheckStatus", !pub);
   setDisp("localAdminGrid", !pub);
   setDisp("publicMethodCard", pub, "block");
-  setDisp("btnPull2Y", !pub);
+  setDisp("btnPull2Y", true);
 }
 
 function getLiveSyncIso() {
@@ -1364,6 +1366,33 @@ function buildNewsRowHtml(item) {
   const tm = NEWS_TAG_META[item.tag] || NEWS_TAG_META.us_eq;
   const tagTxt = tm[state.lang] || tm.en;
   const ago = formatNewsAgo(item.published_ts);
+  if (item.paywalled) {
+    const gnewsUrl = `https://news.google.com/search?q=${encodeURIComponent(item.title)}&hl=en-US&gl=US&ceid=US:en`;
+    const wsjBadge = pick({ sc: "WSJ · 摘要免登录", tc: "WSJ · 摘要免登入", en: "WSJ · Free Summary" });
+    const freeAltLabel = pick({ sc: "🔍 免费同类报道 ↗", tc: "🔍 免費同類報道 ↗", en: "🔍 Free Coverage ↗" });
+    const origLabel = pick({ sc: "WSJ 原文 🔒", tc: "WSJ 原文 🔒", en: "WSJ 🔒" });
+    const sumHtml = item.summary
+      ? `<div class="news-summary">${escHtml(item.summary)}</div>`
+      : "";
+    return `
+      <div class="news-row news-row-pay">
+        <div class="news-line1">
+          <span class="news-tag ${tm.cls}">${escHtml(tagTxt)}</span>
+          <span class="news-title">${escHtml(item.title)}</span>
+        </div>
+        ${sumHtml}
+        <div class="news-meta">
+          <span class="news-src wsj-pay">${escHtml(wsjBadge)}</span>
+          <span>${escHtml(ago)}</span>
+          <span class="news-actions">
+            <a class="news-act-btn" href="${gnewsUrl}" target="_blank" rel="noopener noreferrer">${escHtml(freeAltLabel)}</a>
+            <a class="news-act-btn wsj-orig" href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escHtml(origLabel)}</a>
+          </span>
+        </div>
+      </div>
+    `;
+  }
+  const freeLabel = pick({ sc: "免费全文", tc: "免費全文", en: "Free" });
   return `
     <a class="news-row" href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer">
       <div class="news-line1">
@@ -1371,7 +1400,8 @@ function buildNewsRowHtml(item) {
         <span class="news-title">${escHtml(item.title)}</span>
       </div>
       <div class="news-meta">
-        <span class="news-src">${escHtml(item.source)}</span>
+        <span class="news-src free-src">${escHtml(item.source)}</span>
+        <span class="news-free-pill">${escHtml(freeLabel)}</span>
         <span>${escHtml(ago)}</span>
         <span style="margin-left:auto; opacity:0.75;">↗</span>
       </div>
@@ -1396,9 +1426,9 @@ async function refreshMarketNews(silent = false) {
       }
       if (!silent) {
         showToast(pick({
-          sc: `已更新 WSJ / CNBC 异动头条（${j.items.length} 条精选）`,
-          tc: `已更新 WSJ / CNBC 異動頭條（${j.items.length} 條精選）`,
-          en: `Updated WSJ / CNBC market-moving headlines (${j.items.length})`
+          sc: `已更新 CNBC / Yahoo / BBC / WSJ 精选头条（${j.items.length} 条）`,
+          tc: `已更新 CNBC / Yahoo / BBC / WSJ 精選頭條（${j.items.length} 條）`,
+          en: `Updated CNBC / Yahoo / BBC / WSJ headlines (${j.items.length})`
         }));
       }
     }
@@ -1425,9 +1455,9 @@ function renderMarketNews() {
 
   if (metaEl && state.news.fetched_iso) {
     metaEl.textContent = pick({
-      sc: `WSJ / CNBC 一线市场信源 · 仅筛选 12 项大盘相关催化 · 每 10 分钟自动同步 · 最近更新 ${state.news.fetched_iso.slice(11, 19)} HKT`,
-      tc: `WSJ / CNBC 一線市場信源 · 僅篩選 12 項大市相關催化 · 每 10 分鐘自動同步 · 最近更新 ${state.news.fetched_iso.slice(11, 19)} HKT`,
-      en: `WSJ & CNBC Markets · Filtered strictly for our 12 benchmarks · Syncs every 10m · Updated ${state.news.fetched_iso.slice(11, 19)} HKT`
+      sc: `CNBC / Yahoo Finance / BBC 免费直读 + WSJ 摘要免登录 · 每 10 分钟同步 · 最近更新 ${state.news.fetched_iso.slice(11, 19)} HKT`,
+      tc: `CNBC / Yahoo Finance / BBC 免費直讀 + WSJ 摘要免登入 · 每 10 分鐘同步 · 最近更新 ${state.news.fetched_iso.slice(11, 19)} HKT`,
+      en: `CNBC / Yahoo / BBC free full articles + WSJ summaries · Syncs every 10m · Updated ${state.news.fetched_iso.slice(11, 19)} HKT`
     });
   }
 
@@ -1435,7 +1465,7 @@ function renderMarketNews() {
   if (!all.length) {
     listEl.innerHTML = `<div class="muted" style="font-size:12.5px; padding:10px 4px;">${
       state.news.loading
-        ? pick({ sc: "正在从 WSJ / CNBC 同步市场异动头条...", tc: "正在從 WSJ / CNBC 同步市場異動頭條...", en: "Loading curated WSJ & CNBC market catalysts..." })
+        ? pick({ sc: "正在从 CNBC / Yahoo Finance / BBC / WSJ 同步市场异动头条...", tc: "正在從 CNBC / Yahoo Finance / BBC / WSJ 同步市場異動頭條...", en: "Loading curated CNBC / Yahoo / BBC / WSJ catalysts..." })
         : pick({ sc: "暂无匹配头条，点击右上角刷新重试。", tc: "暫無匹配頭條，點擊右上角刷新重試。", en: "No matching headlines yet — click Refresh." })
     }</div>`;
     if (expandWrap) expandWrap.style.display = "none";
@@ -1492,8 +1522,8 @@ function renderMarketModalNews(item) {
   box.style.display = "block";
   box.innerHTML = `
     <div class="modal-news-head">
-      <span>📰 ${pick({ sc: "相关异动驱动头条（WSJ / CNBC 原文）", tc: "相關異動驅動頭條（WSJ / CNBC 原文）", en: "Related Market Catalysts (WSJ / CNBC)" })}</span>
-      <span class="muted" style="font-size:11px;">${pick({ sc: "点击看原文 ↗", tc: "點擊看原文 ↗", en: "Click to read ↗" })}</span>
+      <span>📰 ${pick({ sc: "相关异动驱动头条（CNBC / Yahoo / BBC 免费直读 + WSJ 摘要）", tc: "相關異動驅動頭條（CNBC / Yahoo / BBC 免費直讀 + WSJ 摘要）", en: "Related Market Catalysts (CNBC / Yahoo / BBC + WSJ Summary)" })}</span>
+      <span class="muted" style="font-size:11px;">${pick({ sc: "点击直达 ↗", tc: "點擊直達 ↗", en: "Click to read ↗" })}</span>
     </div>
     <div class="news-list">${top.map(buildNewsRowHtml).join("")}</div>
   `;
@@ -2871,6 +2901,16 @@ function renderModalSkeleton(fund) {
   }
   const curveBar = document.getElementById("divCurveModeBar");
   if (curveBar) curveBar.style.display = "none";
+  const alphaPill = document.getElementById("benchAlphaPill");
+  if (alphaPill) alphaPill.style.display = "none";
+  const legendEl = document.getElementById("modalLegend");
+  if (legendEl) legendEl.innerHTML = "";
+  const rangeEl = document.getElementById("chartRangeInfo");
+  if (rangeEl) rangeEl.textContent = "--";
+  const hoverEl = document.getElementById("chartHoverVal");
+  if (hoverEl) hoverEl.textContent = "--";
+  const yearlyEl = document.getElementById("modalYearlyText");
+  if (yearlyEl) yearlyEl.textContent = `${t("yearlyPerfLabel")}: --`;
   document.getElementById("modalKpis").innerHTML = `
     <div class="kpi-box"><div class="kpi-label">${t("kpi30d")}</div><div class="kpi-value mono muted">...</div></div>
     <div class="kpi-box"><div class="kpi-label">${t("kpi6m")}</div><div class="kpi-value mono muted">...</div></div>
@@ -2883,50 +2923,293 @@ function renderModalSkeleton(fund) {
     `<div style="height:240px; display:grid; place-items:center; color:var(--text-3); font-size:13px;">${t("loadingHistory")}</div>`;
 }
 
+function computeLiveFundHistoryPayload(fund, rawSeries, years, payouts) {
+  const clampV = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const round2 = (v) => (v === null || v === undefined || Number.isNaN(v)) ? null : Math.round(v * 100) / 100;
+  const round4 = (v) => Math.round(v * 10000) / 10000;
+
+  const dedup = new Map();
+  for (const r of (rawSeries || [])) {
+    const d = String(r.date || "").replace(/\//g, "-");
+    const p = Number(r.price);
+    if (d && Number.isFinite(p) && p > 0) dedup.set(d, p);
+  }
+  const ordered = [...dedup.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  if (ordered.length < 2) {
+    return {
+      ok: true,
+      plan_id: state.currentPlan,
+      fund_id: fund.fund_id,
+      years,
+      dividends: payouts || [],
+      series: ordered.map(([date, price]) => ({ date, price, tr: price })),
+      metrics: { points_count: ordered.length, verified_history: false, factors: fund.factors || {} }
+    };
+  }
+
+  const payoutsSorted = (payouts || [])
+    .filter(x => x && x.date && Number(x.amount) > 0)
+    .map(x => ({ date: String(x.date).replace(/\//g, "-"), amount: Number(x.amount) }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  const firstDateStr = ordered[0][0];
+  let units = 1.0;
+  let cumDivCash = 0.0;
+  let pIdx = 0;
+  while (pIdx < payoutsSorted.length && payoutsSorted[pIdx].date <= firstDateStr) pIdx++;
+
+  const trOrdered = [];
+  const enrichedSeries = [];
+  for (const [d, p] of ordered) {
+    let dayDiv = 0.0;
+    while (pIdx < payoutsSorted.length && payoutsSorted[pIdx].date <= d) {
+      const amt = payoutsSorted[pIdx].amount;
+      dayDiv += amt;
+      cumDivCash += amt;
+      if (p > 0) units *= (1.0 + amt / p);
+      pIdx++;
+    }
+    const trVal = round4(units * p);
+    trOrdered.push([d, trVal]);
+    const pt = { date: d, price: p, tr: trVal };
+    if (dayDiv > 0) pt.div = round4(dayDiv);
+    enrichedSeries.push(pt);
+  }
+
+  const [latestDateStr, latestPrice] = ordered[ordered.length - 1];
+  const latestTr = trOrdered[trOrdered.length - 1][1];
+  const latestMs = Date.parse(latestDateStr + "T00:00:00Z");
+  const firstMs = Date.parse(firstDateStr + "T00:00:00Z");
+
+  const valOnOrBefore = (seq, targetMs, maxFwdDays = 12) => {
+    const tStr = new Date(targetMs).toISOString().slice(0, 10);
+    let cand = null;
+    for (const [d, v] of seq) {
+      if (d <= tStr) cand = v;
+      else break;
+    }
+    if (cand !== null) return cand;
+    const diffDays = (firstMs - targetMs) / 86400000;
+    if (diffDays >= 0 && diffDays <= maxFwdDays) return seq[0][1];
+    return null;
+  };
+  const pct = (curr, base) => (base && base > 0) ? round2((curr / base - 1.0) * 100.0) : null;
+
+  const ret30d = pct(latestTr, valOnOrBefore(trOrdered, latestMs - 30 * 86400000));
+  const ret90d = pct(latestTr, valOnOrBefore(trOrdered, latestMs - 90 * 86400000));
+  const ret6m = pct(latestTr, valOnOrBefore(trOrdered, latestMs - 182 * 86400000));
+  const ret1yTotal = pct(latestTr, valOnOrBefore(trOrdered, latestMs - 365 * 86400000));
+  const ret6mPrice = pct(latestPrice, valOnOrBefore(ordered, latestMs - 182 * 86400000));
+  const base1yPrice = valOnOrBefore(ordered, latestMs - 365 * 86400000);
+  const ret1yPrice = pct(latestPrice, base1yPrice);
+
+  const div12mSum = round4(payoutsSorted.reduce((s, x) => s + x.amount, 0));
+  const divPayouts12m = payoutsSorted.length;
+  const divYield12m = (div12mSum > 0 && latestPrice > 0) ? round2((div12mSum / latestPrice) * 100.0) : 0.0;
+  const ret1yDiv = (cumDivCash > 0 && base1yPrice) ? round2((cumDivCash / base1yPrice) * 100.0) : 0.0;
+  const div12mOnStart = (div12mSum > 0 && base1yPrice) ? round2((div12mSum / base1yPrice) * 100.0) : 0.0;
+  const ret1y = ret1yTotal;
+
+  const yr = new Date(latestMs).getUTCFullYear();
+  let ytdTrBase = valOnOrBefore(trOrdered, Date.UTC(yr - 1, 11, 31));
+  let ytdPrBase = valOnOrBefore(ordered, Date.UTC(yr - 1, 11, 31));
+  if (ytdTrBase === null) {
+    const fTr = trOrdered.find(([d]) => d.startsWith(`${yr}-`));
+    if (fTr) ytdTrBase = fTr[1];
+  }
+  if (ytdPrBase === null) {
+    const fPr = ordered.find(([d]) => d.startsWith(`${yr}-`));
+    if (fPr) ytdPrBase = fPr[1];
+  }
+  const retYtd = pct(latestTr, ytdTrBase);
+  const retYtdPrice = pct(latestPrice, ytdPrBase);
+
+  const dailyRets = [];
+  for (let i = 1; i < trOrdered.length; i++) {
+    const p0 = trOrdered[i - 1][1], p1 = trOrdered[i][1];
+    if (p0 > 0) dailyRets.push((p1 - p0) / p0);
+  }
+  const nRets = dailyRets.length;
+  const meanR = nRets ? dailyRets.reduce((a, b) => a + b, 0) / nRets : 0;
+  const varR = nRets > 1 ? dailyRets.reduce((a, r) => a + (r - meanR) ** 2, 0) / (nRets - 1) : 0;
+  const annVol = Math.sqrt(varR * 252.0) * 100.0;
+
+  const spanDays = Math.max(1, (latestMs - firstMs) / 86400000);
+  const totalRet = latestTr / trOrdered[0][1] - 1.0;
+  const annReturn = (spanDays >= 90 && (1.0 + totalRet) > 0)
+    ? (Math.pow(1.0 + totalRet, 365.25 / spanDays) - 1.0) * 100.0
+    : totalRet * (365.25 / spanDays) * 100.0;
+  const sharpe = annVol > 0.25 ? ((annReturn / 100.0 - 0.0425) / (annVol / 100.0)) : 0.0;
+
+  let peakTr = trOrdered[0][1], maxDd = 0.0;
+  for (const [, v] of trOrdered) {
+    if (v > peakTr) peakTr = v;
+    const dd = (v - peakTr) / peakTr * 100.0;
+    if (dd < maxDd) maxDd = dd;
+  }
+  let peakPr = ordered[0][1], priceMaxDd = 0.0;
+  for (const [, p] of ordered) {
+    if (p > peakPr) peakPr = p;
+    const dd = (p - peakPr) / peakPr * 100.0;
+    if (dd < priceMaxDd) priceMaxDd = dd;
+  }
+
+  const byYear = {};
+  for (const [d, v] of trOrdered) {
+    const yk = d.slice(0, 4);
+    (byYear[yk] = byYear[yk] || []).push([d, v]);
+  }
+  const yearlyReturns = {};
+  const yrsSorted = Object.keys(byYear).sort();
+  yrsSorted.forEach((yk, idx) => {
+    const endP = byYear[yk][byYear[yk].length - 1][1];
+    const startP = idx > 0 ? byYear[yrsSorted[idx - 1]][byYear[yrsSorted[idx - 1]].length - 1][1] : byYear[yk][0][1];
+    if (startP > 0 && byYear[yk].length >= 5) {
+      yearlyReturns[yk] = round2((endP / startP - 1.0) * 100.0);
+    }
+  });
+
+  const divFreq = divPayouts12m >= 10 ? "monthly" : (divPayouts12m >= 3 ? "quarterly" : (divPayouts12m >= 1 ? "annual" : "none"));
+  const returnStyle = divYield12m >= 4.0 ? "income" : ((divYield12m >= 0.5 || fund.is_dividend) ? "balanced_div" : "growth");
+  const quadrant = (sharpe >= 0.75 && maxDd >= -12.0)
+    ? "core_alpha"
+    : (maxDd >= -8.0 && annVol <= 10.5)
+      ? "defensive_yield"
+      : ((ret6m || 0) >= 8.0 || (ret1y || 0) >= 12.0)
+        ? "high_beta"
+        : "watch";
+
+  const sc = fund.sector_code || "global_eq";
+  const m30 = ret30d ?? 0, m6 = ret6m ?? 0, m1y = ret1y ?? annReturn;
+  const secBonus = { tech: 10, us_eq: 8, real_assets: 8, bond: 6, multi: 5, global_eq: 6, apac_em: 4, cash: 2 }[sc] ?? 4;
+  const fMacro = clampV(52 + m30 * 1.8 + m6 * 1.0 + m1y * 0.45 + secBonus, 25, 98);
+  const fSharpe = clampV(50 + sharpe * 22.0, 20, 99);
+  const mgr = fund.manager || fund.manager_en || "";
+  const tier1 = /BlackRock|J\.P\. Morgan|Fidelity|PIMCO|AllianceBernstein|Allianz|Schroders|Goldman|AXA IM|Franklin|First Sentier|Pictet/i.test(mgr);
+  const fMoat = clampV((tier1 ? 82 : 68) + (ordered.length >= 200 ? 6 : 0) + (annVol < 18 ? 4 : -3), 45, 96);
+  const divBonus = divYield12m > 0 ? Math.min(14.0, divYield12m * 1.5) : (fund.is_dividend ? 6.0 : 0.0);
+  const fDefense = clampV(90 + maxDd * 2.1 + divBonus + (["bond", "cash", "multi"].includes(sc) ? 7 : 0), 22, 99);
+  const divMap = { defensive_yield: 88, multi: 84, real_assets: 86, bond: 82, apac_em: 78, global_eq: 76, us_eq: 72, tech: 68, cash: 80 };
+  const fDiversify = clampV((divMap[sc] ?? 75) + ((quadrant === "core_alpha" || quadrant === "defensive_yield") ? 5 : 0), 40, 95);
+
+  const ds = state.dividendSummary || {};
+  return {
+    ok: true,
+    plan_id: state.currentPlan,
+    fund_id: fund.fund_id,
+    years,
+    dividends: payoutsSorted,
+    dividend_as_of: ds.as_of || fund.div_as_of || "",
+    dividend_source_url: ds.source_url || fund.div_source_url || "",
+    series: enrichedSeries,
+    metrics: {
+      points_count: ordered.length,
+      start_date: firstDateStr,
+      end_date: latestDateStr,
+      ret_30d: ret30d,
+      ret_90d: ret90d,
+      ret_6m: ret6m,
+      ret_6m_price: ret6mPrice,
+      ret_ytd: retYtd,
+      ret_ytd_price: retYtdPrice,
+      ret_1y: ret1y,
+      ret_1y_total: ret1yTotal,
+      ret_1y_price: ret1yPrice,
+      ret_1y_div: ret1yDiv,
+      div_12m_on_start: div12mOnStart,
+      div_yield_12m: divYield12m,
+      div_12m_sum: div12mSum,
+      div_payouts_12m: divPayouts12m,
+      div_freq: divFreq,
+      div_as_of: ds.as_of || fund.div_as_of || "",
+      return_style: returnStyle,
+      ann_return: round2(annReturn),
+      ann_vol: round2(annVol),
+      max_dd: round2(maxDd),
+      price_max_dd: round2(priceMaxDd),
+      sharpe: round2(sharpe),
+      yearly_returns: yearlyReturns,
+      quadrant,
+      factors: {
+        macro: Math.round(fMacro * 10) / 10,
+        sharpe: Math.round(fSharpe * 10) / 10,
+        moat: Math.round(fMoat * 10) / 10,
+        defense: Math.round(fDefense * 10) / 10,
+        diversify: Math.round(fDiversify * 10) / 10
+      },
+      verified_history: true
+    }
+  };
+}
+
 async function pullModalHistory(years = 1) {
   const fund = state.modalFund;
   if (!fund) return;
   const key = `${state.currentPlan}:${fund.fund_id}`;
-  if (!state.liveServer || state.publicMode) {
+
+  // Pure local file:// offline mode without internet API
+  if (!window.location.protocol.startsWith("http")) {
     if (state.histories[key]) {
       await renderModalHistory(fund, state.histories[key]);
-      if (!state.publicMode) showToast(t("toastOfflineHistHint"));
+      showToast(t("toastOfflineHistHint"));
     } else {
       document.getElementById("svgChartBox").innerHTML =
-        `<div style="height:240px; display:grid; place-items:center; color:var(--gold-text); font-size:13.5px; text-align:center; padding:20px; line-height:1.7;">${state.publicMode ? t("publicNoHist") : t("offlineNoHist")}</div>`;
+        `<div style="height:240px; display:grid; place-items:center; color:var(--gold-text); font-size:13.5px; text-align:center; padding:20px; line-height:1.7;">${t("offlineNoHist")}</div>`;
     }
     return;
   }
 
-  document.getElementById("btnPull1Y").disabled = true;
-  document.getElementById("btnPull2Y").disabled = true;
+  const btn1 = document.getElementById("btnPull1Y");
+  const btn2 = document.getElementById("btnPull2Y");
+  if (btn1) btn1.disabled = true;
+  if (btn2) btn2.disabled = true;
   document.getElementById("svgChartBox").innerHTML =
-    `<div style="height:240px; display:grid; place-items:center; color:var(--blue-text); font-size:13px;">${pick({
-      sc: `正在直连 AXA 官网 getHistoricalFundPrice 拉取 ${years} 年日频净值...`,
-      tc: `正在直連 AXA 官網 getHistoricalFundPrice 拉取 ${years} 年日頻淨值...`,
-      en: `Fetching ${years}Y daily NAV history from AXA HK getHistoricalFundPrice...`
+    `<div style="height:240px; display:grid; place-items:center; color:var(--blue-text); font-size:13px; text-align:center; padding:16px;">${pick({
+      sc: `正在直连 AXA 香港官网拉取 ${fund.fund_id} 近 ${years} 年日频历史净值并核算分红...`,
+      tc: `正在直連 AXA 香港官網拉取 ${fund.fund_id} 近 ${years} 年日頻歷史淨值並核算分紅...`,
+      en: `Live-fetching ${years}Y daily NAV for ${fund.fund_id} from AXA HK & computing dividends...`
     })}</div>`;
 
   try {
-    const r = await fetch(`/api/fund-history?plan=${encodeURIComponent(state.currentPlan)}&fund=${encodeURIComponent(fund.fund_id)}&years=${years}`);
-    const hist = await r.json();
-    if (!hist.ok) throw new Error(hist.error || "API error");
+    let hist;
+    if (state.liveServer && !state.publicMode) {
+      const r = await fetch(`/api/fund-history?plan=${encodeURIComponent(state.currentPlan)}&fund=${encodeURIComponent(fund.fund_id)}&years=${years}`);
+      hist = await r.json();
+      if (!hist.ok) throw new Error(hist.error || "API error");
+    } else {
+      // Live on-demand pull for ALL 890+ AXA funds via Cloudflare Edge Worker!
+      const r = await fetch(`${CLOUD_MARKET_API}/api/fund-history?plan=${encodeURIComponent(state.currentPlan)}&fund=${encodeURIComponent(fund.fund_id)}&years=${years}`);
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || "AXA Live API error");
+      if (!j.series || j.series.length < 2) {
+        document.getElementById("svgChartBox").innerHTML =
+          `<div style="height:240px; display:grid; place-items:center; color:var(--gold-text); font-size:13.5px; text-align:center; padding:20px; line-height:1.7;">${t("publicNoHist")}</div>`;
+        return;
+      }
+      const payouts = state.dividendsByFund[fund.fund_id] || [];
+      hist = computeLiveFundHistoryPayload(fund, j.series, years, payouts);
+    }
+
     state.histories[key] = hist;
     fund.metrics = hist.metrics;
-    fund.factors = hist.metrics.factors;
+    if (hist.metrics && hist.metrics.factors) fund.factors = hist.metrics.factors;
     await renderModalHistory(fund, hist);
     renderFundsView();
     showToast(pick({
-      sc: `真算完成：${fund.fund_id}（${hist.metrics.points_count} 个交易日）`,
-      tc: `真算完成：${fund.fund_id}（${hist.metrics.points_count} 個交易日）`,
-      en: `Quant verified: ${fund.fund_id} (${hist.metrics.points_count} trading days)`
+      sc: `实时真算完成：${fund.fund_id}（${hist.metrics.points_count} 个交易日${hist.dividends?.length ? " · 已计入官方分红" : ""}）`,
+      tc: `即時真算完成：${fund.fund_id}（${hist.metrics.points_count} 個交易日${hist.dividends?.length ? " · 已計入官方分紅" : ""}）`,
+      en: `Live verified: ${fund.fund_id} (${hist.metrics.points_count} trading days${hist.dividends?.length ? " · dividends included" : ""})`
     }));
   } catch (e) {
-    document.getElementById("svgChartBox").innerHTML =
-      `<div style="height:240px; display:grid; place-items:center; color:var(--down); font-size:13px;">${escHtml(e.message)}</div>`;
+    if (state.histories[key] && state.histories[key].series && state.histories[key].series.length > 2) {
+      await renderModalHistory(fund, state.histories[key]);
+    } else {
+      document.getElementById("svgChartBox").innerHTML =
+        `<div style="height:240px; display:grid; place-items:center; color:var(--down); font-size:13px; text-align:center; padding:18px;">${escHtml(e.message)}</div>`;
+    }
   } finally {
-    document.getElementById("btnPull1Y").disabled = false;
-    document.getElementById("btnPull2Y").disabled = false;
+    if (btn1) btn1.disabled = false;
+    if (btn2) btn2.disabled = false;
   }
 }
 
