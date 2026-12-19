@@ -3,19 +3,21 @@
 const I18N = {
   sc: {
     htmlLang: "zh-CN",
-    pageTitle: "张稷 David Zhang | AXA 安盛香港投连险量化投研台",
-    brandPerson: "张稷 David Zhang",
-    brandPractice: "AXA 安盛投连投研",
-    appTitle: "张稷 David Zhang | AXA 安盛投连投研",
-    appSub: "香港安盛投连险全量公开数据库直连 × Yahoo Finance 全球大盘 × CIO 五维量化筛选 × 客户合规发文智库",
-    footerCredit: "张稷 David Zhang · 独立量化投研与香港投连险（ILAS）分析台（仅供研究参考，非投资建议或保单招揽）",
-    footerPersonalSite: "🌐 访问 David Zhang 个人主页 ↗",
+    pageTitle: "AXA 安盛香港 · 投连险量化投研终端 (AXA HK ILAS Hub)",
+    brandPerson: "AXA 安盛投连量化投研",
+    brandPractice: "HK ILAS Hub",
+    appTitle: "AXA 安盛投连量化投研 · HK ILAS Hub",
+    appSub: "香港安盛投连险公开数据库直连 × Yahoo Finance 全球大盘 × 含息总回报与五维量化",
+    footerCredit: "AXA HK ILAS Hub · 香港安盛投连险量化投研与含息数据平台（仅供研究与一般资讯参考，非投资建议或保单招揽）",
+    btnInstallApp: "📱 安装手机 App",
+    pwaModalTitle: "添加到手机主屏幕（独立 App 模式）",
+    pwaModalSub: "桌面直接显示专属 Logo，点击全屏秒开、自动同步最新数据",
+    btnGotIt: "我知道了",
     btnRefresh: "↻ 刷新实时数据",
     btnRefreshMarket: "↻ 刷新 Yahoo 大盘",
-    btnBackHome: "← David Zhang 主页",
     tabSourcesPublic: "数据源与量化方法论",
     connPublic: "已同步最新公开数据",
-    yahooPublicPill: "Yahoo Finance 全球大盘（点击任意卡片看 1M–1Y 交互走势）",
+    yahooPublicPill: "Yahoo Finance 实时行情（每 20 秒自动同步 · 点击卡片看走势）",
     statusSnapshot: "已同步",
     methodTitle: "量化指标与五维打分方法论",
     methodSub: "基于 AXA 香港官网公开历史日净值与 Yahoo Finance 全球基准序列真算",
@@ -193,19 +195,21 @@ const I18N = {
 
   tc: {
     htmlLang: "zh-HK",
-    pageTitle: "張稷 David Zhang | AXA 安盛香港投連險量化投研台",
-    brandPerson: "張稷 David Zhang",
-    brandPractice: "AXA 安盛投連投研",
-    appTitle: "張稷 David Zhang | AXA 安盛投連投研",
-    appSub: "香港安盛投連險全量公開數據庫直連 × Yahoo Finance 環球大市 × CIO 五維量化篩選 × 客戶合規發文智庫",
-    footerCredit: "張稷 David Zhang · 獨立量化投研與香港投連險（ILAS）分析台（僅供研究參考，非投資建議或保單招攬）",
-    footerPersonalSite: "🌐 瀏覽 David Zhang 個人主頁 ↗",
+    pageTitle: "AXA 安盛香港 · 投連險量化投研終端 (AXA HK ILAS Hub)",
+    brandPerson: "AXA 安盛投連量化投研",
+    brandPractice: "HK ILAS Hub",
+    appTitle: "AXA 安盛投連量化投研 · HK ILAS Hub",
+    appSub: "香港安盛投連險公開數據庫直連 × Yahoo Finance 環球大市 × 含息總回報與五維量化",
+    footerCredit: "AXA HK ILAS Hub · 香港安盛投連險量化投研與含息數據平台（僅供研究與一般資訊參考，非投資建議或保單招攬）",
+    btnInstallApp: "📱 安裝手機 App",
+    pwaModalTitle: "加入到手機主畫面（獨立 App 模式）",
+    pwaModalSub: "桌面直接顯示專屬 Logo，點擊全螢幕秒開、自動同步最新數據",
+    btnGotIt: "我知道了",
     btnRefresh: "↻ 刷新即時數據",
     btnRefreshMarket: "↻ 刷新 Yahoo 大市",
-    btnBackHome: "← David Zhang 主頁",
     tabSourcesPublic: "數據源與量化方法論",
     connPublic: "已同步最新公開數據",
-    yahooPublicPill: "Yahoo Finance 環球大市（點擊任意卡片看 1M–1Y 互動走勢）",
+    yahooPublicPill: "Yahoo Finance 即時行情（每 20 秒自動同步 · 點擊卡片看走勢）",
     statusSnapshot: "已同步",
     methodTitle: "量化指標與五維打分方法論",
     methodSub: "基於 AXA 香港官網公開歷史日淨值與 Yahoo Finance 環球基準序列真算",
@@ -383,19 +387,21 @@ const I18N = {
 
   en: {
     htmlLang: "en",
-    pageTitle: "David Zhang | AXA HK ILAS Quantitative Research Desk",
-    brandPerson: "David Zhang",
-    brandPractice: "AXA ILAS Research",
-    appTitle: "David Zhang | AXA ILAS Research",
-    appSub: "Direct AXA HK Public Fund Feeds × Live Yahoo Finance Markets × CIO 5D Quant Engine × HK-Compliant Client Studio",
-    footerCredit: "David Zhang · Independent Quantitative Research & HK ILAS Analytics Desk (For research only; not investment advice or solicitation)",
-    footerPersonalSite: "🌐 Visit David Zhang's Personal Website ↗",
+    pageTitle: "AXA HK ILAS · Quantitative Research & Dividend Hub",
+    brandPerson: "AXA HK ILAS Research",
+    brandPractice: "Quant Hub",
+    appTitle: "AXA HK ILAS Research · Quant Hub",
+    appSub: "AXA HK Public Fund Universe × Yahoo Finance Global Markets × Dividend Total-Return & 5D Scoring",
+    footerCredit: "AXA HK ILAS Hub · Independent Quantitative Research & Dividend Analytics (For general information only; not investment advice or solicitation)",
+    btnInstallApp: "📱 Install App",
+    pwaModalTitle: "Add to Home Screen (Full-Screen App)",
+    pwaModalSub: "Launches straight into this dashboard with your custom icon and automatic data sync",
+    btnGotIt: "Got it",
     btnRefresh: "↻ Refresh Live Data",
     btnRefreshMarket: "↻ Refresh Yahoo Markets",
-    btnBackHome: "← David Zhang Home",
     tabSourcesPublic: "Data & Methodology",
     connPublic: "Verified Public Snapshot",
-    yahooPublicPill: "Yahoo Finance Global Markets (Click any card for 1M–1Y interactive chart)",
+    yahooPublicPill: "Yahoo Finance Live (Auto-syncs every 20s · Click card for chart)",
     statusSnapshot: "Synced",
     methodTitle: "Quantitative Metrics & 5D Scoring Methodology",
     methodSub: "Computed directly from public AXA HK daily NAV series and Yahoo Finance global benchmarks",
@@ -598,6 +604,22 @@ const BENCHMARKS = [
 
 const SECTOR_EN_FALLBACK = Object.fromEntries(SECTORS.map(s => [s.code, s.en]));
 
+const CLOUD_MARKET_API = "https://axa-ilas-market.axa-ilas-market.workers.dev";
+
+function getMarketApiBase() {
+  if (state.liveServer && !state.publicMode) return "";
+  return CLOUD_MARKET_API;
+}
+
+let marketPollTimer = null;
+function startMarketLivePolling() {
+  if (marketPollTimer) clearInterval(marketPollTimer);
+  // Auto-sync live Yahoo Finance quotes every 20 seconds when tab/app is visible
+  marketPollTimer = setInterval(() => {
+    if (!document.hidden) refreshMarketLive(true);
+  }, 20000);
+}
+
 const _urlLang = new URLSearchParams(window.location.search).get("lang");
 const state = {
   lang: (["sc", "tc", "en"].includes(_urlLang) ? _urlLang : localStorage.getItem("axa_ilas_lang")) || "sc",
@@ -734,27 +756,70 @@ async function initApp() {
   setLang(state.lang, true);
   if (state.liveServer && !forcedPublic) {
     checkServerStatus(true);
-    // Proactively pull live Yahoo Finance quotes in background so Tab 1 is always fresh
-    refreshMarketLive(true);
   }
+  // Always pull fresh live Yahoo Finance quotes (via local server or Cloudflare Edge Worker) and poll every 20s
+  if (window.location.protocol.startsWith("http")) {
+    refreshMarketLive(true);
+    startMarketLivePolling();
+  }
+}
+
+function isStandaloneApp() {
+  return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+}
+
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+
+function handleInstallApp() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.finally(() => { deferredInstallPrompt = null; });
+    return;
+  }
+  const body = document.getElementById("pwaStepsBody");
+  if (body) {
+    body.innerHTML = pick({
+      sc: `
+        <div class="pwa-step"><span class="pwa-num">1</span><div><strong>iPhone（Safari 浏览器）</strong>：用 Safari 打开本网址，点击底部工具栏的 <strong>分享按钮 ⬆️</strong>。</div></div>
+        <div class="pwa-step"><span class="pwa-num">2</span><div>向下滑动菜单，点击 <strong>「添加到主屏幕」</strong> → 点击右上角 <strong>「添加」</strong>。</div></div>
+        <div class="pwa-step"><span class="pwa-num">3</span><div><strong>Android（Chrome 浏览器）</strong>：点击右上角 <strong>⋮ 菜单</strong> → 选择 <strong>「安装应用 / 添加到主屏幕」</strong>。完成后桌面即显示专属 App 图标，全屏打开并自动同步最新数据。</div></div>`,
+      tc: `
+        <div class="pwa-step"><span class="pwa-num">1</span><div><strong>iPhone（Safari 瀏覽器）</strong>：以 Safari 開啟本網址，點擊底部工具列的 <strong>分享按鈕 ⬆️</strong>。</div></div>
+        <div class="pwa-step"><span class="pwa-num">2</span><div>向下滑動選單，點擊 <strong>「加入主畫面」</strong> → 點擊右上角 <strong>「加入」</strong>。</div></div>
+        <div class="pwa-step"><span class="pwa-num">3</span><div><strong>Android（Chrome 瀏覽器）</strong>：點擊右上角 <strong>⋮ 選單</strong> → 選擇 <strong>「安裝應用程式 / 加入主畫面」</strong>。完成後桌面即顯示專屬 App 圖示，全螢幕開啟並自動同步最新數據。</div></div>`,
+      en: `
+        <div class="pwa-step"><span class="pwa-num">1</span><div><strong>iPhone (Safari)</strong>: Open this link in Safari and tap the <strong>Share button ⬆️</strong> at the bottom bar.</div></div>
+        <div class="pwa-step"><span class="pwa-num">2</span><div>Scroll down and tap <strong>"Add to Home Screen"</strong> → tap <strong>"Add"</strong> in the top-right corner.</div></div>
+        <div class="pwa-step"><span class="pwa-num">3</span><div><strong>Android (Chrome)</strong>: Tap the <strong>⋮ menu</strong> → select <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>. The app opens full-screen with your custom icon and auto-syncs data.</div></div>`
+    });
+  }
+  document.getElementById("pwaModal")?.classList.add("open");
+}
+
+function closePwaModal() {
+  document.getElementById("pwaModal")?.classList.remove("open");
 }
 
 function applyModeLayout() {
   const pub = state.publicMode;
+  const standalone = isStandaloneApp();
   const setDisp = (id, show, disp = "") => {
     const el = document.getElementById(id);
     if (el) el.style.display = show ? disp : "none";
   };
   setDisp("btnRefresh", !pub);
-  setDisp("btnBackHome", pub, "inline-flex");
-  setDisp("btnRefreshMarket", !pub);
+  setDisp("btnInstallApp", pub && !standalone, "inline-flex");
+  setDisp("btnFooterInstall", !standalone, "inline-flex");
+  setDisp("btnRefreshMarket", true);
   setDisp("navTabCopy", !pub);
   setDisp("btnCheckStatus", !pub);
   setDisp("localAdminGrid", !pub);
   setDisp("publicMethodCard", pub, "block");
   setDisp("btnPull2Y", !pub);
-  const btn2y = document.querySelector('#mRangeSeg button[data-range="2y"]');
-  if (btn2y) btn2y.style.display = pub ? "none" : "";
 }
 
 function updateConnPill() {
@@ -936,20 +1001,22 @@ async function refreshAllLive() {
 }
 
 async function refreshMarketLive(silent = false) {
-  if (!state.liveServer) {
+  if (!window.location.protocol.startsWith("http")) {
     if (!silent) showToast(t("toastOfflineRefresh"));
     return;
   }
   const btn = document.getElementById("btnRefreshMarket");
-  if (btn) btn.disabled = true;
+  if (btn && !silent) btn.disabled = true;
   if (!silent) showToast(t("toastRefreshingMarket"));
   try {
-    const r = await fetch(`/api/market?force=${silent ? "0" : "1"}`);
+    const base = getMarketApiBase();
+    const qs = base ? "" : `?force=${silent ? "0" : "1"}`;
+    const r = await fetch(`${base}/api/market${qs}`, { cache: "no-store" });
     const j = await r.json();
-    if (j.ok && Array.isArray(j.items) && j.items.length) {
+    if (j.ok && Array.isArray(j.items) && j.items.some(x => x.live)) {
       state.market = j;
       renderMarket();
-      regenerateCopy();
+      if (!state.publicMode) regenerateCopy();
       renderSourcesTab();
       if (!silent) showToast(`${t("toastMarketRefreshed")} (${j.fetched_iso})`);
     } else if (!silent) {
@@ -1131,7 +1198,7 @@ function renderMarket() {
       en: `• <strong>Greater China & Commodities</strong>: Hang Seng Index closed at <span class="mono">${fmtNum(hsi.price)}</span> (${fmtPct(hsi.chg_pct)})${ssecText}; Spot Gold at <span class="mono">${fmtNum(gold.price)}</span> (${fmtPct(gold.chg_pct)}); Brent Crude at <span class="mono">${fmtNum(oil.price)}</span> (${fmtPct(oil.chg_pct)}). Maintain cross-quadrant discipline across core equities, USD dividend bonds, and gold/multi-asset sleeves.`
     }));
   }
-  document.getElementById("macroCommentary").innerHTML = lines.join("");
+  document.getElementById("macroCommentary").innerHTML = lines.map(l => `<div>${l}</div>`).join("");
 
   // Strength bars synced with active horizon
   const barItems = allItems
@@ -1224,8 +1291,7 @@ async function loadMarketModalRange(rangeStr) {
     renderMarketModalData(item, state.marketHistories[cacheKey]);
     return;
   }
-  // Client-side slicing from 1Y cached Yahoo series when in static/public mode
-  if (!state.liveServer || state.publicMode) {
+  if (!window.location.protocol.startsWith("http")) {
     const snap1y = state.marketHistories[`${sym}:1y`] || state.marketHistories[sym];
     if (snap1y && (snap1y.series || []).length > 2) {
       renderMarketModalData(item, sliceMarketSeries(snap1y, rangeStr));
@@ -1239,14 +1305,20 @@ async function loadMarketModalRange(rangeStr) {
   document.getElementById("mSvgChartBox").innerHTML =
     `<div style="height:240px; display:grid; place-items:center; color:#93c5fd; font-size:13px;">${t("loadingMarketHistory")}</div>`;
   try {
-    const r = await fetch(`/api/market-history?symbol=${encodeURIComponent(sym)}&range=${encodeURIComponent(rangeStr)}`);
+    const base = getMarketApiBase();
+    const r = await fetch(`${base}/api/market-history?symbol=${encodeURIComponent(sym)}&range=${encodeURIComponent(rangeStr)}`);
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || "API error");
     state.marketHistories[cacheKey] = j;
     renderMarketModalData(item, j);
   } catch (e) {
-    document.getElementById("mSvgChartBox").innerHTML =
-      `<div style="height:240px; display:grid; place-items:center; color:var(--down); font-size:13px;">${escHtml(e.message)}</div>`;
+    const snap1y = state.marketHistories[`${sym}:1y`] || state.marketHistories[sym];
+    if (snap1y && (snap1y.series || []).length > 2) {
+      renderMarketModalData(item, sliceMarketSeries(snap1y, rangeStr));
+    } else {
+      document.getElementById("mSvgChartBox").innerHTML =
+        `<div style="height:240px; display:grid; place-items:center; color:var(--down); font-size:13px;">${escHtml(e.message)}</div>`;
+    }
   }
 }
 
@@ -1844,11 +1916,12 @@ async function fetchBenchmarkSeries(symbol, years = 1) {
   if (state.marketHistories[cacheKey] && (state.marketHistories[cacheKey].series || []).length > 2) {
     return state.marketHistories[cacheKey];
   }
-  if (!state.liveServer) {
+  if (!window.location.protocol.startsWith("http")) {
     return state.marketHistories[`${symbol}:1y`] || state.marketHistories[symbol] || null;
   }
   try {
-    const r = await fetch(`/api/market-history?symbol=${encodeURIComponent(symbol)}&range=${rng}`);
+    const base = getMarketApiBase();
+    const r = await fetch(`${base}/api/market-history?symbol=${encodeURIComponent(symbol)}&range=${rng}`);
     const j = await r.json();
     if (j.ok && j.series && j.series.length > 2) {
       state.marketHistories[cacheKey] = j;
@@ -2334,7 +2407,7 @@ function regenerateCopy() {
     }
   }
 
-  const sig = pick({ sc: "\n\n— 张稷 David Zhang · AXA 投连险量化投研笔记", tc: "\n\n— 張稷 David Zhang · AXA 投連險量化投研筆記", en: "\n\n— David Zhang · AXA ILAS Quantitative Research Desk" });
+  const sig = pick({ sc: "\n\n— AXA 投连险量化投研笔记", tc: "\n\n— AXA 投連險量化投研筆記", en: "\n\n— AXA ILAS Quantitative Research Hub" });
   document.getElementById("copyTextarea").value = text + sig;
 }
 
@@ -2429,3 +2502,10 @@ function copyCronCmd() {
 }
 
 initApp();
+
+// Register PWA Service Worker for full-screen mobile app mode & auto-synced offline support
+if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}

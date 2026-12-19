@@ -2,10 +2,16 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>张稷 David Zhang | AXA 安盛香港投连险量化投研台</title>
-  <link rel="icon" type="image/png" href="./favicon.png?v=202612152343" />
-  <link rel="apple-touch-icon" href="./logo.png?v=202612152343" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AXA 安盛香港 · 投连险量化投研终端 (AXA HK ILAS Hub)</title>
+  <meta name="theme-color" content="#060b16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AXA ILAS" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest?v=202612191027" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=202612191027" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612191027" />
   <style>
     :root {
       --bg-0: #060b16;
@@ -34,7 +40,7 @@
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       background:
         radial-gradient(900px 460px at 8% -5%, rgba(0, 0, 143, 0.42), transparent 60%),
@@ -45,6 +51,7 @@
       line-height: 1.55;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
     }
 
     .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace; }
@@ -57,8 +64,10 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(16px);
-      background: rgba(6, 11, 22, 0.84);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 11, 22, 0.88);
       border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
     }
     .topbar-inner {
       max-width: 1380px;
@@ -886,23 +895,53 @@
     .text-up { color: var(--up); }
     .text-down { color: var(--down); }
     .muted { color: var(--text-3); }
+
+    /* Native Mobile App / iPhone PWA Polish */
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 11px 14px; gap: 10px; }
+      .brand-logo { width: 42px; height: 42px; }
+      .brand-title { font-size: 15px; gap: 6px; }
+      .brand-sub { font-size: 11px; }
+      .controls { width: 100%; gap: 8px; }
+      select.plan-select { flex: 1; max-width: none; font-size: 12.5px; padding: 7px 10px; }
+      .container { padding: 14px 14px calc(56px + env(safe-area-inset-bottom)); }
+      .hero { padding: 16px; border-radius: 14px; }
+      .hero h1 { font-size: 18px; }
+      .nav-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 10px; }
+      .nav-tabs::-webkit-scrollbar { display: none; }
+      .nav-tab { white-space: nowrap; flex-shrink: 0; padding: 8px 13px; font-size: 13px; }
+      .card { padding: 14px; border-radius: 12px; }
+      .modal { padding: 16px; max-height: 92vh; border-radius: 16px; }
+      .mini-stats.cols-5 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .pwa-steps { display: grid; gap: 10px; margin: 14px 0; font-size: 13.5px; color: var(--text-2); }
+    .pwa-step {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: rgba(6, 11, 22, 0.65); border: 1px solid var(--border);
+      border-radius: 11px; padding: 11px 13px;
+    }
+    .pwa-num {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      background: var(--axa-blue); color: #fff; font-weight: 800; font-size: 12px;
+      display: grid; place-items: center;
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <a class="brand-logo" href="https://dvdz-bit.github.io" target="_blank" rel="noopener noreferrer" title="David Zhang · AXA ILAS Research">
-          <img src="./logo.png?v=202612152343" alt="David Zhang · AXA ILAS Logo" width="48" height="48" />
+        <a class="brand-logo" href="./" title="AXA HK ILAS Research Hub">
+          <img src="./logo.png?v=202612191027" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
         </a>
         <div>
           <div class="brand-title">
-            <span class="brand-person" data-i18n="brandPerson">张稷 David Zhang</span>
+            <span class="brand-person" data-i18n="brandPerson">AXA 安盛投连量化投研</span>
             <span class="brand-sep" aria-hidden="true"></span>
-            <span class="brand-practice" data-i18n="brandPractice">AXA 安盛投连投研</span>
+            <span class="brand-practice" data-i18n="brandPractice">HK ILAS Hub</span>
             <span id="connPill" class="pill offline"><span class="dot"></span><span id="connText">载入中...</span></span>
           </div>
-          <div class="brand-sub" data-i18n="appSub">香港安盛投连险全量公开数据库直连 × Yahoo Finance 全球大盘 × CIO 五维量化筛选</div>
+          <div class="brand-sub" data-i18n="appSub">香港安盛投连险公开数据库直连 × Yahoo Finance 全球大盘 × 含息总回报与五维量化</div>
         </div>
       </div>
 
@@ -916,7 +955,7 @@
         <button id="btnRefresh" class="btn primary" onclick="refreshAllLive()">
           <span data-i18n="btnRefresh">↻ 刷新实时数据</span>
         </button>
-        <a id="btnBackHome" class="footer-site-btn" href="https://dvdz-bit.github.io" style="display:none;" data-i18n="btnBackHome">← David Zhang 主页</a>
+        <button id="btnInstallApp" class="footer-site-btn" type="button" onclick="handleInstallApp()" style="display:none; cursor:pointer;" data-i18n="btnInstallApp">📱 安装手机 App</button>
       </div>
     </div>
   </header>
@@ -1259,11 +1298,11 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
     <footer class="site-footer">
       <div class="footer-brand">
-        <img src="./logo.png" alt="DZ" width="26" height="26" style="flex-shrink:0; display:block;" />
-        <span data-i18n="footerCredit">张稷 David Zhang · 独立量化投研与香港投连险（ILAS）分析平台（非投资建议或保单招揽）</span>
+        <img src="./logo.png?v=202612191027" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
+        <span data-i18n="footerCredit">AXA HK ILAS Hub · 香港安盛投连险量化投研与含息数据平台（仅供研究与一般资讯参考，非投资建议或保单招揽）</span>
       </div>
       <div class="footer-links">
-        <a class="footer-site-btn" href="https://dvdz-bit.github.io" target="_blank" rel="noopener noreferrer" data-i18n="footerPersonalSite">🌐 访问 David Zhang 个人主页 ↗</a>
+        <button id="btnFooterInstall" type="button" class="footer-site-btn" onclick="handleInstallApp()" style="cursor:pointer;" data-i18n="btnInstallApp">📱 添加到手机主屏</button>
       </div>
     </footer>
   </main>
@@ -1351,10 +1390,30 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
     </div>
   </div>
 
+  <!-- Mobile App Install Guide Modal (iOS Safari / Android) -->
+  <div class="modal-backdrop" id="pwaModal" onclick="if(event.target===this) closePwaModal()">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="./apple-touch-icon.png?v=202612191027" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
+          <div>
+            <h2 style="font-size:17px; font-weight:800;" data-i18n="pwaModalTitle">添加到手机主屏幕（独立 App 模式）</h2>
+            <div style="font-size:12px; color:var(--text-3);" data-i18n="pwaModalSub">桌面直接显示专属 Logo，全屏秒开、数据自动同步</div>
+          </div>
+        </div>
+        <button class="btn sm" onclick="closePwaModal()">✕</button>
+      </div>
+      <div class="pwa-steps" id="pwaStepsBody"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn sm primary" onclick="closePwaModal()" data-i18n="btnGotIt">我知道了</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <!-- Optional offline snapshot fallback -->
-  <script src="./initial_data.js?v=202612152343"></script>
-  <script src="./app.js?v=202612152343"></script>
+  <script src="./initial_data.js?v=202612191027"></script>
+  <script src="./app.js?v=202612191027"></script>
 </body>
 </html>
