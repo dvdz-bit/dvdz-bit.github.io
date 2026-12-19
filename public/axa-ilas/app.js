@@ -12,6 +12,10 @@ const I18N = {
     btnInstallApp: "📱 安装手机 App",
     themeLight: "日间",
     themeDark: "夜间",
+    btnMobInfo: "ⓘ 简介",
+    mobTabMarket: "全球大盘",
+    mobTabFunds: "AXA 基金",
+    mobTabSources: "数据方法",
     goalSectionTitle: "第一步：先选您的投资目标（一键匹配精选方案）",
     goalSectionSub: "无需死记 200 只基金名字，点选最贴合您现阶段心态的目标，系统自动同步 Top 6 精选与参考搭配比例",
     btnToggleCio: "专业 CIO 五维权重参数 ▾",
@@ -233,6 +237,10 @@ const I18N = {
     btnInstallApp: "📱 安裝手機 App",
     themeLight: "日間",
     themeDark: "夜間",
+    btnMobInfo: "ⓘ 簡介",
+    mobTabMarket: "環球大市",
+    mobTabFunds: "AXA 基金",
+    mobTabSources: "數據方法",
     goalSectionTitle: "第一步：先選您的投資目標（一鍵匹配精選方案）",
     goalSectionSub: "無需死記 200 隻基金名字，點選最貼合您現階段心態的目標，系統自動同步 Top 6 精選與參考搭配比例",
     btnToggleCio: "專業 CIO 五維權重參數 ▾",
@@ -454,6 +462,10 @@ const I18N = {
     btnInstallApp: "📱 Install App",
     themeLight: "Light",
     themeDark: "Dark",
+    btnMobInfo: "ⓘ Info",
+    mobTabMarket: "Markets",
+    mobTabFunds: "AXA Funds",
+    mobTabSources: "Data",
     goalSectionTitle: "Step 1: Choose Your Investment Goal (Instant Guided Picks)",
     goalSectionSub: "No need to memorize 200 fund names — pick the goal that matches your mindset to unlock Top 6 picks & a plain-English recipe",
     btnToggleCio: "Pro CIO 5D Quant Weights ▾",
@@ -888,6 +900,8 @@ function setTheme(theme, isInit = false) {
   if (meta) meta.setAttribute("content", next === "light" ? "#ffffff" : "#060b16");
   document.getElementById("btnThemeLight")?.classList.toggle("active", next === "light");
   document.getElementById("btnThemeDark")?.classList.toggle("active", next === "dark");
+  const mobThemeBtn = document.getElementById("btnMobTheme");
+  if (mobThemeBtn) mobThemeBtn.textContent = next === "light" ? "🌙" : "☀️";
   if (!isInit) {
     renderMarket();
     renderFundsView();
@@ -903,6 +917,28 @@ function setTheme(theme, isInit = false) {
       const cached = state.marketHistories[cacheKey] || state.marketHistories[`${sym}:1y`] || state.marketHistories[sym];
       if (cached) renderMarketModalData(state.modalMarketItem, cached);
     }
+  }
+}
+
+function toggleThemeQuick() {
+  setTheme(state.theme === "light" ? "dark" : "light");
+}
+
+function cycleLangQuick() {
+  const order = ["sc", "tc", "en"];
+  const next = order[(order.indexOf(state.lang) + 1) % order.length];
+  setLang(next);
+}
+
+function toggleMobileHero() {
+  const hero = document.getElementById("heroSection");
+  if (!hero) return;
+  const open = hero.classList.toggle("mobile-open");
+  const btn = document.getElementById("btnMobHeroToggle");
+  if (btn) {
+    btn.textContent = open
+      ? pick({ sc: "收起 ▴", tc: "收起 ▴", en: "Hide ▴" })
+      : t("btnMobInfo");
   }
 }
 
@@ -981,8 +1017,8 @@ function updateConnPill() {
     text.textContent = hhmmss ? `${t("connLive")} · ${hhmmss}` : t("connLive");
   } else if (state.publicMode) {
     pill.className = "pill live";
-    text.textContent = isCloudLive
-      ? pick({ sc: `实时同步 · ${hhmmss}`, tc: `即時同步 · ${hhmmss}`, en: `Live Sync · ${hhmmss}` })
+    text.innerHTML = isCloudLive
+      ? `<span class="conn-prefix">${pick({ sc: "实时同步 · ", tc: "即時同步 · ", en: "Live · " })}</span>${hhmmss}`
       : `${t("connPublic")} · ${(state.generatedAt || "").slice(5, 10)}`;
   } else {
     pill.className = "pill offline";
@@ -1000,10 +1036,13 @@ const PLAN_META = {
 };
 
 function populatePlanSelect() {
-  const sel = document.getElementById("planSelect");
-  sel.innerHTML = "";
+  const selects = [document.getElementById("planSelect"), document.getElementById("planSelectMobile")].filter(Boolean);
   const loadedPlans = state.plans.filter(p => (state.plansFunds[p.plan_id] || []).length > 0);
   const legacyPlans = state.plans.filter(p => (state.plansFunds[p.plan_id] || []).length === 0);
+
+  const tier1 = loadedPlans.filter(p => ["RP6W", "RP3W"].includes(p.plan_id));
+  const tier2 = loadedPlans.filter(p => ["PU2W", "OR2W"].includes(p.plan_id));
+  const tier3 = loadedPlans.filter(p => !["RP6W", "RP3W", "PU2W", "OR2W"].includes(p.plan_id));
 
   const makeOpt = (p) => {
     const opt = document.createElement("option");
@@ -1016,28 +1055,39 @@ function populatePlanSelect() {
     return opt;
   };
 
-  if (loadedPlans.length) {
-    const grpMain = document.createElement("optgroup");
-    grpMain.label = pick({
-      sc: `⭐ 主力在售旗舰计划（${loadedPlans.length} 个 · 共用核心基金库）`,
-      tc: `⭐ 主力在售旗艦計劃（${loadedPlans.length} 個 · 共用核心基金庫）`,
-      en: `⭐ Flagship Plans (${loadedPlans.length} · Shared Core Fund Library)`
-    });
-    loadedPlans.forEach(p => grpMain.appendChild(makeOpt(p)));
-    sel.appendChild(grpMain);
-  }
-
-  // In public client mode, hide the 14 un-loaded legacy plans to prevent choice paralysis
-  if (!state.publicMode && legacyPlans.length) {
-    const grpOld = document.createElement("optgroup");
-    grpOld.label = pick({
-      sc: `🗂️ 历史 / 其他 AXA 计划（${legacyPlans.length} 个 · 本地按需直连）`,
-      tc: `🗂️ 歷史 / 其他 AXA 計劃（${legacyPlans.length} 個 · 本地按需直連）`,
-      en: `🗂️ Legacy / Other AXA Plans (${legacyPlans.length} · Local Live Pull)`
-    });
-    legacyPlans.forEach(p => grpOld.appendChild(makeOpt(p)));
-    sel.appendChild(grpOld);
-  }
+  selects.forEach(sel => {
+    sel.innerHTML = "";
+    const addGroup = (label, list) => {
+      if (!list.length) return;
+      const g = document.createElement("optgroup");
+      g.label = label;
+      list.forEach(p => g.appendChild(makeOpt(p)));
+      sel.appendChild(g);
+    };
+    addGroup(pick({
+      sc: "⭐ 新客旗舰首选（基金库一致 · 含 57 只月派息）",
+      tc: "⭐ 新客旗艦首選（基金庫一致 · 含 57 隻月派息）",
+      en: "⭐ Flagship Core (Identical 189+ Library · 57 Income Funds)"
+    }), tier1);
+    addGroup(pick({
+      sc: "📘 经典成长型中档池（141 只 · 仅 5 只派息）",
+      tc: "📘 經典成長型中檔池（141 隻 · 僅 5 隻派息）",
+      en: "📘 Classic Growth Pool (141 Active · 5 Income Funds)"
+    }), tier2);
+    addGroup(pick({
+      sc: "🗂️ 存量老保单保障池（63–84 只）",
+      tc: "🗂️ 存量老保單保障池（63–84 隻）",
+      en: "🗂️ Legacy InvestLife Pools (63–84 Funds)"
+    }), tier3);
+    if (!state.publicMode && legacyPlans.length) {
+      addGroup(pick({
+        sc: `🗂️ 其他历史 AXA 计划（${legacyPlans.length} 个 · 本地按需直连）`,
+        tc: `🗂️ 其他歷史 AXA 計劃（${legacyPlans.length} 個 · 本地按需直連）`,
+        en: `🗂️ Other Legacy AXA Plans (${legacyPlans.length} · Local Live Pull)`
+      }), legacyPlans);
+    }
+    sel.value = state.currentPlan;
+  });
 }
 
 function populateBenchSelect() {
@@ -1072,6 +1122,8 @@ function setLang(lang, isInit = false) {
   document.getElementById("btnLangSC").classList.toggle("active", lang === "sc");
   document.getElementById("btnLangTC").classList.toggle("active", lang === "tc");
   document.getElementById("btnLangEN").classList.toggle("active", lang === "en");
+  const mobLangBtn = document.getElementById("btnMobLang");
+  if (mobLangBtn) mobLangBtn.textContent = lang === "sc" ? "简" : lang === "tc" ? "繁" : "EN";
 
   applyI18n();
   updateConnPill();
@@ -1121,11 +1173,19 @@ function applyI18n() {
 
 function switchTab(tabId) {
   document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
+  document.querySelectorAll(".mob-tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
   document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === `tab-${tabId}`));
+  if (window.innerWidth <= 768) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 }
 
 async function onPlanChange(planId) {
   state.currentPlan = planId;
+  const s1 = document.getElementById("planSelect");
+  const s2 = document.getElementById("planSelectMobile");
+  if (s1 && s1.value !== planId) s1.value = planId;
+  if (s2 && s2.value !== planId) s2.value = planId;
   state.compareList = [];
   state.shelfBucket = "all";
   renderCompareDock();

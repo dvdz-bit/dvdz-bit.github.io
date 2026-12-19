@@ -6,12 +6,12 @@
   <title>AXA 安盛香港 · 投连险量化投研终端 (AXA HK ILAS Hub)</title>
   <meta name="theme-color" content="#060b16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="AXA ILAS" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="./manifest.webmanifest?v=202612191130" />
-  <link rel="icon" type="image/png" href="./favicon.png?v=202612191130" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612191130" />
+  <link rel="manifest" href="./manifest.webmanifest?v=202612191655" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=202612191655" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612191655" />
   <script>
     (function () {
       try {
@@ -429,8 +429,9 @@
       gap: 8px 14px;
       font-size: 12.5px;
     }
-    .verify-item { display: flex; justify-content: space-between; gap: 8px; color: var(--text-2); }
-    .verify-item strong { color: #86efac; }
+    .verify-item { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: var(--text-2); }
+    .verify-item span { white-space: nowrap; }
+    .verify-item strong { color: #86efac; white-space: nowrap; flex-shrink: 0; }
 
     /* Cards & Sections */
     .card {
@@ -965,23 +966,138 @@
     .text-down { color: var(--down); }
     .muted { color: var(--text-3); }
 
-    /* Native Mobile App / iPhone PWA Polish */
-    @media (max-width: 640px) {
-      .topbar-inner { padding: 11px 14px; gap: 10px; }
-      .brand-logo { width: 42px; height: 42px; }
-      .brand-title { font-size: 15px; gap: 6px; }
-      .brand-sub { font-size: 11px; }
-      .controls { width: 100%; gap: 8px; }
-      select.plan-select { flex: 1; max-width: none; font-size: 12.5px; padding: 7px 10px; }
-      .container { padding: 14px 14px calc(56px + env(safe-area-inset-bottom)); }
-      .hero { padding: 16px; border-radius: 14px; }
-      .hero h1 { font-size: 18px; }
-      .nav-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 10px; }
-      .nav-tabs::-webkit-scrollbar { display: none; }
-      .nav-tab { white-space: nowrap; flex-shrink: 0; padding: 8px 13px; font-size: 13px; }
-      .card { padding: 14px; border-radius: 12px; }
-      .modal { padding: 16px; max-height: 92vh; border-radius: 16px; }
+    /* Native Mobile App / iPhone PWA Design System (<= 768px) */
+    .mobile-quick-actions { display: none; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mob-icon-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-1);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    html[data-theme="light"] .mob-icon-btn {
+      background: #f1f5f9;
+      border-color: rgba(15, 23, 42, 0.10);
+      color: #0f172a;
+    }
+    .mobile-context-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mobile-context-bar select.plan-select {
+      flex: 1;
+      min-width: 0;
+      max-width: none;
+      font-size: 12.5px;
+      padding: 8px 10px;
+    }
+    .mobile-tabbar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(11, 18, 34, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    html[data-theme="light"] .mobile-tabbar {
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .mob-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px 2px;
+      border-radius: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mob-tab-btn .mob-tab-ico { font-size: 18px; line-height: 1.1; }
+    .mob-tab-btn.active { color: var(--axa-sky); background: rgba(37, 99, 235, 0.12); }
+    html[data-theme="light"] .mob-tab-btn.active { color: #00008f; background: rgba(0, 0, 143, 0.08); }
+
+    @media (max-width: 768px) {
+      /* Crisp solid opaque topbar on iOS (eliminates translucent status-bar blur haze) */
+      .topbar {
+        background: var(--bg-1) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        padding-top: calc(env(safe-area-inset-top) + 4px);
+      }
+      html[data-theme="light"] .topbar {
+        background: #ffffff !important;
+      }
+      .topbar-inner {
+        padding: 8px 12px;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+      .brand { gap: 9px; min-width: 0; flex: 1; }
+      .brand-logo { width: 34px; height: 34px; }
+      .brand-title { font-size: 14px; gap: 6px; flex-wrap: nowrap; overflow: hidden; }
+      .brand-person { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .brand-sep, .brand-practice, .brand-sub, .conn-prefix { display: none; }
+      #connPill { padding: 2px 7px; font-size: 10.5px; white-space: nowrap; flex-shrink: 0; }
+      .controls { display: none; }
+      .mobile-quick-actions { display: inline-flex; }
+      .mobile-context-bar { display: flex; }
+      .mobile-tabbar { display: grid; }
+      .nav-tabs { display: none; }
+
+      /* Collapse desktop Hero wall by default on mobile so interactive quotes & funds show immediately */
+      .hero { display: none; padding: 14px; border-radius: 13px; margin-bottom: 12px; }
+      .hero.mobile-open { display: grid; }
+      .hero h1 { font-size: 16.5px; }
+      .verify-grid { grid-template-columns: 1fr; gap: 6px; }
+
+      .container { padding: 10px 12px calc(86px + env(safe-area-inset-bottom)); }
+      .card { padding: 13px; border-radius: 12px; margin-bottom: 12px; }
+      .modal { padding: 15px; max-height: 92vh; border-radius: 16px; }
       .mini-stats.cols-5 { grid-template-columns: repeat(3, 1fr); }
+
+      /* Compact 2-column Bloomberg/Futu-style market tiles so 8+ indices fit on Screen 1 */
+      .market-toolbar { gap: 7px; margin-bottom: 10px; }
+      .market-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 9px; margin-bottom: 14px; }
+      .m-card { padding: 10px 11px; border-radius: 11px; }
+      .m-name { font-size: 12px; }
+      .m-sym { font-size: 9.5px; padding: 1px 5px; }
+      .m-price { font-size: 16.5px; }
+      .m-spark { width: 48px; height: 22px; }
+      .m-foot { font-size: 10.5px; }
+      .m-sub-pill { display: none; }
+
+      .guide-banner { padding: 10px 12px; font-size: 12px; margin-bottom: 12px; }
+      .goal-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px; }
+      .goal-card { padding: 10px 11px; }
+      .goal-head { font-size: 13px; }
+      .goal-desc { font-size: 11px; }
+
+      .compare-dock { bottom: calc(74px + env(safe-area-inset-bottom)); padding: 8px 10px; }
+      .toast { bottom: calc(76px + env(safe-area-inset-bottom)); right: 12px; left: 12px; text-align: center; }
     }
     .pwa-steps { display: grid; gap: 10px; margin: 14px 0; font-size: 13.5px; color: var(--text-2); }
     .pwa-step {
@@ -1684,7 +1800,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <a class="brand-logo" href="./" title="AXA HK ILAS Research Hub">
-          <img src="./logo.png?v=202612191130" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
+          <img src="./logo.png?v=202612191655" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
         </a>
         <div>
           <div class="brand-title">
@@ -1695,6 +1811,11 @@
           </div>
           <div class="brand-sub" data-i18n="appSub">香港安盛投连险公开数据库直连 × Yahoo Finance 全球大盘 × 含息总回报与五维量化</div>
         </div>
+      </div>
+
+      <div class="mobile-quick-actions">
+        <button id="btnMobTheme" class="mob-icon-btn" type="button" onclick="toggleThemeQuick()" aria-label="Toggle Theme">🌙</button>
+        <button id="btnMobLang" class="mob-icon-btn" type="button" onclick="cycleLangQuick()" aria-label="Switch Language">简</button>
       </div>
 
       <div class="controls">
@@ -1717,8 +1838,14 @@
   </header>
 
   <main class="container">
+    <!-- Mobile Slim Non-Sticky Context Strip (Plan Picker + Optional Info Toggle) -->
+    <div class="mobile-context-bar" id="mobileContextBar">
+      <select id="planSelectMobile" class="plan-select" onchange="onPlanChange(this.value)"></select>
+      <button type="button" class="btn sm" id="btnMobHeroToggle" onclick="toggleMobileHero()" style="flex-shrink:0;" data-i18n="btnMobInfo">ⓘ 简介</button>
+    </div>
+
     <!-- Hero Summary -->
-    <section class="hero">
+    <section class="hero" id="heroSection">
       <div>
         <h1 data-i18n="heroTitle">AXA 香港 20+ 投连险计划全量直连 × CIO 买方量化投研台</h1>
         <p data-i18n="heroDesc">
@@ -2110,7 +2237,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
     <footer class="site-footer">
       <div class="footer-brand">
-        <img src="./logo.png?v=202612191130" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
+        <img src="./logo.png?v=202612191655" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
         <span data-i18n="footerCredit">AXA HK ILAS Hub · 香港安盛投连险量化投研与含息数据平台（仅供研究与一般资讯参考，非投资建议或保单招揽）</span>
       </div>
       <div class="footer-links">
@@ -2239,7 +2366,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
     <div class="modal" style="max-width:500px;">
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:12px;">
-          <img src="./apple-touch-icon.png?v=202612191130" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
+          <img src="./apple-touch-icon.png?v=202612191655" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
           <div>
             <h2 style="font-size:17px; font-weight:800;" data-i18n="pwaModalTitle">添加到手机主屏幕（独立 App 模式）</h2>
             <div style="font-size:12px; color:var(--text-3);" data-i18n="pwaModalSub">桌面直接显示专属 Logo，全屏秒开、数据自动同步</div>
@@ -2269,13 +2396,29 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
     </div>
   </div>
 
+  <!-- Native Mobile Bottom Tab Bar (iOS HIG style, visible <= 768px) -->
+  <nav class="mobile-tabbar" id="mobileTabBar" aria-label="Mobile Navigation">
+    <button type="button" class="mob-tab-btn active" data-tab="market" onclick="switchTab('market')">
+      <span class="mob-tab-ico">🌍</span>
+      <span data-i18n="mobTabMarket">全球大盘</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-tab="funds" onclick="switchTab('funds')">
+      <span class="mob-tab-ico">📊</span>
+      <span data-i18n="mobTabFunds">AXA 基金</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-tab="sources" onclick="switchTab('sources')">
+      <span class="mob-tab-ico">⚙️</span>
+      <span data-i18n="mobTabSources">数据方法</span>
+    </button>
+  </nav>
+
   <!-- Sticky Compare Dock -->
   <div class="compare-dock" id="compareDock"></div>
 
   <div id="toast" class="toast"></div>
 
   <!-- Optional offline snapshot fallback -->
-  <script src="./initial_data.js?v=202612191130"></script>
-  <script src="./app.js?v=202612191130"></script>
+  <script src="./initial_data.js?v=202612191655"></script>
+  <script src="./app.js?v=202612191655"></script>
 </body>
 </html>
