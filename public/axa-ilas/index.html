@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AXA ILAS" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="./manifest.webmanifest?v=202612191045" />
-  <link rel="icon" type="image/png" href="./favicon.png?v=202612191045" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612191045" />
+  <link rel="manifest" href="./manifest.webmanifest?v=202612191105" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=202612191105" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612191105" />
   <script>
     (function () {
       try {
@@ -1320,6 +1320,363 @@
     html[data-theme="light"] #mChartHoverVal {
       color: #1d4ed8 !important;
     }
+
+    /* ==================== GUIDED CLIENT NAVIGATOR & FUND DECODER ==================== */
+    .guide-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      border-radius: 13px;
+      background: linear-gradient(120deg, rgba(37, 99, 235, 0.14), rgba(226, 194, 117, 0.08));
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+    .guide-banner strong { color: var(--text-1); }
+    html[data-theme="light"] .guide-banner {
+      background: linear-gradient(120deg, #eff6ff, #fffbeb);
+      border-color: rgba(0, 0, 143, 0.16);
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 1024px) { .goal-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .goal-grid { grid-template-columns: 1fr; } }
+    .goal-card {
+      text-align: left;
+      padding: 14px 15px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(6, 11, 22, 0.56);
+      color: var(--text-1);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .goal-card:hover {
+      border-color: var(--axa-sky);
+      transform: translateY(-2px);
+      background: rgba(17, 29, 53, 0.85);
+    }
+    .goal-card.active {
+      border-color: var(--axa-sky);
+      background: linear-gradient(150deg, rgba(0, 0, 143, 0.36), rgba(37, 99, 235, 0.22));
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.22);
+    }
+    .goal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+    .goal-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--text-2);
+    }
+    .goal-card.active .goal-tag {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+    .goal-desc {
+      font-size: 12px;
+      color: var(--text-3);
+      line-height: 1.48;
+    }
+    .goal-card.active .goal-desc { color: var(--text-2); }
+    html[data-theme="light"] .goal-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .goal-card:hover {
+      background: #f8fbff;
+      border-color: #1d4ed8;
+    }
+    html[data-theme="light"] .goal-card.active {
+      background: linear-gradient(150deg, #eff6ff, #f8fbff);
+      border: 1.5px solid #00008f;
+      box-shadow: 0 8px 22px rgba(0, 0, 143, 0.11);
+    }
+    html[data-theme="light"] .goal-tag {
+      background: #f1f5f9;
+      color: #475569;
+    }
+    html[data-theme="light"] .goal-card.active .goal-tag {
+      background: #00008f;
+      color: #ffffff;
+    }
+
+    .goal-recipe-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(6, 11, 22, 0.50);
+      border: 1px dashed rgba(96, 165, 250, 0.30);
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    html[data-theme="light"] .goal-recipe-bar {
+      background: #f8fafc;
+      border-color: rgba(0, 0, 143, 0.22);
+    }
+    .cio-drawer-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 5-Bucket Shelf Map */
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 1100px) { .shelf-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .shelf-grid { grid-template-columns: repeat(2, 1fr); } }
+    .shelf-card {
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(6, 11, 22, 0.52);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .shelf-card:hover { border-color: var(--axa-sky); transform: translateY(-1px); }
+    .shelf-card.active {
+      border-color: var(--axa-sky);
+      background: rgba(37, 99, 235, 0.18);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.18);
+    }
+    .shelf-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+    .shelf-cnt {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--blue-text);
+    }
+    .shelf-desc {
+      font-size: 11.5px;
+      color: var(--text-3);
+      line-height: 1.42;
+    }
+    html[data-theme="light"] .shelf-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    html[data-theme="light"] .shelf-card.active {
+      background: #eff6ff;
+      border-color: #00008f;
+      box-shadow: 0 4px 14px rgba(0, 0, 143, 0.10);
+    }
+    html[data-theme="light"] .shelf-cnt {
+      background: rgba(0, 0, 143, 0.08);
+      color: #00008f;
+    }
+
+    /* Risk Thermometer Pills (R1 - R5) */
+    .risk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .risk-r1 { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.30); }
+    .risk-r2 { background: rgba(20, 184, 166, 0.14); color: #5eead4; border-color: rgba(20, 184, 166, 0.30); }
+    .risk-r3 { background: rgba(96, 165, 250, 0.15); color: #93c5fd; border-color: rgba(96, 165, 250, 0.30); }
+    .risk-r4 { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.34); }
+    .risk-r5 { background: rgba(244, 63, 94, 0.15); color: #fda4af; border-color: rgba(244, 63, 94, 0.34); }
+    html[data-theme="light"] .risk-r1 { background: #ecfdf5; color: #15803d; border-color: rgba(21, 128, 61, 0.25); }
+    html[data-theme="light"] .risk-r2 { background: #f0fdfa; color: #0f766e; border-color: rgba(15, 118, 110, 0.25); }
+    html[data-theme="light"] .risk-r3 { background: #eff6ff; color: #1d4ed8; border-color: rgba(29, 78, 216, 0.24); }
+    html[data-theme="light"] .risk-r4 { background: #fffbeb; color: #b45309; border-color: rgba(180, 83, 9, 0.28); }
+    html[data-theme="light"] .risk-r5 { background: #fff1f2; color: #be123c; border-color: rgba(190, 18, 60, 0.26); }
+
+    .pick-oneliner {
+      font-size: 12px;
+      color: var(--text-2);
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 2.5px solid var(--axa-sky);
+      padding: 6px 9px;
+      border-radius: 0 7px 7px 0;
+      line-height: 1.48;
+      margin-top: 8px;
+    }
+    html[data-theme="light"] .pick-oneliner {
+      background: #f8fafc;
+      border-left-color: #00008f;
+      color: #334155;
+    }
+    .tbl-oneliner {
+      font-size: 11px;
+      color: var(--text-3);
+      margin-top: 3px;
+      line-height: 1.4;
+      max-width: 390px;
+    }
+    .btn-cmp.selected {
+      background: rgba(245, 158, 11, 0.20) !important;
+      border-color: rgba(245, 158, 11, 0.55) !important;
+      color: var(--gold-text) !important;
+    }
+
+    /* Modal 1-Minute Plain-English Decoder + Peer Switcher */
+    .modal-decoder {
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(96, 165, 250, 0.24);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+    html[data-theme="light"] .modal-decoder {
+      background: #f8fbff;
+      border-color: rgba(0, 0, 143, 0.16);
+    }
+    .decoder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px 14px;
+      margin-top: 8px;
+      font-size: 12.5px;
+    }
+    @media (max-width: 640px) { .decoder-grid { grid-template-columns: 1fr; } }
+    .decoder-cell {
+      background: rgba(6, 11, 22, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    html[data-theme="light"] .decoder-cell { background: #ffffff; }
+    .decoder-k { font-size: 11px; font-weight: 700; color: var(--text-3); margin-bottom: 2px; }
+    .decoder-v { color: var(--text-1); line-height: 1.45; }
+    .peer-strip {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+    }
+    .peer-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-2);
+      color: var(--text-1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .peer-chip:hover { border-color: var(--axa-sky); color: var(--blue-text); }
+    html[data-theme="light"] .peer-chip { background: #ffffff; }
+
+    /* Sticky 3-Fund Compare Dock & Modal */
+    .compare-dock {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 65;
+      background: rgba(13, 22, 41, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 24px);
+    }
+    .compare-dock.show { display: flex; }
+    html[data-theme="light"] .compare-dock {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(0, 0, 143, 0.24);
+      box-shadow: 0 14px 38px rgba(15, 23, 42, 0.18);
+    }
+    .cmp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+    .cmp-pill button {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .cmp-table th, .cmp-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .cmp-table th { width: 130px; color: var(--text-3); font-weight: 700; background: var(--bg-inset); position: static; text-transform: none; }
+    .blend-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    html[data-theme="light"] .blend-box {
+      background: #ecfdf5;
+      border-color: rgba(21, 128, 61, 0.25);
+    }
   </style>
 </head>
 <body>
@@ -1327,7 +1684,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <a class="brand-logo" href="./" title="AXA HK ILAS Research Hub">
-          <img src="./logo.png?v=202612191045" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
+          <img src="./logo.png?v=202612191105" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
         </a>
         <div>
           <div class="brand-title">
@@ -1435,62 +1792,115 @@
       </div>
     </section>
 
-    <!-- TAB 2: AXA Funds + 5D CIO Scoring -->
+    <!-- TAB 2: AXA Funds + Guided Client Navigator + 5D CIO Scoring -->
     <section id="tab-funds" class="tab-pane">
-      <!-- 5D Weight Controls -->
+      <!-- 30-Second Plain-English De-Mystifier Banner -->
+      <div class="guide-banner">
+        <div id="guideBannerText">
+          💡 <strong>30 秒看懂安盛基金库（消除选择困难）</strong>：为什么安盛有 20 个计划、上千个代码？其实各计划<strong>共用同一套约 200 只全球一线底层基金</strong>（联博、贝莱德、富达、施罗德、富兰克林等），只是保单外壳不同。下面先按<strong>四大投资目标</strong>或<strong>五大资产篮子</strong>筛选，再点击任意基金查看白话解读，并保留完整官方代码与名称方便核对下单。
+        </div>
+      </div>
+
+      <!-- Step 1: 4 Client-Facing Goal Cards + Collapsible CIO 5D Model -->
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">🧠 <span data-i18n="cioTitle">CIO 买方投研五维量化打分模型（满分 100 分）</span></div>
-            <div class="card-sub" data-i18n="cioSub">拖动下方权重滑块或切换场景，实时重算当前 AXA 计划全量基金评分与 Top 6 核心精选</div>
+            <div class="card-title">🧭 <span data-i18n="goalSectionTitle">第一步：先选您的投资目标（一键匹配精选方案）</span></div>
+            <div class="card-sub" data-i18n="goalSectionSub">无需死记 200 只基金名字，点选最贴合您现阶段心态的目标，系统自动同步 Top 6 精选与参考搭配比例</div>
           </div>
-          <div class="preset-row" style="margin-bottom:0;">
-            <button class="preset-btn active" id="preBalanced" onclick="applyPreset('balanced')" data-i18n="preBalanced">⚖️ 攻守均衡</button>
-            <button class="preset-btn" id="preDefense" onclick="applyPreset('defense')" data-i18n="preDefense">🛡️ 动荡防守（重抗跌/派息）</button>
-            <button class="preset-btn" id="preGrowth" onclick="applyPreset('growth')" data-i18n="preGrowth">🚀 趋势进攻（重动量/弹性）</button>
-          </div>
+          <button type="button" class="btn sm" id="btnToggleCio" onclick="toggleCioDrawer()">
+            🎛️ <span data-i18n="btnToggleCio">专业 CIO 五维权重参数 ▾</span>
+          </button>
         </div>
 
-        <div class="sliders-grid">
-          <div class="slider-card">
-            <div class="slider-head">
-              <span class="slider-label" data-i18n="wMacro">① 宏观顺风</span>
-              <span class="slider-val mono" id="valMacro">22%</span>
+        <div class="goal-grid" id="goalGrid">
+          <button type="button" class="goal-card" id="goalIncome" onclick="selectClientGoal('income')">
+            <div class="goal-head">
+              <span data-i18n="goalIncomeTitle">💰 稳健收息</span>
+              <span class="goal-tag" data-i18n="goalIncomeTag">月月现金流</span>
             </div>
-            <input type="range" id="slMacro" min="0" max="50" value="22" oninput="onWeightChange()" />
-            <div class="slider-desc" data-i18n="wMacroDesc">近 30D/6M/1Y 真实动量与当前宏观赛道顺风契合度</div>
+            <div class="goal-desc" data-i18n="goalIncomeDesc">主打年化 5%~11% 官方派息基金，用分红平抑净值波动，适合追求现金流、不想天天盯盘的客户</div>
+          </button>
+          <button type="button" class="goal-card active" id="goalBalanced" onclick="selectClientGoal('balanced')">
+            <div class="goal-head">
+              <span data-i18n="goalBalancedTitle">⚖️ 攻守平衡</span>
+              <span class="goal-tag" data-i18n="goalBalancedTag">核心主力推荐</span>
+            </div>
+            <div class="goal-desc" data-i18n="goalBalancedDesc">股债跨赛道均衡配置，兼顾长期复利与下行抗跌，适合作为投连险长期核心底仓</div>
+          </button>
+          <button type="button" class="goal-card" id="goalGrowth" onclick="selectClientGoal('growth')">
+            <div class="goal-head">
+              <span data-i18n="goalGrowthTitle">🚀 趋势成长</span>
+              <span class="goal-tag" data-i18n="goalGrowthTag">高弹资本增值</span>
+            </div>
+            <div class="goal-desc" data-i18n="goalGrowthDesc">重点捕捉美股、科技、能源与高动量成长机会，适合能承受 15%+ 波动的进取型客户</div>
+          </button>
+          <button type="button" class="goal-card" id="goalShield" onclick="selectClientGoal('shield')">
+            <div class="goal-head">
+              <span data-i18n="goalShieldTitle">🛡️ 避险停泊</span>
+              <span class="goal-tag" data-i18n="goalShieldTag">低波避风港</span>
+            </div>
+            <div class="goal-desc" data-i18n="goalShieldDesc">优先锁定货币基金、短债与极低回撤防线，适合市场动荡期暂避风头或保守稳健资金</div>
+          </button>
+        </div>
+
+        <div class="goal-recipe-bar" id="goalRecipeBar"></div>
+
+        <!-- Collapsible Institutional 5D CIO Quant Sliders -->
+        <div class="cio-drawer-body" id="cioDrawerBody" style="display:none;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div>
+              <div class="card-title" style="font-size:14.5px;">🧠 <span data-i18n="cioTitle">CIO 买方投研五维量化打分模型（满分 100 分）</span></div>
+              <div class="card-sub" data-i18n="cioSub">拖动下方权重滑块或切换场景，实时重算当前 AXA 计划全量基金评分与 Top 6 核心精选</div>
+            </div>
+            <div class="preset-row" style="margin-bottom:0;">
+              <button class="preset-btn active" id="preBalanced" onclick="applyPreset('balanced')" data-i18n="preBalanced">⚖️ 攻守均衡</button>
+              <button class="preset-btn" id="preDefense" onclick="applyPreset('defense')" data-i18n="preDefense">🛡️ 动荡防守（重抗跌/派息）</button>
+              <button class="preset-btn" id="preGrowth" onclick="applyPreset('growth')" data-i18n="preGrowth">🚀 趋势进攻（重动量/弹性）</button>
+            </div>
           </div>
-          <div class="slider-card">
-            <div class="slider-head">
-              <span class="slider-label" data-i18n="wSharpe">② 夏普收益效率</span>
-              <span class="slider-val mono" id="valSharpe">22%</span>
+
+          <div class="sliders-grid">
+            <div class="slider-card">
+              <div class="slider-head">
+                <span class="slider-label" data-i18n="wMacro">① 宏观顺风</span>
+                <span class="slider-val mono" id="valMacro">22%</span>
+              </div>
+              <input type="range" id="slMacro" min="0" max="50" value="22" oninput="onWeightChange()" />
+              <div class="slider-desc" data-i18n="wMacroDesc">近 30D/6M/1Y 真实动量与当前宏观赛道顺风契合度</div>
             </div>
-            <input type="range" id="slSharpe" min="0" max="50" value="22" oninput="onWeightChange()" />
-            <div class="slider-desc" data-i18n="wSharpeDesc">单位波动率带来的超额回报（相对无风险利率真算）</div>
-          </div>
-          <div class="slider-card">
-            <div class="slider-head">
-              <span class="slider-label" data-i18n="wMoat">③ 资管与赛道护城河</span>
-              <span class="slider-val mono" id="valMoat">18%</span>
+            <div class="slider-card">
+              <div class="slider-head">
+                <span class="slider-label" data-i18n="wSharpe">② 夏普收益效率</span>
+                <span class="slider-val mono" id="valSharpe">22%</span>
+              </div>
+              <input type="range" id="slSharpe" min="0" max="50" value="22" oninput="onWeightChange()" />
+              <div class="slider-desc" data-i18n="wSharpeDesc">单位波动率带来的超额回报（相对无风险利率真算）</div>
             </div>
-            <input type="range" id="slMoat" min="0" max="50" value="18" oninput="onWeightChange()" />
-            <div class="slider-desc" data-i18n="wMoatDesc">国际一线基金公司品牌、净值稳定性与运作延续性</div>
-          </div>
-          <div class="slider-card">
-            <div class="slider-head">
-              <span class="slider-label" data-i18n="wDefense">④ 下行抗跌与派息</span>
-              <span class="slider-val mono" id="valDefense">24%</span>
+            <div class="slider-card">
+              <div class="slider-head">
+                <span class="slider-label" data-i18n="wMoat">③ 资管与赛道护城河</span>
+                <span class="slider-val mono" id="valMoat">18%</span>
+              </div>
+              <input type="range" id="slMoat" min="0" max="50" value="18" oninput="onWeightChange()" />
+              <div class="slider-desc" data-i18n="wMoatDesc">国际一线基金公司品牌、净值稳定性与运作延续性</div>
             </div>
-            <input type="range" id="slDefense" min="0" max="50" value="24" oninput="onWeightChange()" />
-            <div class="slider-desc" data-i18n="wDefenseDesc">最大回撤（MDD）控制能力与派息份额现金流保护</div>
-          </div>
-          <div class="slider-card">
-            <div class="slider-head">
-              <span class="slider-label" data-i18n="wDiversify">⑤ 跨象限分散度</span>
-              <span class="slider-val mono" id="valDiversify">14%</span>
+            <div class="slider-card">
+              <div class="slider-head">
+                <span class="slider-label" data-i18n="wDefense">④ 下行抗跌与派息</span>
+                <span class="slider-val mono" id="valDefense">24%</span>
+              </div>
+              <input type="range" id="slDefense" min="0" max="50" value="24" oninput="onWeightChange()" />
+              <div class="slider-desc" data-i18n="wDefenseDesc">最大回撤（MDD）控制能力与派息份额现金流保护</div>
             </div>
-            <input type="range" id="slDiversify" min="0" max="50" value="14" oninput="onWeightChange()" />
-            <div class="slider-desc" data-i18n="wDiversifyDesc">股债/多资产低相关性，避免单一赛道追高套牢</div>
+            <div class="slider-card">
+              <div class="slider-head">
+                <span class="slider-label" data-i18n="wDiversify">⑤ 跨象限分散度</span>
+                <span class="slider-val mono" id="valDiversify">14%</span>
+              </div>
+              <input type="range" id="slDiversify" min="0" max="50" value="14" oninput="onWeightChange()" />
+              <div class="slider-desc" data-i18n="wDiversifyDesc">股债/多资产低相关性，避免单一赛道追高套牢</div>
+            </div>
           </div>
         </div>
       </div>
@@ -1552,14 +1962,17 @@
         </div>
       </div>
 
-      <!-- Full Fund Explorer -->
+      <!-- Full Fund Explorer with 5-Bucket Visual Shelf Map -->
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">🔎 <span id="explorerTitle">AXA 官网全量基金检索库</span></div>
+            <div class="card-title">🗂️ <span id="explorerTitle">第二步：按 5 大易懂资产篮子逛全量基金库</span></div>
             <div class="card-sub" id="explorerMeta">--</div>
           </div>
+          <button type="button" class="btn sm" id="btnResetShelf" onclick="setShelfBucket('all')" style="display:none;" data-i18n="btnShowAllBuckets">查看全部篮子</button>
         </div>
+
+        <div class="shelf-grid" id="shelfGrid"></div>
 
         <div class="filter-bar">
           <input id="searchInput" class="search-input" type="text" placeholder="搜索基金代码 / 中英文名 / 基金公司（如 聯博、貝萊德、PIMCO、科技、派息、HKD）..." oninput="renderFundTable()" />
@@ -1697,7 +2110,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
     <footer class="site-footer">
       <div class="footer-brand">
-        <img src="./logo.png?v=202612191045" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
+        <img src="./logo.png?v=202612191105" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
         <span data-i18n="footerCredit">AXA HK ILAS Hub · 香港安盛投连险量化投研与含息数据平台（仅供研究与一般资讯参考，非投资建议或保单招揽）</span>
       </div>
       <div class="footer-links">
@@ -1715,12 +2128,16 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
           <h2 id="modalTitle" style="font-size:19px; font-weight:800;">--</h2>
           <div id="modalSub" style="font-size:12.5px; color:var(--text-3); margin-top:2px;">--</div>
         </div>
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn sm btn-cmp" id="btnModalCompare" onclick="toggleCompareFund(state.modalFund?.fund_id)">⚖️ <span data-i18n="btnAddCompare">加入对比</span></button>
           <button class="btn sm" id="btnPull1Y" onclick="pullModalHistory(1)" data-i18n="btnPull1Y">1Y 真算</button>
           <button class="btn sm" id="btnPull2Y" onclick="pullModalHistory(2)" data-i18n="btnPull2Y">2Y 真算</button>
           <button class="btn sm" onclick="closeModal()">✕</button>
         </div>
       </div>
+
+      <!-- 1-Minute Plain-English Fund Decoder + Peer Switcher -->
+      <div class="modal-decoder" id="modalDecoderBox"></div>
 
       <div class="kpi-grid" id="modalKpis"></div>
 
@@ -1794,7 +2211,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
     <div class="modal" style="max-width:500px;">
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:12px;">
-          <img src="./apple-touch-icon.png?v=202612191045" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
+          <img src="./apple-touch-icon.png?v=202612191105" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
           <div>
             <h2 style="font-size:17px; font-weight:800;" data-i18n="pwaModalTitle">添加到手机主屏幕（独立 App 模式）</h2>
             <div style="font-size:12px; color:var(--text-3);" data-i18n="pwaModalSub">桌面直接显示专属 Logo，全屏秒开、数据自动同步</div>
@@ -1809,10 +2226,28 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
     </div>
   </div>
 
+  <!-- Side-by-Side 3-Fund Comparison Modal -->
+  <div class="modal-backdrop" id="compareModal" onclick="if(event.target===this) closeCompareModal()">
+    <div class="modal" style="max-width:960px;">
+      <div class="modal-header">
+        <div>
+          <h2 style="font-size:18px; font-weight:800;" data-i18n="cmpModalTitle">⚖️ 基金横向 PK 对比（白话定位 × 风险 × 含息收益）</h2>
+          <div style="font-size:12.5px; color:var(--text-3); margin-top:2px;" data-i18n="cmpModalSub">一眼看清不同基金之间的互补关系，保留官方全称与代码方便实际配置核对</div>
+        </div>
+        <button class="btn sm" onclick="closeCompareModal()">✕</button>
+      </div>
+      <div class="table-wrap" id="compareModalBody"></div>
+      <div class="blend-box" id="compareBlendBox" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Compare Dock -->
+  <div class="compare-dock" id="compareDock"></div>
+
   <div id="toast" class="toast"></div>
 
   <!-- Optional offline snapshot fallback -->
-  <script src="./initial_data.js?v=202612191045"></script>
-  <script src="./app.js?v=202612191045"></script>
+  <script src="./initial_data.js?v=202612191105"></script>
+  <script src="./app.js?v=202612191105"></script>
 </body>
 </html>

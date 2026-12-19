@@ -12,6 +12,26 @@ const I18N = {
     btnInstallApp: "📱 安装手机 App",
     themeLight: "日间",
     themeDark: "夜间",
+    goalSectionTitle: "第一步：先选您的投资目标（一键匹配精选方案）",
+    goalSectionSub: "无需死记 200 只基金名字，点选最贴合您现阶段心态的目标，系统自动同步 Top 6 精选与参考搭配比例",
+    btnToggleCio: "专业 CIO 五维权重参数 ▾",
+    goalIncomeTitle: "💰 稳健收息",
+    goalIncomeTag: "月月现金流",
+    goalIncomeDesc: "主打年化 5%~11% 官方派息基金，用分红平抑净值波动，适合追求现金流、不想天天盯盘的客户",
+    goalBalancedTitle: "⚖️ 攻守平衡",
+    goalBalancedTag: "核心主力推荐",
+    goalBalancedDesc: "股债跨赛道均衡配置，兼顾长期复利与下行抗跌，适合作为投连险长期核心底仓",
+    goalGrowthTitle: "🚀 趋势成长",
+    goalGrowthTag: "高弹资本增值",
+    goalGrowthDesc: "重点捕捉美股、科技、能源与高动量成长机会，适合能承受 15%+ 波动的进取型客户",
+    goalShieldTitle: "🛡️ 避险停泊",
+    goalShieldTag: "低波避风港",
+    goalShieldDesc: "优先锁定货币基金、短债与极低回撤防线，适合市场动荡期暂避风头或保守稳健资金",
+    btnShowAllBuckets: "查看全部篮子",
+    btnAddCompare: "对比",
+    btnAddedCompare: "已选对比",
+    cmpModalTitle: "⚖️ 基金横向 PK 对比（白话定位 × 风险 × 含息收益）",
+    cmpModalSub: "一眼看清不同基金之间的互补关系，保留官方全称与代码方便实际配置核对",
     pwaModalTitle: "添加到手机主屏幕（独立 App 模式）",
     pwaModalSub: "桌面直接显示专属 Logo，点击全屏秒开、自动同步最新数据",
     btnGotIt: "我知道了",
@@ -206,6 +226,26 @@ const I18N = {
     btnInstallApp: "📱 安裝手機 App",
     themeLight: "日間",
     themeDark: "夜間",
+    goalSectionTitle: "第一步：先選您的投資目標（一鍵匹配精選方案）",
+    goalSectionSub: "無需死記 200 隻基金名字，點選最貼合您現階段心態的目標，系統自動同步 Top 6 精選與參考搭配比例",
+    btnToggleCio: "專業 CIO 五維權重參數 ▾",
+    goalIncomeTitle: "💰 穩健收息",
+    goalIncomeTag: "月月現金流",
+    goalIncomeDesc: "主打年化 5%~11% 官方派息基金，用分紅平抑淨值波動，適合追求現金流、不想天天盯盤的客戶",
+    goalBalancedTitle: "⚖️ 攻守平衡",
+    goalBalancedTag: "核心主力推薦",
+    goalBalancedDesc: "股債跨賽道均衡配置，兼顧長期複利與下行抗跌，適合作為投連險長期核心底倉",
+    goalGrowthTitle: "🚀 趨勢成長",
+    goalGrowthTag: "高彈資本增值",
+    goalGrowthDesc: "重點捕捉美股、科技、能源與高動量成長機會，適合能承受 15%+ 波動的進取型客戶",
+    goalShieldTitle: "🛡️ 避險停泊",
+    goalShieldTag: "低波避風港",
+    goalShieldDesc: "優先鎖定貨幣基金、短債與極低回撤防線，適合市場動盪期暫避風頭或保守穩健資金",
+    btnShowAllBuckets: "查看全部籃子",
+    btnAddCompare: "對比",
+    btnAddedCompare: "已選對比",
+    cmpModalTitle: "⚖️ 基金橫向 PK 對比（白話定位 × 風險 × 含息回報）",
+    cmpModalSub: "一眼看清不同基金之間的互補關係，保留官方全稱與代號方便實際配置核對",
     pwaModalTitle: "加入到手機主畫面（獨立 App 模式）",
     pwaModalSub: "桌面直接顯示專屬 Logo，點擊全螢幕秒開、自動同步最新數據",
     btnGotIt: "我知道了",
@@ -400,6 +440,26 @@ const I18N = {
     btnInstallApp: "📱 Install App",
     themeLight: "Light",
     themeDark: "Dark",
+    goalSectionTitle: "Step 1: Choose Your Investment Goal (Instant Guided Picks)",
+    goalSectionSub: "No need to memorize 200 fund names — pick the goal that matches your mindset to unlock Top 6 picks & a plain-English recipe",
+    btnToggleCio: "Pro CIO 5D Quant Weights ▾",
+    goalIncomeTitle: "💰 Steady Income",
+    goalIncomeTag: "Cashflow Focus",
+    goalIncomeDesc: "Highlights 5%–11% trailing official dividend options where regular payouts cushion price swings",
+    goalBalancedTitle: "⚖️ Core Balanced",
+    goalBalancedTag: "Most Popular",
+    goalBalancedDesc: "Cross-sector equity & bond balance targeting high Sharpe efficiency for long-term core holdings",
+    goalGrowthTitle: "🚀 High Growth",
+    goalGrowthTag: "Capital Upside",
+    goalGrowthDesc: "Focuses on US core, tech, energy & high-momentum growth sleeves for investors comfortable with 15%+ volatility",
+    goalShieldTitle: "🛡️ Safe Harbor",
+    goalShieldTag: "Low-Vol Shield",
+    goalShieldDesc: "Prioritizes money market, short-duration bonds & ultra-low drawdown sleeves during turbulent markets",
+    btnShowAllBuckets: "Show All Baskets",
+    btnAddCompare: "Compare",
+    btnAddedCompare: "Comparing",
+    cmpModalTitle: "⚖️ Side-by-Side Fund Comparison (Plain-English Role × Risk × Total Return)",
+    cmpModalSub: "Compare up to 3 funds side by side with official AXA codes & full names preserved for policy allocation",
     pwaModalTitle: "Add to Home Screen (Full-Screen App)",
     pwaModalSub: "Launches straight into this dashboard with your custom icon and automatic data sync",
     btnGotIt: "Got it",
@@ -632,6 +692,10 @@ const state = {
   liveServer: false,
   publicMode: false,
   currentPlan: "RP6W",
+  clientGoal: "balanced",
+  shelfBucket: "all",
+  cioDrawerOpen: false,
+  compareList: [],
   sectorFilter: "all",
   divVizFilter: "all",
   marketGroup: "all",
@@ -892,18 +956,54 @@ function updateConnPill() {
   }
 }
 
+const PLAN_META = {
+  RP6W: { sc: "主力全能期缴", tc: "主力全能期繳", en: "Flagship Regular" },
+  RP3W: { sc: "整付大额旗舰", tc: "整付大額旗艦", en: "Lump-Sum Flagship" },
+  PU2W: { sc: "经典灵活配置", tc: "經典靈活配置", en: "Flexible Core" },
+  OR2W: { sc: "稳健均衡配置", tc: "穩健均衡配置", en: "Balanced Core" },
+  APES: { sc: "精简优选池", tc: "精簡優選池", en: "Curated Select" },
+  APEX: { sc: "精简精选池", tc: "精簡精選池", en: "Curated Core" }
+};
+
 function populatePlanSelect() {
   const sel = document.getElementById("planSelect");
   sel.innerHTML = "";
-  state.plans.forEach(p => {
+  const loadedPlans = state.plans.filter(p => (state.plansFunds[p.plan_id] || []).length > 0);
+  const legacyPlans = state.plans.filter(p => (state.plansFunds[p.plan_id] || []).length === 0);
+
+  const makeOpt = (p) => {
     const opt = document.createElement("option");
     opt.value = p.plan_id;
     const cnt = state.plansFunds[p.plan_id] ? state.plansFunds[p.plan_id].length : (p.fund_count || "");
+    const tag = PLAN_META[p.plan_id] ? ` · ${pick(PLAN_META[p.plan_id])}` : "";
     const cntStr = cnt ? ` (${cnt}${state.lang === "en" ? " " : ""}${t("unitFund")})` : "";
-    opt.textContent = `${getPlanName(p)} · ${p.plan_id}${cntStr}`;
+    opt.textContent = `${getPlanName(p)} · ${p.plan_id}${tag}${cntStr}`;
     if (p.plan_id === state.currentPlan) opt.selected = true;
-    sel.appendChild(opt);
-  });
+    return opt;
+  };
+
+  if (loadedPlans.length) {
+    const grpMain = document.createElement("optgroup");
+    grpMain.label = pick({
+      sc: `⭐ 主力在售旗舰计划（${loadedPlans.length} 个 · 共用核心基金库）`,
+      tc: `⭐ 主力在售旗艦計劃（${loadedPlans.length} 個 · 共用核心基金庫）`,
+      en: `⭐ Flagship Plans (${loadedPlans.length} · Shared Core Fund Library)`
+    });
+    loadedPlans.forEach(p => grpMain.appendChild(makeOpt(p)));
+    sel.appendChild(grpMain);
+  }
+
+  // In public client mode, hide the 14 un-loaded legacy plans to prevent choice paralysis
+  if (!state.publicMode && legacyPlans.length) {
+    const grpOld = document.createElement("optgroup");
+    grpOld.label = pick({
+      sc: `🗂️ 历史 / 其他 AXA 计划（${legacyPlans.length} 个 · 本地按需直连）`,
+      tc: `🗂️ 歷史 / 其他 AXA 計劃（${legacyPlans.length} 個 · 本地按需直連）`,
+      en: `🗂️ Legacy / Other AXA Plans (${legacyPlans.length} · Local Live Pull)`
+    });
+    legacyPlans.forEach(p => grpOld.appendChild(makeOpt(p)));
+    sel.appendChild(grpOld);
+  }
 }
 
 function populateBenchSelect() {
@@ -972,7 +1072,17 @@ function applyI18n() {
   if (searchEl) searchEl.placeholder = t("searchPlaceholder");
   const srcTabLbl = document.getElementById("tabSourcesLabel");
   if (srcTabLbl && state.publicMode) srcTabLbl.textContent = t("tabSourcesPublic");
+  const guideEl = document.getElementById("guideBannerText");
+  if (guideEl) {
+    const planCnt = (state.plansFunds[state.currentPlan] || []).length || 200;
+    guideEl.innerHTML = pick({
+      sc: `💡 <strong>30 秒看懂安盛基金库（消除选择困难）</strong>：为什么安盛有 20 个计划、上千个代码？其实各计划<strong>共用同一套约 ${planCnt} 只全球一线底层基金</strong>（联博、贝莱德、富达、施罗德、富兰克林等），只是保单外壳不同。先按下方<strong>四大目标</strong>或<strong>五大资产篮子</strong>筛选，点击任意基金即可看白话解读，并保留完整官方名称与代码方便核对下单。`,
+      tc: `💡 <strong>30 秒看懂安盛基金庫（消除選擇困難）</strong>：點解安盛有 20 個計劃、上千個代號？其實各計劃<strong>共用同一套約 ${planCnt} 隻環球一線底層基金</strong>（聯博、貝萊德、富達、施羅德、富蘭克林等），只是保單外殼不同。先按下方<strong>四大目標</strong>或<strong>五大資產籃子</strong>篩選，點擊任意基金即可看白話解讀，並保留完整官方名稱與代號方便核對下單。`,
+      en: `💡 <strong>Understand AXA's Fund Library in 30 Seconds</strong>: Why do 20 AXA plans look like 1,000+ funds? All plans <strong>share the same ~${planCnt} core institutional underlying funds</strong> (AB, BlackRock, Fidelity, Schroders, Franklin Templeton, etc.) inside different policy wrappers. Start with the <strong>4 Goals</strong> or <strong>5 Asset Baskets</strong> below — every fund includes a plain-English role guide while preserving its exact official code & name.`
+    });
+  }
   document.getElementById("complianceBox").textContent = t("compliance");
+  renderCompareDock();
 }
 
 function switchTab(tabId) {
@@ -982,6 +1092,9 @@ function switchTab(tabId) {
 
 async function onPlanChange(planId) {
   state.currentPlan = planId;
+  state.compareList = [];
+  state.shelfBucket = "all";
+  renderCompareDock();
   if (!state.plansFunds[planId]) {
     if (!state.liveServer || state.publicMode) {
       showToast(state.publicMode ? pick({
@@ -1422,7 +1535,317 @@ function renderMarketModalData(item, hist) {
   });
 }
 
-/* ---------------- TAB 2: CIO 5D SCORING & FUNDS ---------------- */
+/* ---------------- TAB 2: GUIDED NAVIGATOR, DECODER & CIO 5D SCORING ---------------- */
+const SHELF_BUCKETS = [
+  {
+    id: "cash",
+    icon: "🛡️",
+    risk: "R1",
+    riskCls: "risk-r1",
+    sectors: ["cash"],
+    sc: "货币与避风港",
+    tc: "貨幣與避風港",
+    en: "Cash & Safe Harbor",
+    desc_sc: "极低波动，市场震荡时暂避风头、随时待命换仓",
+    desc_tc: "極低波動，市場震盪時暫避風頭、隨時待命換倉",
+    desc_en: "Ultra-low volatility cash parking during turbulent markets"
+  },
+  {
+    id: "income_bond",
+    icon: "💰",
+    risk: "R2",
+    riskCls: "risk-r2",
+    sectors: ["bond"],
+    sc: "债基与月度派息",
+    tc: "債基與月度派息",
+    en: "Bonds & Monthly Income",
+    desc_sc: "主打美元债与高息派息，用现金流分红缓冲净值波动",
+    desc_tc: "主打美元債與高息派息，用現金流分紅緩衝淨值波動",
+    desc_en: "USD bond & dividend funds cushioning swings via steady payouts"
+  },
+  {
+    id: "balanced",
+    icon: "⚖️",
+    risk: "R3",
+    riskCls: "risk-r3",
+    sectors: ["multi"],
+    sc: "股债一站式平衡",
+    tc: "股債一站式平衡",
+    en: "All-in-One Balanced",
+    desc_sc: "基金经理自动动态配股配债，省心稳健底仓之选",
+    desc_tc: "基金經理自動動態配股配債，省心穩健底倉之選",
+    desc_en: "Manager-rebalanced stock/bond sleeves for hands-off stability"
+  },
+  {
+    id: "core_eq",
+    icon: "🌍",
+    risk: "R4",
+    riskCls: "risk-r4",
+    sectors: ["us_eq", "global_eq", "europe"],
+    sc: "欧美与全球核心股",
+    tc: "歐美與環球核心股",
+    en: "US & Global Core Equity",
+    desc_sc: "美股、全球龙头与欧洲蓝筹，长期复利增长主引擎",
+    desc_tc: "美股、環球龍頭與歐洲藍籌，長期複利增長主引擎",
+    desc_en: "US, Global & European blue-chip compounders for core growth"
+  },
+  {
+    id: "thematic",
+    icon: "🚀",
+    risk: "R5",
+    riskCls: "risk-r5",
+    sectors: ["tech", "apac_em", "real_assets"],
+    sc: "科技亚太与资源主题",
+    tc: "科技亞太與資源主題",
+    en: "Tech, APAC & Resources",
+    desc_sc: "科技、印度/亚太、黄金能源高弹性仓，适合卫星增强",
+    desc_tc: "科技、印度/亞太、黃金能源高彈性倉，適合衛星增強",
+    desc_en: "High-beta tech, APAC/India, gold & energy satellite boosters"
+  }
+];
+
+function getFundBucketId(f) {
+  const s = f.sector_code || "global_eq";
+  const found = SHELF_BUCKETS.find(b => b.sectors.includes(s));
+  return found ? found.id : "core_eq";
+}
+
+function decodeFundProfile(f) {
+  const m = f.metrics || {};
+  const sec = f.sector_code || "global_eq";
+  const nm = `${f.name_en || ""} ${f.name_tc || ""}`.toLowerCase();
+  const yld = (m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
+  const vol = m.verified_history && m.ann_vol !== null && m.ann_vol !== undefined ? Number(m.ann_vol) : null;
+  const mdd = m.verified_history && m.max_dd !== null && m.max_dd !== undefined ? Number(m.max_dd) : null;
+  const bucketId = getFundBucketId(f);
+
+  // 1. Risk Tier R1 - R5 (prefer real verified volatility, fallback to sector/risk_level)
+  let rNum = 3;
+  if (sec === "cash" || (vol !== null && vol <= 2.5)) rNum = 1;
+  else if ((vol !== null && vol <= 7.0) || (vol === null && sec === "bond" && !/high yield|高收益|emerging|新興/i.test(nm))) rNum = 2;
+  else if ((vol !== null && vol <= 12.5) || (vol === null && (sec === "multi" || sec === "bond"))) rNum = 3;
+  else if ((vol !== null && vol <= 18.5) || (vol === null && ["us_eq", "global_eq", "europe"].includes(sec))) rNum = 4;
+  else rNum = 5;
+
+  const riskMap = {
+    1: { code: "R1", cls: "risk-r1", sc: "R1 极低波", tc: "R1 極低波", en: "R1 Very Low" },
+    2: { code: "R2", cls: "risk-r2", sc: "R2 稳健中低", tc: "R2 穩健中低", en: "R2 Low-Med" },
+    3: { code: "R3", cls: "risk-r3", sc: "R3 均衡中波", tc: "R3 均衡中波", en: "R3 Balanced" },
+    4: { code: "R4", cls: "risk-r4", sc: "R4 进取中高", tc: "R4 進取中高", en: "R4 Med-High" },
+    5: { code: "R5", cls: "risk-r5", sc: "R5 高波弹性", tc: "R5 高波彈性", en: "R5 High Beta" }
+  }[rNum];
+
+  // 2. Specific plain-English theme ("what does it actually invest in?")
+  let investsIn;
+  if (sec === "cash" || /money market|cash|貨幣/i.test(nm)) {
+    investsIn = pick({ sc: `${f.ccy} 货币市场与超短期存款/国库券，主打资金避风港与稳健利息`, tc: `${f.ccy} 貨幣市場與超短期存款/國庫券，主打資金避風港與穩健利息`, en: `${f.ccy} money-market & short-term deposits acting as a capital safe harbor` });
+  } else if (/short duration|短期債|短債/i.test(nm)) {
+    investsIn = pick({ sc: "中短久期企业债与政府债，利率敏感度低、净值曲线平稳", tc: "中短久期企業債與政府債，利率敏感度低、淨值曲線平穩", en: "Short-duration bonds with low rate sensitivity and smooth NAV behavior" });
+  } else if (/high yield|高收益|高息債/i.test(nm)) {
+    investsIn = pick({ sc: "全球/美国高收益企业债，票息显著高于国债，但随经济周期有一定波动", tc: "環球/美國高收益企業債，票息顯著高於國債，但隨經濟週期有一定波動", en: "High-yield corporate credit paying elevated coupons with moderate credit-cycle swings" });
+  } else if (/gold|precious|黃金|貴金屬/i.test(nm)) {
+    investsIn = pick({ sc: "全球金矿与贵金属龙头企业股票，与通胀及避险情绪高度联动", tc: "環球金礦與貴金屬龍頭企業股票，與通脹及避險情緒高度聯動", en: "Global gold & precious metals miners closely linked to gold and inflation hedges" });
+  } else if (/energy|能源/i.test(nm)) {
+    investsIn = pick({ sc: "全球油气与能源产业链龙头股，受国际油价与大宗商品周期驱动", tc: "環球油氣與能源產業鏈龍頭股，受國際油價與大宗商品週期驅動", en: "Global oil, gas & energy majors driven by crude oil and commodity cycles" });
+  } else if (/tech|ai|semiconductor|innovation|科技|數碼|創新/i.test(nm)) {
+    investsIn = pick({ sc: "全球科技、AI 算力与创新龙头企业，成长爆发力强但回撤也相对大", tc: "環球科技、AI 算力與創新龍頭企業，成長爆發力強但回撤也相對大", en: "Global tech, AI & innovation leaders with high upside and sharper pullbacks" });
+  } else if (/india|印度/i.test(nm)) {
+    investsIn = pick({ sc: "印度高增长消费、金融与科技蓝筹股，属于高弹性单一新兴市场", tc: "印度高增長消費、金融與科技藍籌股，屬於高彈性單一新興市場", en: "Indian growth equities across financials, consumption & tech (high-beta single market)" });
+  } else if (/china|greater china|hong kong|中國|中華|香港/i.test(nm)) {
+    investsIn = pick({ sc: "大中华区（中港台）核心股票，受政策周期与估值修复影响明显", tc: "大中華區（中港台）核心股票，受政策週期與估值修復影響明顯", en: "Greater China equities sensitive to policy catalysts and valuation rebounds" });
+  } else if (/japan|日本/i.test(nm)) {
+    investsIn = pick({ sc: "日本大型出口、工业与科技企业，受益于日企治理改革与盈利增长", tc: "日本大型出口、工業與科技企業，受益於日企治理改革與盈利增長", en: "Japanese industrial, export & tech leaders supported by corporate reform" });
+  } else if (/health|biotech|醫|健康/i.test(nm)) {
+    investsIn = pick({ sc: "全球创新药、医疗器械与生命科学企业，具备刚需属性与中长期防御力", tc: "環球創新藥、醫療器械與生命科學企業，具備剛需屬性與中長期防禦力", en: "Global pharma, medtech & healthcare innovators with secular demand" });
+  } else if (/income|dividend|高息|入息|收益/i.test(nm) && sec !== "bond") {
+    investsIn = pick({ sc: "高股息蓝筹股或股债混合资产，兼顾定期派息与适度资本增值", tc: "高股息藍籌股或股債混合資產，兼顧定期派息與適度資本增值", en: "High-dividend equities or equity-bond income mix balancing payouts and moderate growth" });
+  } else if (sec === "bond") {
+    investsIn = pick({ sc: "全球/美元多元债券组合（国债 + 投资级债 + 信用债），主打票息与防守", tc: "環球/美元多元債券組合（國債 + 投資級債 + 信用債），主打票息與防守", en: "Diversified USD/global bond portfolio focused on coupon income and stability" });
+  } else if (sec === "multi") {
+    investsIn = pick({ sc: "基金经理动态配置全球股票与债券的混合组合，一站式自动平衡风险", tc: "基金經理動態配置環球股票與債券的混合組合，一站式自動平衡風險", en: "Actively rebalanced multi-asset stock & bond mix for all-in-one diversification" });
+  } else if (sec === "us_eq") {
+    investsIn = pick({ sc: "美国核心上市公司股票，紧贴全球最大资本市场的长期盈利增长", tc: "美國核心上市公司股票，緊貼全球最大資本市場的長期盈利增長", en: "Core US equities capturing long-term earnings growth of the world's largest market" });
+  } else if (sec === "europe") {
+    investsIn = pick({ sc: "欧洲跨国消费、工业与金融蓝筹，适合用于分散单一美股集中风险", tc: "歐洲跨國消費、工業與金融藍籌，適合用於分散單一美股集中風險", en: "European multinational blue-chips helping diversify US equity concentration" });
+  } else if (sec === "apac_em") {
+    investsIn = pick({ sc: "亚太及新兴市场成长股，弹性高于成熟市场，适合逢低分批配置", tc: "亞太及新興市場成長股，彈性高於成熟市場，適合逢低分批配置", en: "Asia-Pacific & emerging market equities offering higher cyclical upside" });
+  } else if (sec === "real_assets") {
+    investsIn = pick({ sc: "黄金、能源或基础设施等实物资产板块，与传统股债相关性低", tc: "黃金、能源或基礎設施等實物資產板塊，與傳統股債相關性低", en: "Gold, energy or real-asset equities with low correlation to traditional stocks/bonds" });
+  } else {
+    investsIn = pick({ sc: "全球跨区域精选龙头股票，由国际资管团队分散布局多国核心行业", tc: "環球跨區域精選龍頭股票，由國際資管團隊分散佈局多國核心行業", en: "Diversified global blue-chip equities managed across developed sectors" });
+  }
+
+  // 3. Return engine ("how does it make money?")
+  let returnEngine;
+  if (yld >= 4.0) {
+    returnEngine = pick({
+      sc: `主打「吃分红现金流」：过去 12 个月官方派息率约 ${yld.toFixed(1)}%，即使净值小幅波动，加上派息后仍能稳健增厚总回报`,
+      tc: `主打「吃分紅現金流」：過去 12 個月官方派息率約 ${yld.toFixed(1)}%，即使淨值小幅波動，加上派息後仍能穩健增厚總回報`,
+      en: `Cashflow-driven: ~${yld.toFixed(1)}% trailing official dividend yield cushions price dips and drives total return`
+    });
+  } else if (f.is_dividend || yld > 0) {
+    returnEngine = pick({
+      sc: `「息价兼顾」：带有派息机制${yld > 0 ? `（近 12M 约 ${yld.toFixed(1)}%）` : ""}，收益同时来自定期分红与净值增值`,
+      tc: `「息價兼顧」：帶有派息機制${yld > 0 ? `（近 12M 約 ${yld.toFixed(1)}%）` : ""}，回報同時來自定期分紅與淨值增值`,
+      en: `Hybrid income + growth${yld > 0 ? ` (~${yld.toFixed(1)}% trailing yield)` : ""}: combines payouts with NAV appreciation`
+    });
+  } else {
+    returnEngine = pick({
+      sc: "主打「纯波动资本增值」：无现金派息，所有收益全部复利滚存入每日基金净值（适合中长期持有）",
+      tc: "主打「純波動資本增值」：無現金派息，所有回報全部複利滾存入每日基金淨值（適合中長期持有）",
+      en: "Pure capital growth (accumulating): no cash payout; 100% of returns compound directly into NAV"
+    });
+  }
+
+  // 4. Role in portfolio
+  let roleBadge, roleFit;
+  if (bucketId === "cash") {
+    roleBadge = pick({ sc: "🛡️ 现金避风港", tc: "🛡️ 現金避風港", en: "🛡️ Safe Harbor" });
+    roleFit = pick({ sc: "建议占组合 10%–30%（市场看不清时停泊资金，随时零摩擦切换回股票/债券）", tc: "建議佔組合 10%–30%（市場看不清時停泊資金，隨時零摩擦切換回股票/債券）", en: "Suggested 10%–30% parking sleeve for capital preservation & dry powder" });
+  } else if (yld >= 4.0 || bucketId === "income_bond") {
+    roleBadge = pick({ sc: "💰 现金流引擎", tc: "💰 現金流引擎", en: "💰 Income Engine" });
+    roleFit = pick({ sc: "建议占组合 30%–60% 作为稳健收息底仓，平滑整体账户波动并提供现金流", tc: "建議佔組合 30%–60% 作為穩健收息底倉，平滑整體帳戶波動並提供現金流", en: "Suggested 30%–60% core income ballast to steady portfolio volatility" });
+  } else if (bucketId === "balanced") {
+    roleBadge = pick({ sc: "⚖️ 省心平衡仓", tc: "⚖️ 省心平衡倉", en: "⚖️ Balanced Core" });
+    roleFit = pick({ sc: "适合不想频繁调仓的客户，单只即可覆盖股债双引擎，建议占核心仓 30%–50%", tc: "適合不想頻繁調倉的客戶，單隻即可覆蓋股債雙引擎，建議佔核心倉 30%–50%", en: "Hands-off 30%–50% core holding with built-in stock/bond rebalancing" });
+  } else if (bucketId === "core_eq") {
+    roleBadge = pick({ sc: "⚓ 核心成长底仓", tc: "⚓ 核心成長底倉", en: "⚓ Core Growth" });
+    roleFit = pick({ sc: "适合做长期复利主引擎（建议占 25%–45%），建议搭配债券或货币仓对冲回撤", tc: "適合做長期複利主引擎（建議佔 25%–45%），建議搭配債券或貨幣倉對沖回撤", en: "Suggested 25%–45% long-term growth anchor paired with defensive bonds" });
+  } else {
+    roleBadge = pick({ sc: "🚀 卫星高弹增强", tc: "🚀 衛星高彈增強", en: "🚀 Satellite Alpha" });
+    roleFit = pick({ sc: "弹性高但波动也大，建议控制单只比例在 10%–20% 作为组合进攻增强仓，避免全仓追高", tc: "彈性高但波動也大，建議控制單隻比例在 10%–20% 作為組合進攻增強倉，避免全倉追高", en: "High-beta satellite (suggested 10%–20% max per theme) to boost upside without over-concentrating" });
+  }
+
+  // 5. Risk plain-English note
+  const riskNote = vol !== null
+    ? pick({
+        sc: `${riskMap.sc}：近一年真实年化波动约 ${vol}%，最差时历史最大回撤 ${mdd}%（如投入 10 万，最差阶段浮亏约 ${Math.round(Math.abs(mdd || 0) * 1000).toLocaleString()}）`,
+        tc: `${riskMap.tc}：近一年真實年化波動約 ${vol}%，最差時歷史最大回撤 ${mdd}%（如投入 10 萬，最差階段浮虧約 ${Math.round(Math.abs(mdd || 0) * 1000).toLocaleString()}）`,
+        en: `${riskMap.en}: ~${vol}% realized annual vol with ${mdd}% 1Y max drawdown (~$${Math.round(Math.abs(mdd || 0) * 1000).toLocaleString()} worst dip per $100k)`
+      })
+    : pick({
+        sc: `${riskMap.sc}（按同类资产历史区间估算；点击下方可随时查看 AXA 官方基金单张核实）`,
+        tc: `${riskMap.tc}（按同類資產歷史區間估算；點擊下方可隨時查閱 AXA 官方基金單張核實）`,
+        en: `${riskMap.en} (estimated by asset class; check the official AXA factsheet below for full history)`
+      });
+
+  // 6. Concise 1-liner for Top 6 cards & Explorer table
+  const oneLiner = yld >= 4.0
+    ? pick({
+        sc: `${investsIn}；近 12M 官方派息 ${yld.toFixed(1)}%，适合当「${roleBadge.replace(/^[^\s]+\s/, "")}」。`,
+        tc: `${investsIn}；近 12M 官方派息 ${yld.toFixed(1)}%，適合當「${roleBadge.replace(/^[^\s]+\s/, "")}」。`,
+        en: `${investsIn}; ~${yld.toFixed(1)}% trailing yield — ideal as a ${roleBadge.replace(/^[^\s]+\s/, "")}.`
+      })
+    : pick({
+        sc: `${investsIn}；适合作为组合中的「${roleBadge.replace(/^[^\s]+\s/, "")}」。`,
+        tc: `${investsIn}；適合作為組合中的「${roleBadge.replace(/^[^\s]+\s/, "")}」。`,
+        en: `${investsIn} — best used as a ${roleBadge.replace(/^[^\s]+\s/, "")}.`
+      });
+
+  return { bucketId, rNum, riskMap, investsIn, returnEngine, roleBadge, roleFit, riskNote, oneLiner };
+}
+
+function toggleCioDrawer() {
+  state.cioDrawerOpen = !state.cioDrawerOpen;
+  const body = document.getElementById("cioDrawerBody");
+  const btn = document.getElementById("btnToggleCio");
+  if (body) body.style.display = state.cioDrawerOpen ? "block" : "none";
+  if (btn) {
+    btn.innerHTML = state.cioDrawerOpen
+      ? `🎛️ ${pick({ sc: "收起 CIO 五维权重参数 ▴", tc: "收起 CIO 五維權重參數 ▴", en: "Hide CIO 5D Weights ▴" })}`
+      : `🎛️ ${t("btnToggleCio")}`;
+  }
+}
+
+function selectClientGoal(goal) {
+  state.clientGoal = goal;
+  ["income", "balanced", "growth", "shield"].forEach(g => {
+    const id = "goal" + g.charAt(0).toUpperCase() + g.slice(1);
+    document.getElementById(id)?.classList.toggle("active", g === goal);
+  });
+  const weightMap = {
+    income:   { macro: 8,  sharpe: 22, moat: 18, defense: 40, diversify: 12 },
+    balanced: { macro: 22, sharpe: 22, moat: 18, defense: 24, diversify: 14 },
+    growth:   { macro: 34, sharpe: 28, moat: 16, defense: 10, diversify: 12 },
+    shield:   { macro: 6,  sharpe: 18, moat: 20, defense: 44, diversify: 12 }
+  };
+  state.weights = { ...(weightMap[goal] || weightMap.balanced) };
+  document.getElementById("slMacro").value = state.weights.macro;
+  document.getElementById("slSharpe").value = state.weights.sharpe;
+  document.getElementById("slMoat").value = state.weights.moat;
+  document.getElementById("slDefense").value = state.weights.defense;
+  document.getElementById("slDiversify").value = state.weights.diversify;
+  ["preBalanced", "preDefense", "preGrowth"].forEach(id => document.getElementById(id)?.classList.remove("active"));
+  if (goal === "balanced") document.getElementById("preBalanced")?.classList.add("active");
+  if (goal === "income" || goal === "shield") document.getElementById("preDefense")?.classList.add("active");
+  if (goal === "growth") document.getElementById("preGrowth")?.classList.add("active");
+  onWeightChange(false);
+}
+
+function renderGoalRecipeBar() {
+  const bar = document.getElementById("goalRecipeBar");
+  if (!bar) return;
+  const recipes = {
+    income: pick({
+      sc: "💰 <strong>稳健收息参考搭配</strong>：<strong>60%</strong> 高息派息债/股债收息 + <strong>25%</strong> 股债平衡底仓 + <strong>15%</strong> 货币避风港（优先筛选官方派息 ≥4% 标的）",
+      tc: "💰 <strong>穩健收息參考搭配</strong>：<strong>60%</strong> 高息派息債/股債收息 + <strong>25%</strong> 股債平衡底倉 + <strong>15%</strong> 貨幣避風港（優先篩選官方派息 ≥4% 標的）",
+      en: "💰 <strong>Steady Income Recipe</strong>: <strong>60%</strong> High-Yield/Monthly Income + <strong>25%</strong> Multi-Asset Core + <strong>15%</strong> Cash Shield (prioritizing ≥4% official dividend funds)"
+    }),
+    balanced: pick({
+      sc: "⚖️ <strong>攻守平衡参考搭配</strong>：<strong>40%</strong> 欧美/全球核心股票 + <strong>40%</strong> 美元派息债 + <strong>20%</strong> 多元平衡或黄金防线（兼顾复利与睡眠质量）",
+      tc: "⚖️ <strong>攻守平衡參考搭配</strong>：<strong>40%</strong> 歐美/環球核心股票 + <strong>40%</strong> 美元派息債 + <strong>20%</strong> 多元平衡或黃金防線（兼顧複利與睡眠質素）",
+      en: "⚖️ <strong>Core Balanced Recipe</strong>: <strong>40%</strong> US/Global Core Equity + <strong>40%</strong> USD Income Bonds + <strong>20%</strong> Multi-Asset or Gold Shield"
+    }),
+    growth: pick({
+      sc: "🚀 <strong>趋势成长参考搭配</strong>：<strong>55%</strong> 美股/科技核心成长 + <strong>25%</strong> 能源/亚太高弹性卫星 + <strong>20%</strong> 美元稳健债压舱（控制单只主题仓位，不盲目满仓）",
+      tc: "🚀 <strong>趨勢成長參考搭配</strong>：<strong>55%</strong> 美股/科技核心成長 + <strong>25%</strong> 能源/亞太高彈性衛星 + <strong>20%</strong> 美元穩健債壓倉（控制單隻主題倉位，不盲目滿倉）",
+      en: "🚀 <strong>High Growth Recipe</strong>: <strong>55%</strong> US/Tech Core Growth + <strong>25%</strong> Energy/APAC Satellites + <strong>20%</strong> Defensive USD Bond Anchor"
+    }),
+    shield: pick({
+      sc: "🛡️ <strong>避险停泊参考搭配</strong>：<strong>50%</strong> 货币/短久期低波债 + <strong>30%</strong> 稳健高息债 + <strong>20%</strong> 黄金/低波平衡（优先筛选 R1–R2 极低回撤防线）",
+      tc: "🛡️ <strong>避險停泊參考搭配</strong>：<strong>50%</strong> 貨幣/短久期低波債 + <strong>30%</strong> 穩健高息債 + <strong>20%</strong> 黃金/低波平衡（優先篩選 R1–R2 極低回撤防線）",
+      en: "🛡️ <strong>Safe Harbor Recipe</strong>: <strong>50%</strong> Cash/Short-Duration Bonds + <strong>30%</strong> Steady Income Bonds + <strong>20%</strong> Gold/Low-Vol Balanced (prioritizing R1–R2)"
+    })
+  };
+  bar.innerHTML = `
+    <div>${recipes[state.clientGoal] || recipes.balanced}</div>
+    <button type="button" class="btn sm primary" onclick="compareTop3()">⚖️ ${pick({ sc: "一键横向 PK 当前 Top 3", tc: "一鍵橫向 PK 當前 Top 3", en: "Compare Top 3 Side-by-Side" })}</button>
+  `;
+}
+
+function setShelfBucket(bucketId) {
+  state.shelfBucket = bucketId;
+  if (bucketId !== "all") state.sectorFilter = "all";
+  renderShelfMap();
+  renderSectorChips();
+  renderFundTable();
+}
+
+function renderShelfMap() {
+  const grid = document.getElementById("shelfGrid");
+  if (!grid) return;
+  const all = (state.plansFunds[state.currentPlan] || []).filter(f => f.is_active);
+  const resetBtn = document.getElementById("btnResetShelf");
+  if (resetBtn) resetBtn.style.display = state.shelfBucket === "all" ? "none" : "inline-flex";
+
+  grid.innerHTML = SHELF_BUCKETS.map(b => {
+    const cnt = all.filter(f => b.sectors.includes(f.sector_code)).length;
+    const isAct = state.shelfBucket === b.id;
+    const label = b[state.lang] || b.sc;
+    const desc = b[`desc_${state.lang}`] || b.desc_sc;
+    return `
+      <button type="button" class="shelf-card ${isAct ? "active" : ""}" onclick="setShelfBucket('${isAct ? "all" : b.id}')">
+        <div class="shelf-top">
+          <span>${b.icon} ${escHtml(label)}</span>
+          <span class="shelf-cnt mono">${cnt}${state.lang === "en" ? "" : t("unitFund")}</span>
+        </div>
+        <div><span class="risk-pill ${b.riskCls}">${b.risk}</span></div>
+        <div class="shelf-desc">${escHtml(desc)}</div>
+      </button>
+    `;
+  }).join("");
+}
+
 function getNormalizedWeights() {
   const w = state.weights;
   const sum = Math.max(1, w.macro + w.sharpe + w.moat + w.defense + w.diversify);
@@ -1444,6 +1867,12 @@ function scoreFund(fund) {
 }
 
 function applyPreset(name) {
+  const goalMap = { balanced: "balanced", defense: "shield", growth: "growth" };
+  state.clientGoal = goalMap[name] || "balanced";
+  ["income", "balanced", "growth", "shield"].forEach(g => {
+    const id = "goal" + g.charAt(0).toUpperCase() + g.slice(1);
+    document.getElementById(id)?.classList.toggle("active", g === state.clientGoal);
+  });
   const map = {
     balanced: { macro: 22, sharpe: 22, moat: 18, defense: 24, diversify: 14 },
     defense:  { macro: 12, sharpe: 18, moat: 18, defense: 38, diversify: 14 },
@@ -1492,6 +1921,8 @@ function renderSectorChips() {
 
 function setSector(code) {
   state.sectorFilter = code;
+  if (code !== "all") state.shelfBucket = "all";
+  renderShelfMap();
   renderSectorChips();
   renderFundTable();
 }
@@ -1516,8 +1947,18 @@ function getReturnStyleBadge(f) {
 }
 
 function getTop6Funds() {
-  // Strictly sort by highest 5D composite score first so Top 6 ALWAYS matches the top scores under every preset!
-  const scored = getCurrentPlanFundsScored().filter(f => f.is_active && f.nav !== null);
+  // Strictly sort by highest 5D composite score first, with goal-aligned pools for Income & Safe Harbor
+  let scored = getCurrentPlanFundsScored().filter(f => f.is_active && f.nav !== null);
+  if (state.clientGoal === "income") {
+    const incPool = scored.filter(f => ((f.metrics?.div_yield_12m ?? f.div_yield_12m ?? 0) >= 4.0) || f.is_dividend);
+    if (incPool.length >= 6) scored = incPool;
+  } else if (state.clientGoal === "shield") {
+    const shieldPool = scored.filter(f => {
+      const p = decodeFundProfile(f);
+      return p.rNum <= 2 || f.sector_code === "cash" || f.sector_code === "bond" || f.sector_code === "multi";
+    });
+    if (shieldPool.length >= 6) scored = shieldPool;
+  }
   const diversify = document.getElementById("chkDiversifyTop6")?.checked ?? true;
   if (!diversify) return scored.slice(0, 6);
   const picks = [];
@@ -1716,16 +2157,25 @@ function renderDividendVisuals() {
 function renderFundsView() {
   const planObj = state.plans.find(p => p.plan_id === state.currentPlan);
   const planLabel = planObj ? getPlanName(planObj) : state.currentPlan;
+  const goalLabels = {
+    income: pick({ sc: "稳健收息", tc: "穩健收息", en: "Steady Income" }),
+    balanced: pick({ sc: "攻守平衡", tc: "攻守平衡", en: "Core Balanced" }),
+    growth: pick({ sc: "趋势成长", tc: "趨勢成長", en: "High Growth" }),
+    shield: pick({ sc: "避险停泊", tc: "避險停泊", en: "Safe Harbor" })
+  };
   document.getElementById("top6Title").textContent = pick({
-    sc: `${planLabel} (${state.currentPlan}) · Top 6 核心精选`,
-    tc: `${planLabel} (${state.currentPlan}) · Top 6 核心精選`,
-    en: `${planLabel} (${state.currentPlan}) · Top 6 Core Picks`
+    sc: `${planLabel} (${state.currentPlan}) · 「${goalLabels[state.clientGoal] || ""}」Top 6 核心精选`,
+    tc: `${planLabel} (${state.currentPlan}) · 「${goalLabels[state.clientGoal] || ""}」Top 6 核心精選`,
+    en: `${planLabel} (${state.currentPlan}) · ${goalLabels[state.clientGoal] || ""} Top 6 Picks`
   });
   document.getElementById("explorerTitle").textContent = pick({
-    sc: `${planLabel} · AXA 官网全量基金库`,
-    tc: `${planLabel} · AXA 官網全量基金庫`,
-    en: `${planLabel} · Full AXA HK Fund Universe`
+    sc: `第二步：${planLabel} · 按 5 大资产篮子逛全量基金库`,
+    tc: `第二步：${planLabel} · 按 5 大資產籃子逛全量基金庫`,
+    en: `Step 2: ${planLabel} · Browse All Funds by 5 Plain-English Baskets`
   });
+
+  renderGoalRecipeBar();
+  renderShelfMap();
 
   const top6 = getTop6Funds();
   const grid = document.getElementById("top6Grid");
@@ -1737,6 +2187,8 @@ function renderFundsView() {
     const secLabel = getSectorName(f);
     const quadLabel = verified && m.quadrant ? qMap[m.quadrant] : t("lightScreen");
     const docUrl = getDocUrl(f);
+    const prof = decodeFundProfile(f);
+    const isCmp = state.compareList.includes(f.fund_id);
     const r1yTot = verified ? fmtPct(m.ret_1y) : t("clickCompute");
     const r1yPr = verified ? fmtPct(m.ret_1y_price ?? m.ret_1y) : "--";
     const divYldVal = (m && m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
@@ -1761,11 +2213,13 @@ function renderFundsView() {
           <div class="pick-name">${escHtml(primaryNm)}</div>
           <div class="pick-en">${escHtml(subNm)}</div>
           <div class="tag-row">
-            <span class="tag">${escHtml(secLabel)}</span>
+            <span class="risk-pill ${prof.riskMap.cls}">${escHtml(prof.riskMap[state.lang] || prof.riskMap.sc)}</span>
+            <span class="tag">${escHtml(prof.roleBadge)}</span>
             ${getReturnStyleBadge(f)}
             <span class="tag mono">${escHtml(f.ccy)} · NAV ${f.nav ?? "--"}</span>
             <span class="tag ${verified ? "verified" : "quad"}">${verified ? "✓ " : ""}${escHtml(quadLabel)}</span>
           </div>
+          <div class="pick-oneliner">${escHtml(prof.oneLiner)}</div>
         </div>
 
         <div class="mini-stats cols-5">
@@ -1778,7 +2232,8 @@ function renderFundsView() {
 
         <div class="pick-actions">
           <button class="btn sm primary" onclick="openFundModal('${f.fund_id}')">📈 ${t("btnDeepChart")}</button>
-          ${docUrl ? `<a class="btn sm" href="${docUrl}" target="_blank" rel="noopener noreferrer">📄 ${t("btnFactsheetShort")}</a>` : ""}
+          <button class="btn sm btn-cmp ${isCmp ? "selected" : ""}" style="flex:0 0 auto;" onclick="toggleCompareFund('${f.fund_id}')">${isCmp ? "✓ " + t("btnAddedCompare") : "⚖️ " + t("btnAddCompare")}</button>
+          ${docUrl ? `<a class="btn sm" style="flex:0 0 auto;" href="${docUrl}" target="_blank" rel="noopener noreferrer">PDF</a>` : ""}
         </div>
       </div>
     `;
@@ -1786,6 +2241,7 @@ function renderFundsView() {
 
   renderDividendVisuals();
   renderFundTable();
+  renderCompareDock();
 }
 
 function renderFundTable() {
@@ -1796,11 +2252,13 @@ function renderFundTable() {
   const verifiedOnly = document.getElementById("chkVerifiedOnly").checked;
 
   const all = getCurrentPlanFundsScored();
+  const activeBucketObj = state.shelfBucket !== "all" ? SHELF_BUCKETS.find(b => b.id === state.shelfBucket) : null;
   const filtered = all.filter(f => {
     if (activeOnly && !f.is_active) return false;
     if (highDivOnly && ((f.metrics?.div_yield_12m ?? f.div_yield_12m ?? 0) < 4.0)) return false;
     if (divOnly && !f.is_dividend) return false;
     if (verifiedOnly && !(f.metrics && f.metrics.verified_history)) return false;
+    if (activeBucketObj && !activeBucketObj.sectors.includes(f.sector_code)) return false;
     if (state.sectorFilter !== "all" && f.sector_code !== state.sectorFilter) return false;
     if (q) {
       const hay = `${f.fund_id} ${f.name_en} ${f.name_tc} ${f.manager} ${f.manager_en || ""} ${f.manager_tc || ""} ${f.ccy} ${f.sector_sc} ${f.sector_tc} ${f.sector_en || ""}`.toLowerCase();
@@ -1812,10 +2270,11 @@ function renderFundTable() {
   const activeCnt = all.filter(x => x.is_active).length;
   const verifiedCnt = all.filter(f => f.metrics && f.metrics.verified_history).length;
   const divMatchedCnt = all.filter(f => (f.div_yield_12m || 0) > 0).length;
+  const bucketTag = activeBucketObj ? ` · ${activeBucketObj.icon} ${activeBucketObj[state.lang] || activeBucketObj.sc}` : "";
   document.getElementById("explorerMeta").textContent = pick({
-    sc: `共 ${all.length} 只基金（在售 ${activeCnt} 只 · 已真算含息历史 ${verifiedCnt} 只 · 含官方派息记录 ${divMatchedCnt} 只）· 当前筛选显示 ${filtered.length} 只`,
-    tc: `共 ${all.length} 隻基金（在售 ${activeCnt} 隻 · 已真算含息歷史 ${verifiedCnt} 隻 · 含官方派息記錄 ${divMatchedCnt} 隻）· 當前篩選顯示 ${filtered.length} 隻`,
-    en: `${all.length} total funds (${activeCnt} active · ${verifiedCnt} verified Total Return · ${divMatchedCnt} official dividend feeds) · Showing ${filtered.length}`
+    sc: `共 ${all.length} 只基金（在售 ${activeCnt} 只 · 已真算含息历史 ${verifiedCnt} 只 · 含官方派息记录 ${divMatchedCnt} 只）${bucketTag} · 当前显示 ${filtered.length} 只`,
+    tc: `共 ${all.length} 隻基金（在售 ${activeCnt} 隻 · 已真算含息歷史 ${verifiedCnt} 隻 · 含官方派息記錄 ${divMatchedCnt} 隻）${bucketTag} · 當前顯示 ${filtered.length} 隻`,
+    en: `${all.length} total funds (${activeCnt} active · ${verifiedCnt} verified Total Return · ${divMatchedCnt} official dividend feeds)${bucketTag} · Showing ${filtered.length}`
   });
 
   const tbody = document.getElementById("fundTableBody");
@@ -1824,6 +2283,8 @@ function renderFundTable() {
     const verified = m && m.verified_history;
     const sec = getSectorName(f);
     const docUrl = getDocUrl(f);
+    const prof = decodeFundProfile(f);
+    const isCmp = state.compareList.includes(f.fund_id);
     const primaryNm = getFundPrimaryName(f);
     const subLine = state.lang === "en" ? getManagerName(f) : `${f.name_en} · ${getManagerName(f)}`;
     const yld = (m && m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
@@ -1841,10 +2302,12 @@ function renderFundTable() {
         <td>
           <div style="font-weight:600; color:var(--text-1);">${escHtml(primaryNm)}</div>
           <div class="muted" style="font-size:11.5px;">${escHtml(subLine)}</div>
+          <div class="tbl-oneliner">${escHtml(prof.oneLiner)}</div>
         </td>
         <td>
           <div style="display:flex; flex-wrap:wrap; gap:4px;">
-            <span class="tag">${escHtml(sec)}</span>
+            <span class="risk-pill ${prof.riskMap.cls}">${escHtml(prof.riskMap[state.lang] || prof.riskMap.sc)}</span>
+            <span class="tag">${escHtml(prof.roleBadge)}</span>
             ${getReturnStyleBadge(f)}
           </div>
         </td>
@@ -1857,8 +2320,9 @@ function renderFundTable() {
           <span class="mono" style="font-size:15px; font-weight:800; color:${verified ? "var(--green-text)" : "var(--text-1)"};">${f.total_score}</span>
         </td>
         <td class="td-num" style="white-space:nowrap;">
-          <button class="btn sm primary" onclick="openFundModal('${f.fund_id}')">+ ${t("btnDeepShort")}</button>
-          ${docUrl ? `<a class="btn sm" style="margin-left:5px;" href="${docUrl}" target="_blank" rel="noopener noreferrer">PDF</a>` : ""}
+          <button class="btn sm primary" onclick="openFundModal('${f.fund_id}')">${t("btnDeepShort")}</button>
+          <button class="btn sm btn-cmp ${isCmp ? "selected" : ""}" style="margin-left:4px;" onclick="toggleCompareFund('${f.fund_id}')">${isCmp ? "✓" : "+"} ⚖️</button>
+          ${docUrl ? `<a class="btn sm" style="margin-left:4px;" href="${docUrl}" target="_blank" rel="noopener noreferrer">PDF</a>` : ""}
         </td>
       </tr>
     `;
@@ -1894,17 +2358,206 @@ function closeModal() {
   document.getElementById("fundModal").classList.remove("open");
 }
 
+function renderModalDecoder(fund) {
+  const box = document.getElementById("modalDecoderBox");
+  if (!box) return;
+  const prof = decodeFundProfile(fund);
+  const bucketObj = SHELF_BUCKETS.find(b => b.id === prof.bucketId);
+  const bucketName = bucketObj ? `${bucketObj.icon} ${bucketObj[state.lang] || bucketObj.sc}` : getSectorName(fund);
+
+  // Find 3 peers in the same asset basket so advisors/clients can compare similar funds in 1 click
+  const peers = getCurrentPlanFundsScored()
+    .filter(x => x.is_active && x.fund_id !== fund.fund_id && getFundBucketId(x) === prof.bucketId)
+    .sort((a, b) => Number(!!(b.metrics && b.metrics.verified_history)) - Number(!!(a.metrics && a.metrics.verified_history)) || b.total_score - a.total_score)
+    .slice(0, 3);
+
+  const peersHtml = peers.length ? `
+    <div class="peer-strip">
+      <span style="color:var(--text-3); font-weight:700;">🔄 ${pick({ sc: `同篮子代表对比（${bucketName} · 点选切换）：`, tc: `同籃子代表對比（${bucketName} · 點選切換）：`, en: `Same-Basket Peers (${bucketName} · Click to view):` })}</span>
+      ${peers.map(p => {
+        const pyld = (p.metrics?.div_yield_12m ?? p.div_yield_12m) || 0;
+        const pnm = getFundPrimaryName(p).slice(0, 18);
+        const tag = pyld >= 4 ? ` · 💰${pyld.toFixed(1)}%` : (p.metrics?.verified_history ? ` · 1Y ${fmtPct(p.metrics.ret_1y)}` : "");
+        return `<button type="button" class="peer-chip" onclick="openFundModal('${p.fund_id}')">${escHtml(p.fund_id)} ${escHtml(pnm)}${tag}</button>`;
+      }).join("")}
+    </div>
+  ` : "";
+
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <strong style="font-size:13.5px; color:var(--text-1);">💡 ${pick({ sc: "一分钟看懂这只基金（客户白话速览）", tc: "一分鐘看懂這隻基金（客戶白話速覽）", en: "1-Minute Plain-English Fund Guide" })}</strong>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <span class="risk-pill ${prof.riskMap.cls}">${escHtml(prof.riskMap[state.lang] || prof.riskMap.sc)}</span>
+        <span class="tag">${escHtml(prof.roleBadge)}</span>
+        <span class="tag">${escHtml(bucketName)}</span>
+      </div>
+    </div>
+    <div class="decoder-grid">
+      <div class="decoder-cell">
+        <div class="decoder-k">🎯 ${pick({ sc: "它投什么（底层资产）", tc: "它投什麼（底層資產）", en: "What It Invests In" })}</div>
+        <div class="decoder-v">${escHtml(prof.investsIn)}</div>
+      </div>
+      <div class="decoder-cell">
+        <div class="decoder-k">💵 ${pick({ sc: "收益怎么来（分红 vs 价差）", tc: "回報怎麼來（分紅 vs 價差）", en: "How It Makes Money" })}</div>
+        <div class="decoder-v">${escHtml(prof.returnEngine)}</div>
+      </div>
+      <div class="decoder-cell">
+        <div class="decoder-k">🌡️ ${pick({ sc: "波动与最差情况", tc: "波動與最差情況", en: "Volatility & Downside" })}</div>
+        <div class="decoder-v">${escHtml(prof.riskNote)}</div>
+      </div>
+      <div class="decoder-cell">
+        <div class="decoder-k">🧩 ${pick({ sc: "组合里放在什么位置", tc: "組合裡放在什麼位置", en: "Portfolio Role & Sizing" })}</div>
+        <div class="decoder-v">${escHtml(prof.roleFit)}</div>
+      </div>
+    </div>
+    ${peersHtml}
+  `;
+}
+
+function updateModalCompareBtn(fund) {
+  const btn = document.getElementById("btnModalCompare");
+  if (!btn || !fund) return;
+  const isCmp = state.compareList.includes(fund.fund_id);
+  btn.classList.toggle("selected", isCmp);
+  btn.innerHTML = isCmp ? `✓ ${t("btnAddedCompare")}` : `⚖️ ${t("btnAddCompare")}`;
+}
+
+function toggleCompareFund(fundId) {
+  if (!fundId) return;
+  const idx = state.compareList.indexOf(fundId);
+  if (idx >= 0) {
+    state.compareList.splice(idx, 1);
+  } else {
+    if (state.compareList.length >= 3) {
+      showToast(pick({ sc: "最多同时横向 PK 3 只基金，请先移除 1 只", tc: "最多同時橫向 PK 3 隻基金，請先移除 1 隻", en: "You can compare up to 3 funds at once — remove one first" }));
+      return;
+    }
+    state.compareList.push(fundId);
+  }
+  renderFundsView();
+  if (state.modalFund && state.modalFund.fund_id === fundId) updateModalCompareBtn(state.modalFund);
+  renderCompareDock();
+}
+
+function clearCompareFunds() {
+  state.compareList = [];
+  renderFundsView();
+  if (state.modalFund) updateModalCompareBtn(state.modalFund);
+  renderCompareDock();
+}
+
+function compareTop3() {
+  const top3 = getTop6Funds().slice(0, 3).map(f => f.fund_id);
+  if (!top3.length) return;
+  state.compareList = top3;
+  renderFundsView();
+  renderCompareDock();
+  openCompareModal();
+}
+
+function renderCompareDock() {
+  const dock = document.getElementById("compareDock");
+  if (!dock) return;
+  if (!state.compareList.length) {
+    dock.classList.remove("show");
+    return;
+  }
+  const funds = state.plansFunds[state.currentPlan] || [];
+  const chosen = state.compareList.map(id => funds.find(f => f.fund_id === id)).filter(Boolean);
+  if (!chosen.length) {
+    dock.classList.remove("show");
+    return;
+  }
+  dock.classList.add("show");
+  dock.innerHTML = `
+    <span style="font-size:12.5px; font-weight:700; color:var(--text-1);">⚖️ ${pick({ sc: `已选 ${chosen.length}/3`, tc: `已選 ${chosen.length}/3`, en: `${chosen.length}/3 Selected` })}</span>
+    ${chosen.map(f => `<span class="cmp-pill"><span class="mono">${escHtml(f.fund_id)}</span> ${escHtml(getFundPrimaryName(f).slice(0, 12))}<button type="button" onclick="toggleCompareFund('${f.fund_id}')">×</button></span>`).join("")}
+    <button type="button" class="btn sm primary" onclick="openCompareModal()">${pick({ sc: "开始横向 PK", tc: "開始橫向 PK", en: "Compare Now" })}</button>
+    <button type="button" class="btn sm" onclick="clearCompareFunds()">${pick({ sc: "清空", tc: "清空", en: "Clear" })}</button>
+  `;
+}
+
+function openCompareModal() {
+  const funds = getCurrentPlanFundsScored();
+  const chosen = state.compareList.map(id => funds.find(f => f.fund_id === id)).filter(Boolean);
+  if (!chosen.length) return;
+
+  const cols = chosen.map(f => ({ f, prof: decodeFundProfile(f), m: f.metrics || {} }));
+  const row = (label, fn) => `<tr><th>${label}</th>${cols.map(c => `<td>${fn(c)}</td>`).join("")}</tr>`;
+
+  document.getElementById("compareModalBody").innerHTML = `
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>${pick({ sc: "对比维度", tc: "對比維度", en: "Dimension" })}</th>
+          ${cols.map(({ f }) => `
+            <th style="width:${Math.floor(82 / cols.length)}%; color:var(--text-1);">
+              <div class="mono" style="color:var(--blue-text); font-size:12px;">${escHtml(f.fund_id)} · ${escHtml(f.ccy)}</div>
+              <div style="font-size:13.5px; margin-top:2px;">${escHtml(getFundPrimaryName(f))}</div>
+              <div style="font-size:11px; color:var(--text-3); font-weight:500;">${escHtml(getManagerName(f))}</div>
+            </th>
+          `).join("")}
+        </tr>
+      </thead>
+      <tbody>
+        ${row(pick({ sc: "风险温度计", tc: "風險溫度計", en: "Risk Tier" }), ({ prof }) => `<span class="risk-pill ${prof.riskMap.cls}">${escHtml(prof.riskMap[state.lang] || prof.riskMap.sc)}</span>`)}
+        ${row(pick({ sc: "组合角色", tc: "組合角色", en: "Portfolio Role" }), ({ prof }) => `<strong>${escHtml(prof.roleBadge)}</strong><div class="muted" style="font-size:11.5px; margin-top:3px;">${escHtml(prof.roleFit)}</div>`)}
+        ${row(pick({ sc: "白话投向", tc: "白話投向", en: "Invests In" }), ({ prof }) => escHtml(prof.investsIn))}
+        ${row(pick({ sc: "收益来源", tc: "回報來源", en: "Return Engine" }), ({ f, prof }) => `${getReturnStyleBadge(f)}<div style="margin-top:4px; font-size:12px; color:var(--text-2);">${escHtml(prof.returnEngine)}</div>`)}
+        ${row(pick({ sc: "1Y 含息总回报", tc: "1Y 含息總回報", en: "1Y Total Return" }), ({ m }) => m.verified_history ? `<strong class="mono ${m.ret_1y >= 0 ? "text-up" : "text-down"}" style="font-size:15px;">${fmtPct(m.ret_1y)}</strong><div class="muted mono" style="font-size:11px;">${pick({ sc: "纯净值", tc: "純淨值", en: "Price" })} ${fmtPct(m.ret_1y_price ?? m.ret_1y)}</div>` : `<span class="muted">${t("clickCompute")}</span>`)}
+        ${row(pick({ sc: "12M 官方派息率", tc: "12M 官方派息率", en: "12M Official Yield" }), ({ f, m }) => { const y = (m.div_yield_12m ?? f.div_yield_12m) || 0; return y > 0 ? `<strong class="mono" style="color:var(--gold-text); font-size:14px;">💰 ${y.toFixed(2)}%</strong>` : `<span class="muted">0% (${t("styleTagGrowth")})</span>`; })}
+        ${row(pick({ sc: "年化波动 / 最大回撤", tc: "年化波動 / 最大回撤", en: "Vol / Max DD" }), ({ m }) => m.verified_history ? `<span class="mono">${m.ann_vol}%</span> / <span class="mono text-down">${m.max_dd}%</span>` : `<span class="muted">--</span>`)}
+        ${row(pick({ sc: "CIO 五维得分", tc: "CIO 五維得分", en: "CIO 5D Score" }), ({ f }) => `<strong class="mono" style="font-size:15px; color:var(--green-text);">${f.total_score}</strong> / 100`)}
+        ${row(pick({ sc: "快捷操作", tc: "快捷操作", en: "Actions" }), ({ f }) => `<button class="btn sm primary" onclick="closeCompareModal(); openFundModal('${f.fund_id}')">📈 ${t("btnDeepShort")}</button>`)}
+      </tbody>
+    </table>
+  `;
+
+  // Equal-weight blended preview when 2+ verified funds are compared
+  const blendEl = document.getElementById("compareBlendBox");
+  const verCols = cols.filter(c => c.m && c.m.verified_history && c.m.ret_1y !== null);
+  const uniqBuckets = new Set(cols.map(c => c.prof.bucketId)).size;
+  if (blendEl && cols.length >= 2) {
+    blendEl.style.display = "block";
+    const avgTot = verCols.length ? (verCols.reduce((a, c) => a + c.m.ret_1y, 0) / verCols.length) : null;
+    const avgYld = cols.reduce((a, c) => a + ((c.m.div_yield_12m ?? c.f.div_yield_12m) || 0), 0) / cols.length;
+    const avgVol = verCols.length ? (verCols.reduce((a, c) => a + (c.m.ann_vol || 0), 0) / verCols.length) : null;
+    const divVerdict = uniqBuckets >= 2
+      ? pick({ sc: `✅ 跨了 ${uniqBuckets} 个不同资产篮子，具备良好的分散互补效果。`, tc: `✅ 跨了 ${uniqBuckets} 個不同資產籃子，具備良好的分散互補效果。`, en: `✅ Spans ${uniqBuckets} distinct asset baskets — strong cross-asset diversification.` })
+      : pick({ sc: "⚠️ 所选基金均属于同一资产篮子，建议搭配 1 只低波债基或货币仓平衡波动。", tc: "⚠️ 所選基金均屬於同一資產籃子，建議搭配 1 隻低波債基或貨幣倉平衡波動。", en: "⚠️ All selected funds sit in the same basket — consider pairing with a bond or cash sleeve." });
+    blendEl.innerHTML = `
+      <strong>🧩 ${pick({ sc: `等权搭配速算参考（每只约 ${Math.round(100 / cols.length)}%）`, tc: `等權搭配速算參考（每隻約 ${Math.round(100 / cols.length)}%）`, en: `Equal-Weight Mix Preview (~${Math.round(100 / cols.length)}% each)` })}</strong>：
+      ${avgTot !== null ? `${pick({ sc: "组合近 1Y 含息参考回报", tc: "組合近 1Y 含息參考回報", en: "Blended 1Y Total Return" })} <strong class="mono ${avgTot >= 0 ? "text-up" : "text-down"}">${fmtPct(avgTot)}</strong> · ` : ""}
+      ${pick({ sc: "平均年化派息率", tc: "平均年化派息率", en: "Avg Dividend Yield" })} <strong class="mono" style="color:var(--gold-text);">${avgYld.toFixed(2)}%</strong>
+      ${avgVol !== null ? ` · ${pick({ sc: "简单平均波动率", tc: "簡單平均波動率", en: "Simple Avg Vol" })} <strong class="mono">${avgVol.toFixed(1)}%</strong>` : ""}
+      <div style="margin-top:4px;">${divVerdict}</div>
+    `;
+  } else if (blendEl) {
+    blendEl.style.display = "none";
+  }
+
+  document.getElementById("compareModal").classList.add("open");
+}
+
+function closeCompareModal() {
+  document.getElementById("compareModal")?.classList.remove("open");
+}
+
 function renderModalSkeleton(fund) {
+  const prof = decodeFundProfile(fund);
   document.getElementById("modalTitle").textContent = getFundPrimaryName(fund);
   document.getElementById("modalSub").textContent = state.lang === "en"
     ? `${getManagerName(fund)} · ${state.currentPlan} / ${fund.fund_id}`
     : `${fund.name_en} · ${getManagerName(fund)} · ${state.currentPlan} / ${fund.fund_id}`;
   document.getElementById("modalTags").innerHTML = `
     <span class="tag mono">${escHtml(fund.fund_id)}</span>
+    <span class="risk-pill ${prof.riskMap.cls}">${escHtml(prof.riskMap[state.lang] || prof.riskMap.sc)}</span>
     <span class="tag">${escHtml(getSectorName(fund))}</span>
     ${getReturnStyleBadge(fund)}
     <span class="tag mono">${escHtml(fund.ccy)} · NAV ${fund.nav ?? "--"} (${fund.valuation_date || "--"})</span>
   `;
+  renderModalDecoder(fund);
+  updateModalCompareBtn(fund);
   const divWrap = document.getElementById("modalDivHistoryWrap");
   if (divWrap) divWrap.style.display = "none";
   const docUrl = getDocUrl(fund) || "https://www.axa.com.hk/en/fund-prices";
@@ -2020,6 +2673,7 @@ async function renderModalHistory(fund, hist) {
     <div class="kpi-box"><div class="kpi-label">${t("kpiMddSharpe")}</div><div class="kpi-value mono"><span class="text-down">${m.max_dd ?? "--"}%</span> <span class="muted">/</span> ${m.sharpe ?? "--"}</div></div>
   `;
 
+  renderModalDecoder(fund);
   renderModalDividendPanel(fund, hist, m, payouts);
 
   const yrs = m.yearly_returns || {};
