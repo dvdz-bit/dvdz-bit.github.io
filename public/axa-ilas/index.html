@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="AXA ILAS" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="./manifest.webmanifest?v=202612201915" />
-  <link rel="icon" type="image/png" href="./favicon.png?v=202612201915" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612201915" />
+  <link rel="manifest" href="./manifest.webmanifest?v=202612201935" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=202612201935" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612201935" />
   <script>
     (function () {
       try {
@@ -2352,6 +2352,215 @@
       border-top: 1px solid var(--border);
       text-align: left;
     }
+
+    /* ==================== TWO-ENGINE POLICY SYNERGY PLANNER ==================== */
+    .syn-card {
+      border-top: 2px solid var(--axa-sky);
+      background: linear-gradient(160deg, rgba(0, 0, 143, 0.14) 0%, var(--bg-card) 42%);
+    }
+    html[data-theme="light"] .syn-card {
+      border-top: 3px solid #00008f;
+      background: linear-gradient(160deg, #f8faff 0%, #ffffff 38%);
+    }
+    .syn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold-text);
+      border: 1px solid rgba(245, 158, 11, 0.30);
+      margin-bottom: 6px;
+    }
+    .syn-quote {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.6;
+      border-left: 2.5px solid var(--axa-sky);
+      padding-left: 11px;
+      margin: 6px 0 14px;
+      max-width: 860px;
+    }
+    html[data-theme="light"] .syn-quote { border-left-color: #00008f; color: #334155; }
+    .syn-scene-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .syn-scene-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-inset);
+      color: var(--text-2);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .syn-scene-btn:hover { border-color: var(--axa-sky); color: var(--text-1); }
+    .syn-scene-btn.active {
+      background: linear-gradient(135deg, #00008f, #1d4ed8);
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 143, 0.24);
+    }
+    html[data-theme="light"] .syn-scene-btn { background: #f8fafc; border-color: rgba(15, 23, 42, 0.10); color: #334155; }
+    html[data-theme="light"] .syn-scene-btn.active { color: #ffffff; }
+
+    .syn-timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 768px) { .syn-timeline { grid-template-columns: 1fr; gap: 7px; } }
+    .syn-step {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    html[data-theme="light"] .syn-step { background: #f8fafc; border-color: rgba(15, 23, 42, 0.08); }
+    .syn-step-k {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--blue-text);
+      margin-bottom: 3px;
+    }
+    .syn-step-v {
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.48;
+    }
+
+    .syn-body {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.92fr) 1.38fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .syn-body { grid-template-columns: 1fr; }
+      .syn-results { order: -1; }
+    }
+    .syn-controls {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+    html[data-theme="light"] .syn-controls { background: #f8fafc; border-color: rgba(15, 23, 42, 0.08); }
+    .syn-ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 5px;
+    }
+    .syn-ctrl-val {
+      font-weight: 800;
+      color: var(--blue-text);
+      font-size: 13px;
+    }
+    .syn-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .syn-chip {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-2);
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .syn-chip:hover, .syn-chip.active {
+      border-color: var(--axa-sky);
+      color: var(--blue-text);
+      background: rgba(37, 99, 235, 0.12);
+    }
+    html[data-theme="light"] .syn-chip { background: #ffffff; border-color: rgba(15, 23, 42, 0.11); }
+    html[data-theme="light"] .syn-chip.active { background: #eff6ff; border-color: #00008f; color: #00008f; }
+    .syn-num-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .syn-num-input {
+      width: 116px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-2);
+      color: var(--text-1);
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+    html[data-theme="light"] .syn-num-input { background: #ffffff; border-color: rgba(15, 23, 42, 0.16); }
+    .syn-note { font-size: 11px; color: var(--text-3); margin-top: 4px; line-height: 1.45; }
+    .syn-adv-box {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      display: grid;
+      gap: 10px;
+    }
+    .syn-results {
+      display: grid;
+      gap: 12px;
+    }
+    .syn-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) { .syn-kpi-grid { grid-template-columns: 1fr; gap: 8px; } }
+    .syn-engine-banner {
+      background: rgba(37, 99, 235, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+    html[data-theme="light"] .syn-engine-banner {
+      background: #f0f6ff;
+      border-color: rgba(0, 0, 143, 0.16);
+      color: #1e293b;
+    }
+    .syn-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .syn-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
@@ -2359,7 +2568,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <a class="brand-logo" href="./" title="AXA HK ILAS Research Hub">
-          <img src="./logo.png?v=202612201915" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
+          <img src="./logo.png?v=202612201935" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
         </a>
         <div>
           <div class="brand-title">
@@ -2525,6 +2734,7 @@
         <div class="funds-subnav-links">
           <button type="button" class="subnav-pill" onclick="scrollToFundsSection('secGoalTop6')" data-i18n="subnavGoal">目标与 Top 6</button>
           <button type="button" class="subnav-pill" onclick="scrollToFundsSection('divVisualCard')" data-i18n="subnavDiv">分红 vs 波动</button>
+          <button type="button" class="subnav-pill" onclick="scrollToFundsSection('secPolicySynergy')" data-i18n="subnavSynergy">保单协同规划</button>
           <button type="button" class="subnav-pill" onclick="scrollToFundsSection('secFundExplorer')" data-i18n="subnavExplorer">全量基金库</button>
         </div>
         <button type="button" class="btn sm primary" onclick="openPortfolioQuick()" data-i18n="btnOpenSimQuick">组合配置模拟器</button>
@@ -2698,6 +2908,176 @@
         </div>
       </div>
 
+      <!-- NEW: Two-Engine Policy Synergy & Cashflow Planner (AXA ILAS = Protagonist) -->
+      <div class="card syn-card" id="secPolicySynergy">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <div class="syn-badge" data-i18n="synBadge">保险进阶玩法 · 增值 × 分红双引擎</div>
+            <div class="card-title" data-i18n="synTitle">AXA 投连险进阶规划：家庭保单与长期现金流引擎</div>
+          </div>
+          <div class="seg" role="group" aria-label="Stress Test Mode">
+            <button type="button" id="btnSynBase" class="active" onclick="setSynStress(1.0)" data-i18n="synStressBase">基准情景</button>
+            <button type="button" id="btnSynStress" onclick="setSynStress(0.75)" data-i18n="synStress75">保守压测 ×75%</button>
+          </div>
+        </div>
+
+        <div class="syn-quote" data-i18n="synQuote">
+          投连险不是拿来像炒股一样追涨杀跌——无论您 20 岁起步还是 40 岁规划，它都是保险体系的进阶工具：前期靠「全球基金增值」把本金池滚大，中后期靠「高息派息」帮您分担医疗续保、危疾供款或退休现金流。
+        </div>
+
+        <div class="syn-scene-bar" id="synSceneBar">
+          <button type="button" class="syn-scene-btn active" id="synScMedical" onclick="setSynScene('medical')" data-i18n="synScMedical">自愿医保 / 医疗险续保</button>
+          <button type="button" class="syn-scene-btn" id="synScCiLife" onclick="setSynScene('cilife')" data-i18n="synScCiLife">危疾 / 人寿保费接棒</button>
+          <button type="button" class="syn-scene-btn" id="synScRetire" onclick="setSynScene('retire')" data-i18n="synScRetire">退休被动现金流</button>
+          <button type="button" class="syn-scene-btn" id="synScEdu" onclick="setSynScene('edu')" data-i18n="synScEdu">教育金 / 自由定制</button>
+        </div>
+
+        <div class="syn-timeline" id="synTimeline"></div>
+
+        <div class="syn-body">
+          <!-- Left: Floating Intuitive Inputs -->
+          <div class="syn-controls">
+            <div>
+              <div class="syn-ctrl-head">
+                <span data-i18n="synLblAge">1. 投保起步年龄（18–60 岁浮动）</span>
+                <span class="syn-ctrl-val mono" id="synValAge">35 岁</span>
+              </div>
+              <input type="range" id="synSlAge" min="18" max="60" step="1" value="35" oninput="onSynAgeInput(this.value)" />
+              <div class="syn-quick-row">
+                <button type="button" class="syn-chip" id="synAge25" onclick="applySynAgePreset(25)" data-i18n="synAge25">25 岁 · 职场起步</button>
+                <button type="button" class="syn-chip active" id="synAge35" onclick="applySynAgePreset(35)" data-i18n="synAge35">35 岁 · 家庭主力</button>
+                <button type="button" class="syn-chip" id="synAge45" onclick="applySynAgePreset(45)" data-i18n="synAge45">45 岁 · 提前规划</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="syn-ctrl-head">
+                <span id="synLblTarget">2. 目标年度保费 / 现金流支出（HKD）</span>
+                <span class="syn-ctrl-val mono" id="synValTarget">HK$10,000/年</span>
+              </div>
+              <div class="syn-num-row">
+                <input type="number" id="synInTarget" class="syn-num-input mono" value="10000" min="2000" max="500000" step="1000" oninput="onSynTargetInput(this.value)" />
+                <div class="syn-quick-row" id="synTargetPresets" style="margin-top:0;"></div>
+              </div>
+              <div class="syn-note" data-i18n="synTargetRefNote">以上档位仅为香港市场常见情景参考，并非任何特定保单官方费率表，可按您实际保单自由输入。</div>
+            </div>
+
+            <div>
+              <div class="syn-ctrl-head">
+                <span data-i18n="synLblPayMode">3. AXA 投连险供款方式（HKD）</span>
+                <span class="syn-ctrl-val mono" id="synValTotalPaid">--</span>
+              </div>
+              <div class="seg" role="group" style="margin-bottom:8px;">
+                <button type="button" id="btnSynRegular" class="active" onclick="setSynPayMode('regular')" data-i18n="synPayRegular">每年期缴供款</button>
+                <button type="button" id="btnSynLump" onclick="setSynPayMode('lump')" data-i18n="synPayLump">一次性整付</button>
+              </div>
+              <div id="synRegularRow" class="syn-num-row">
+                <input type="number" id="synInAnnual" class="syn-num-input mono" value="36000" min="6000" max="1000000" step="3000" oninput="onSynAnnualInput(this.value)" />
+                <span class="muted" style="font-size:12px;">×</span>
+                <select id="synSelYears" class="bench-select" onchange="onSynPayYearsChange(this.value)">
+                  <option value="5">5 年</option>
+                  <option value="10" selected>10 年</option>
+                  <option value="15">15 年</option>
+                  <option value="20">20 年</option>
+                </select>
+                <span class="muted mono" id="synMonthlyHint" style="font-size:11.5px;">(月供 HK$3,000)</span>
+              </div>
+              <div id="synLumpRow" class="syn-num-row" style="display:none;">
+                <input type="number" id="synInLump" class="syn-num-input mono" value="250000" min="50000" max="10000000" step="10000" oninput="onSynLumpInput(this.value)" />
+                <div class="syn-quick-row" style="margin-top:0;">
+                  <button type="button" class="syn-chip" onclick="setSynLumpVal(200000)">HK$20万</button>
+                  <button type="button" class="syn-chip" onclick="setSynLumpVal(350000)">HK$35万</button>
+                  <button type="button" class="syn-chip" onclick="setSynLumpVal(500000)">HK$50万</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="syn-ctrl-head">
+                <span data-i18n="synLblEngines">4. 双引擎参考回报（扣费前）</span>
+                <button type="button" class="syn-chip active" onclick="syncSynRatesFromAxa()" data-i18n="btnSynSyncAxa">同步当前 AXA 真实基金池</button>
+              </div>
+              <div style="display:grid; gap:8px;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-2); margin-bottom:2px;">
+                    <span data-i18n="synEngine1Lbl">引擎① 前期增值积累年化</span>
+                    <strong class="mono" id="synValGrowth">7.5%</strong>
+                  </div>
+                  <input type="range" id="synSlGrowth" min="3.0" max="11.0" step="0.5" value="7.5" oninput="onSynGrowthInput(this.value)" />
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-2); margin-bottom:2px;">
+                    <span data-i18n="synEngine2Lbl">引擎② 后期派息承接年率</span>
+                    <strong class="mono" id="synValDiv" style="color:var(--gold-text);">7.5%</strong>
+                  </div>
+                  <input type="range" id="synSlDiv" min="3.0" max="10.5" step="0.5" value="7.5" oninput="onSynDivInput(this.value)" />
+                </div>
+              </div>
+              <div class="syn-note mono" id="synFeeSummary">--</div>
+            </div>
+
+            <div>
+              <button type="button" class="btn sm" id="btnSynAdvToggle" onclick="toggleSynAdvanced()" style="width:100%; justify-content:space-between;">
+                <span data-i18n="synAdvToggle">高级精算参数（转换年限 · 通胀 · 费率 · 储蓄险对照）</span>
+                <span id="synAdvArrow">▾</span>
+              </button>
+              <div class="syn-adv-box" id="synAdvBox" style="display:none; margin-top:10px;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-2);">
+                    <span data-i18n="synAdvSwitchLbl">前期增值滚存年数（之后切换派息承接）</span>
+                    <strong class="mono" id="synValSwitch">12 年</strong>
+                  </div>
+                  <input type="range" id="synSlSwitch" min="5" max="25" step="1" value="12" oninput="onSynSwitchInput(this.value)" />
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-2);">
+                    <span data-i18n="synAdvInflLbl">目标支出基准年增幅</span>
+                    <strong class="mono" id="synValInfl">6.5%</strong>
+                  </div>
+                  <input type="range" id="synSlInfl" min="0" max="9.0" step="0.5" value="6.5" oninput="onSynInflInput(this.value)" />
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-2);">
+                    <span data-i18n="synAdvFeeLbl">估算保单综合年费拖累</span>
+                    <strong class="mono" id="synValFee">1.35%</strong>
+                  </div>
+                  <input type="range" id="synSlFee" min="0.8" max="2.2" step="0.05" value="1.35" oninput="onSynFeeInput(this.value)" />
+                </div>
+                <label class="check-label" style="font-size:12px;">
+                  <input type="checkbox" id="chkSynSavingsRef" onchange="renderPolicySynergy()" />
+                  <span data-i18n="synAdvSavingsRef">叠加传统储蓄险参考对照线（仅作稳健对照）</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 3 Conclusion KPIs + Dual-Engine Breakdown + Interactive Area Chart -->
+          <div class="syn-results">
+            <div class="syn-kpi-grid" id="synKpiGrid"></div>
+            <div class="syn-engine-banner" id="synEngineBanner"></div>
+            <div class="chart-wrap" style="margin-bottom:0;">
+              <div class="chart-hover">
+                <span id="synChartRangeInfo">--</span>
+                <span class="mono" id="synChartHoverVal" style="color:var(--blue-text); font-weight:700;">--</span>
+              </div>
+              <div class="legend-row" id="synChartLegend" style="margin-bottom:6px; font-size:11.5px;"></div>
+              <div id="synSvgChartBox" style="width:100%; height:245px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="syn-footer">
+          <div style="font-size:11.5px; color:var(--text-3); max-width:560px; line-height:1.5;" data-i18n="synCompliance">
+            情景演示仅供参考（非任何特定产品官方费率表或保单利益说明）；投资回报、派息及医疗续保保费均属非保证，部分派息可能从资本中拨付；实际配置须完成 FNA 与 RPQ 评估。
+          </div>
+          <div class="syn-cta-group">
+            <button type="button" class="btn sm" onclick="jumpToAxaGoal('balanced')" data-i18n="btnSynPickGrowth">挑前期增值基金（平衡/成长）→</button>
+            <button type="button" class="btn sm primary" onclick="jumpToAxaGoal('income')" data-i18n="btnSynPickIncome">挑后期高息派息 Top 6 →</button>
+            <button type="button" class="btn sm btn-wechat" onclick="openWechatForSynergy()" data-i18n="btnSynWechat">微信复盘此规划</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Full Fund Explorer with 5-Bucket Visual Shelf Map -->
       <div class="card" id="secFundExplorer">
         <div class="card-header">
@@ -2771,6 +3151,14 @@
             <button class="channel-btn" id="chVip" onclick="selectChannel('vip')">
               <strong data-i18n="chVip">💎 VIP 持仓检视私信</strong>
               <span data-i18n="chVipSub">针对已持有星耀/隽宇II保单客户的再平衡建议</span>
+            </button>
+            <button class="channel-btn" id="chSynergy" onclick="selectChannel('synergy')">
+              <strong data-i18n="chSynergy">🛡️ 保单协同破冰科普（医疗/危疾→投连险）</strong>
+              <span data-i18n="chSynergySub">跳出炒股思维，讲透「增值×分红」双引擎养保单</span>
+            </button>
+            <button class="channel-btn" id="chObjection" onclick="selectChannel('objection')">
+              <strong data-i18n="chObjection">🎯 一对一异议破解话术（风控 & 储蓄险对比）</strong>
+              <span data-i18n="chObjectionSub">回应“怕波动风险大”及“为什么不只买储蓄险”</span>
             </button>
           </div>
 
@@ -2864,7 +3252,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
     <footer class="site-footer">
       <div class="footer-brand">
-        <img src="./logo.png?v=202612201915" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
+        <img src="./logo.png?v=202612201935" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
         <span data-i18n="footerCredit">AXA HK ILAS Hub · 香港安盛投连险量化投研与含息数据平台（仅供研究与一般资讯参考，非投资建议或保单招揽）</span>
       </div>
       <div class="footer-links">
@@ -2984,7 +3372,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
     <div class="modal" style="max-width:500px;">
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:12px;">
-          <img src="./apple-touch-icon.png?v=202612201915" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
+          <img src="./apple-touch-icon.png?v=202612201935" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
           <div>
             <h2 style="font-size:17px; font-weight:800;" data-i18n="pwaModalTitle">添加到手机主屏幕（独立 App 模式）</h2>
             <div style="font-size:12px; color:var(--text-3);" data-i18n="pwaModalSub">桌面直接显示专属 Logo，全屏秒开、数据自动同步</div>
@@ -3072,7 +3460,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
         <button class="btn sm" onclick="closeWechatModal()">✕</button>
       </div>
       <div class="wechat-qr-frame">
-        <img src="./wechat-qr.png?v=202612201915" alt="WeChat QR Code" />
+        <img src="./wechat-qr.png?v=202612201935" alt="WeChat QR Code" />
       </div>
       <div style="font-size:12px; color:var(--text-2); margin-bottom:10px;" data-i18n="wechatScanTip">手机端可长按图片识别二维码，或截图保存后在微信扫一扫打开</div>
       <div class="wechat-inquiry-box" id="wechatInquiryWrap" style="display:none;">
@@ -3098,6 +3486,10 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
       <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
       <span data-i18n="mobTabFunds">AXA 基金</span>
     </button>
+    <button type="button" class="mob-tab-btn" id="mobTabCopy" data-tab="copy" onclick="switchTab('copy')" style="display:none;">
+      <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span data-i18n="mobTabCopy">话术</span>
+    </button>
     <button type="button" class="mob-tab-btn" data-tab="sources" onclick="switchTab('sources')">
       <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
       <span data-i18n="mobTabSources">数据方法</span>
@@ -3110,7 +3502,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
   <div id="toast" class="toast"></div>
 
   <!-- Optional offline snapshot fallback -->
-  <script src="./initial_data.js?v=202612201915"></script>
-  <script src="./app.js?v=202612201915"></script>
+  <script src="./initial_data.js?v=202612201935"></script>
+  <script src="./app.js?v=202612201935"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@ const I18N = {
     btnMobInfo: "ⓘ 简介",
     mobTabMarket: "全球大盘",
     mobTabFunds: "AXA 基金",
+    mobTabCopy: "话术库",
     mobTabSources: "数据方法",
     newsTitle: "市场异动驱动头条 · Why Markets Are Moving",
     newsSub: "CNBC / Yahoo Finance / BBC 免费直读 + WSJ 摘要免登录 · 仅筛选 12 项大盘相关宏观催化 · 每 10 分钟同步",
@@ -63,7 +64,42 @@ const I18N = {
     btnBridgeExplore: "进入全部 AXA 基金 →",
     subnavGoal: "目标与 Top 6",
     subnavDiv: "分红 vs 波动",
+    subnavSynergy: "保单协同规划",
     subnavExplorer: "全量基金库",
+    synBadge: "保险进阶玩法 · 增值 × 分红双引擎",
+    synTitle: "AXA 投连险进阶规划：家庭保单与长期现金流引擎",
+    synStressBase: "基准情景",
+    synStress75: "保守压测 ×75%",
+    synQuote: "投连险不是拿来像炒股一样追涨杀跌——无论您 20 岁起步还是 40 岁规划，它都是保险体系的进阶工具：前期靠「全球基金增值」把本金池滚大，中后期靠「高息派息」帮您分担医疗续保、危疾供款或退休现金流。",
+    synScMedical: "自愿医保 / 医疗险续保",
+    synScCiLife: "危疾 / 人寿保费接棒",
+    synScRetire: "退休被动现金流",
+    synScEdu: "教育金 / 自由定制",
+    synLblAge: "1. 投保起步年龄（18–60 岁浮动）",
+    synAge25: "25 岁 · 职场起步",
+    synAge35: "35 岁 · 家庭主力",
+    synAge45: "45 岁 · 提前规划",
+    synTargetRefNote: "以上档位仅为香港市场常见情景参考，并非任何特定保单官方费率表，可按您实际保单自由输入。",
+    synLblPayMode: "3. AXA 投连险供款方式（HKD）",
+    synPayRegular: "每年期缴供款",
+    synPayLump: "一次性整付",
+    synLblEngines: "4. 双引擎参考回报（扣费前）",
+    btnSynSyncAxa: "同步当前 AXA 真实基金池",
+    synEngine1Lbl: "引擎① 前期增值积累年化",
+    synEngine2Lbl: "引擎② 后期派息承接年率",
+    synAdvToggle: "高级精算参数（转换年限 · 通胀 · 费率 · 储蓄险对照）",
+    synAdvSwitchLbl: "前期增值滚存年数（之后切换派息承接）",
+    synAdvInflLbl: "目标支出基准年增幅",
+    synAdvFeeLbl: "估算保单综合年费拖累",
+    synAdvSavingsRef: "叠加传统储蓄险参考对照线（仅作稳健对照）",
+    synCompliance: "情景演示仅供参考（非任何特定产品官方费率表或保单利益说明）；投资回报、派息及医疗续保保费均属非保证，部分派息可能从资本中拨付；实际配置须完成 FNA 与 RPQ 评估。",
+    btnSynPickGrowth: "挑前期增值基金（平衡/成长）→",
+    btnSynPickIncome: "挑后期高息派息 Top 6 →",
+    btnSynWechat: "微信复盘此规划",
+    chSynergy: "🛡️ 保单协同破冰科普（医疗/危疾→投连险）",
+    chSynergySub: "跳出炒股思维，讲透「增值×分红」双引擎养保单",
+    chObjection: "🎯 一对一异议破解话术（风控 & 储蓄险对比）",
+    chObjectionSub: "回应“怕波动风险大”及“为什么不只买储蓄险”",
     simModalTitle: "AXA 组合配置模拟器 & 横向对比",
     simModalSub: "自由调配 2–5 只安盛基金权重与模拟金额，实时合成近 1 年含息回测曲线、月均派息现金流与最大回撤",
     simTabBuilder: "组合模拟器",
@@ -268,6 +304,7 @@ const I18N = {
     btnMobInfo: "ⓘ 簡介",
     mobTabMarket: "環球大市",
     mobTabFunds: "AXA 基金",
+    mobTabCopy: "話術庫",
     mobTabSources: "數據方法",
     newsTitle: "市場異動驅動頭條 · Why Markets Are Moving",
     newsSub: "CNBC / Yahoo Finance / BBC 免費直讀 + WSJ 摘要免登入 · 僅篩選 12 項大市相關宏觀催化 · 每 10 分鐘同步",
@@ -316,7 +353,42 @@ const I18N = {
     btnBridgeExplore: "進入全部 AXA 基金 →",
     subnavGoal: "目標與 Top 6",
     subnavDiv: "分紅 vs 波動",
+    subnavSynergy: "保單協同規劃",
     subnavExplorer: "全量基金庫",
+    synBadge: "保險進階玩法 · 增值 × 分紅雙引擎",
+    synTitle: "AXA 投連險進階規劃：家庭保單與長期現金流引擎",
+    synStressBase: "基準情景",
+    synStress75: "保守壓測 ×75%",
+    synQuote: "投連險唔係拎嚟當股票追升殺跌——無論您 20 歲起步定係 40 歲規劃，佢都係保險體系嘅進階工具：前期靠「環球基金增值」將本金池滾大，中後期靠「高息派息」幫您分擔醫療續保、危疾供款或退休現金流。",
+    synScMedical: "自願醫保 / 醫療險續保",
+    synScCiLife: "危疾 / 人壽保費接棒",
+    synScRetire: "退休被動現金流",
+    synScEdu: "教育金 / 自由訂製",
+    synLblAge: "1. 投保起步年齡（18–60 歲浮動）",
+    synAge25: "25 歲 · 職場起步",
+    synAge35: "35 歲 · 家庭主力",
+    synAge45: "45 歲 · 提前規劃",
+    synTargetRefNote: "以上檔位僅為香港市場常見情景參考，並非任何特定保單官方費率表，可按您實際保單自由輸入。",
+    synLblPayMode: "3. AXA 投連險供款方式（HKD）",
+    synPayRegular: "每年期繳供款",
+    synPayLump: "一次性整付",
+    synLblEngines: "4. 雙引擎參考回報（扣費前）",
+    btnSynSyncAxa: "同步當前 AXA 真實基金池",
+    synEngine1Lbl: "引擎① 前期增值累積年化",
+    synEngine2Lbl: "引擎② 後期派息承接年率",
+    synAdvToggle: "高級精算參數（轉換年限 · 通脹 · 費率 · 儲蓄險對照）",
+    synAdvSwitchLbl: "前期增值滾存年數（之後切換派息承接）",
+    synAdvInflLbl: "目標支出基準年增幅",
+    synAdvFeeLbl: "估算保單綜合年費拖累",
+    synAdvSavingsRef: "疊加傳統儲蓄險參考對照線（僅作穩健對照）",
+    synCompliance: "情景演示僅供參考（非任何特定產品官方費率表或保單利益說明）；投資回報、派息及醫療續保保費均屬非保證，部分派息可能從資本中撥付；實際配置須完成 FNA 與 RPQ 評估。",
+    btnSynPickGrowth: "揀前期增值基金（平衡/成長）→",
+    btnSynPickIncome: "揀後期高息派息 Top 6 →",
+    btnSynWechat: "微信覆盤此規劃",
+    chSynergy: "🛡️ 保單協同破冰科普（醫療/危疾→投連險）",
+    chSynergySub: "跳出炒股思維，講透「增值×分紅」雙引擎養保單",
+    chObjection: "🎯 一對一異議破解話術（風控 & 儲蓄險對比）",
+    chObjectionSub: "回應「怕波動風險大」及「點解唔只買儲蓄險」",
     simModalTitle: "AXA 組合配置模擬器 & 橫向對比",
     simModalSub: "自由調配 2–5 隻安盛基金權重與模擬金額，即時合成近 1 年含息回測曲線、月均派息現金流與最大回撤",
     simTabBuilder: "組合模擬器",
@@ -521,6 +593,7 @@ const I18N = {
     btnMobInfo: "ⓘ Info",
     mobTabMarket: "Markets",
     mobTabFunds: "AXA Funds",
+    mobTabCopy: "Scripts",
     mobTabSources: "Data",
     newsTitle: "Why Markets Are Moving · Curated Headlines",
     newsSub: "CNBC / Yahoo Finance / BBC free full articles + WSJ key summaries · Filtered for our 12 benchmarks · Syncs every 10m",
@@ -569,7 +642,42 @@ const I18N = {
     btnBridgeExplore: "Explore All AXA Funds →",
     subnavGoal: "Goals & Top 6",
     subnavDiv: "Dividend vs Vol",
+    subnavSynergy: "Policy Cashflow",
     subnavExplorer: "Full Fund Library",
+    synBadge: "Advanced ILAS Strategy · Growth × Dividend Dual Engine",
+    synTitle: "AXA ILAS Lifecycle Planner: Funding Protection & Cashflow",
+    synStressBase: "Base Case",
+    synStress75: "Conservative ×75%",
+    synQuote: "An AXA ILAS isn't built for short-term stock picking—whether starting in your 20s or 40s, Engine 1 (Global Growth) enlarges your capital pool early, while Engine 2 (Dividend Income) helps fund rising medical renewals, CI/Life premiums, or retirement cashflow later.",
+    synScMedical: "VHIS / Medical Renewals",
+    synScCiLife: "CI / Life Premium Offset",
+    synScRetire: "Retirement Cashflow",
+    synScEdu: "Education / Custom",
+    synLblAge: "1. Starting Age (Flexible 18–60)",
+    synAge25: "Age 25 · Early Career",
+    synAge35: "Age 35 · Family Core",
+    synAge45: "Age 45 · Pre-Retire",
+    synTargetRefNote: "Presets are illustrative Hong Kong market scenarios only (not official tariff schedules of any specific policy). Enter your own figures freely.",
+    synLblPayMode: "3. AXA ILAS Contribution Mode (HKD)",
+    synPayRegular: "Annual Regular",
+    synPayLump: "Lump Sum",
+    synLblEngines: "4. Dual-Engine Gross Reference Rates",
+    btnSynSyncAxa: "Sync Live AXA Pool Rates",
+    synEngine1Lbl: "Engine 1 · Accumulation Annual Growth",
+    synEngine2Lbl: "Engine 2 · Payout Reference Yield",
+    synAdvToggle: "Advanced Actuarial Controls (Switch Year · Inflation · Fees · Savings Ref)",
+    synAdvSwitchLbl: "Accumulation Years Before Switching to Income",
+    synAdvInflLbl: "Target Outflow Base Annual Growth",
+    synAdvFeeLbl: "Estimated Annual Policy Fee Drag",
+    synAdvSavingsRef: "Overlay Traditional Savings Reference Line (Comparison Only)",
+    synCompliance: "Illustrative scenario only (not an official product tariff or AXA benefit illustration). Investment returns, dividends, and medical renewal premiums are non-guaranteed; dividends may be paid out of capital. Formal FNA & RPQ required.",
+    btnSynPickGrowth: "Pick Growth Funds (Balanced/Growth) →",
+    btnSynPickIncome: "Pick Income Funds (Top 6) →",
+    btnSynWechat: "Review Plan on WeChat",
+    chSynergy: "🛡️ Policy Synergy Icebreaker (Medical/CI → ILAS)",
+    chSynergySub: "Reframe ILAS beyond stock picking via Growth × Dividend dual-engine",
+    chObjection: "🎯 1-on-1 Objection Playbook (Risk & Savings Comparison)",
+    chObjectionSub: "Answer volatility worries and 'Why not just a savings plan?'",
     simModalTitle: "AXA Portfolio Simulator & Comparison",
     simModalSub: "Combine 2–5 AXA funds with custom weights & amount to backtest 1Y dividend-reinvested performance, estimated monthly payouts, and max drawdown",
     simTabBuilder: "Portfolio Simulator",
@@ -827,6 +935,24 @@ const state = {
   simAmount: 100000,
   compareModalTab: "sim",
   wechatInquiryText: "",
+  synergy: {
+    scene: "medical",
+    age: 35,
+    targetAnnual: 10000,
+    targetUserEdited: false,
+    payMode: "regular",
+    annualContrib: 36000,
+    payYears: 10,
+    lumpSum: 250000,
+    growthGross: 7.5,
+    divGross: 7.5,
+    switchYears: 12,
+    switchUserEdited: false,
+    baseInfl: 6.5,
+    feeRate: 1.35,
+    stress: 1.0,
+    advOpen: false
+  },
   sectorFilter: "all",
   divVizFilter: "all",
   marketGroup: "all",
@@ -1025,6 +1151,7 @@ function setTheme(theme, isInit = false) {
     if (document.getElementById("compareModal")?.classList.contains("open") && state.compareModalTab === "sim") {
       renderPortfolioSimulator();
     }
+    renderPolicySynergy();
   }
 }
 
@@ -1097,11 +1224,16 @@ function applyModeLayout() {
     const el = document.getElementById(id);
     if (el) el.style.display = show ? disp : "none";
   };
+  const studioUnlocked = new URLSearchParams(window.location.search).get("studio") === "1";
   setDisp("btnRefresh", !pub);
   setDisp("btnInstallApp", pub && !standalone, "inline-flex");
   setDisp("btnFooterInstall", !standalone, "inline-flex");
   setDisp("btnRefreshMarket", true);
-  setDisp("navTabCopy", !pub);
+  const showCopy = !pub || studioUnlocked;
+  setDisp("navTabCopy", showCopy);
+  setDisp("mobTabCopy", showCopy, "flex");
+  const mBar = document.getElementById("mobileTabBar");
+  if (mBar) mBar.style.gridTemplateColumns = showCopy ? "repeat(4, 1fr)" : "repeat(3, 1fr)";
   setDisp("btnCheckStatus", !pub);
   setDisp("localAdminGrid", !pub);
   setDisp("publicMethodCard", pub, "block");
@@ -2640,6 +2772,7 @@ function renderFundsView() {
   }).join("");
 
   renderDividendVisuals();
+  renderPolicySynergy();
   renderFundTable();
   renderCompareDock();
   renderMarketAxaBridge();
@@ -4523,12 +4656,649 @@ function drawGenericSvgChart({ containerId, hoverElId, series, unitLabel, digits
   });
 }
 
+/* ---------------- TWO-ENGINE POLICY SYNERGY & CASHFLOW PLANNER ---------------- */
+const SYN_SCENES = {
+  medical: {
+    defaultInfl: 6.5,
+    horizonMin: 30,
+    lbl: { sc: "2. 当前医疗险参考年保费（HKD）", tc: "2. 當前醫療險參考年保費（HKD）", en: "2. Current Annual Medical Premium (HKD)" },
+    presets: [
+      { v: 10000, sc: "基础自愿医保 $10k", tc: "基礎自願醫保 $10k", en: "Basic VHIS $10k" },
+      { v: 22000, sc: "中高端半私家 $22k", tc: "中高端半私家 $22k", en: "Semi-Private $22k" },
+      { v: 55000, sc: "高端私家房 $55k", tc: "高端私家房 $55k", en: "Private Ward $55k" }
+    ],
+    steps: {
+      sc: [
+        ["引擎 ① ｜ 前期增值积累期", "医疗保费尚在低位，自费轻松缴付；同时每年期缴 AXA 投连险，借全球一线基金复利把本金池滚大。"],
+        ["转换节点 ｜ 灵活切入派息", "待 10–20 年后医疗险因年龄与通胀爬升至高位，通过 AXA 平台将仓位切换至稳健高息派息基金。"],
+        ["引擎 ② ｜ 后期分红承接期", "用「增值放大后的本金池」持续产生派息现金流，大幅缓释续保压力，同时尽量保留账户本金资产。"]
+      ],
+      tc: [
+        ["引擎 ① ｜ 前期增值累積期", "醫療保費尚處低位，自費輕鬆繳付；同時每年期繳 AXA 投連險，借環球一線基金複利滾大本金池。"],
+        ["轉換節點 ｜ 靈活切入派息", "待 10–20 年後醫療險隨年齡與通脹爬升至高位，透過 AXA 平台轉換至穩健高息派息基金。"],
+        ["引擎 ② ｜ 後期分紅承接期", "以「增值放大後的本金池」持續產生派息現金流，大幅緩釋續保壓力，同時盡量保留帳戶本金資產。"]
+      ],
+      en: [
+        ["Engine 1 · Capital Growth", "Pay affordable early medical premiums out of pocket while funding an AXA ILAS annually into global growth/balanced funds."],
+        ["Lifecycle Switch", "As age-band pricing and medical inflation push renewals higher, switch flexibly within AXA toward income-distributing sleeves."],
+        ["Engine 2 · Dividend Offset", "Recurring payouts from your enlarged capital pool cushion annual renewal bills while aiming to preserve principal."]
+      ]
+    }
+  },
+  cilife: {
+    defaultInfl: 0.0,
+    horizonMin: 25,
+    lbl: { sc: "2. 危疾 / 人寿固定年缴保费（HKD）", tc: "2. 危疾 / 人壽固定年繳保費（HKD）", en: "2. Annual CI / Life Policy Premium (HKD)" },
+    presets: [
+      { v: 25000, sc: "常规危疾 $25k", tc: "常規危疾 $25k", en: "Standard CI $25k" },
+      { v: 50000, sc: "家庭组合 $50k", tc: "家庭組合 $50k", en: "Family Pack $50k" },
+      { v: 100000, sc: "高额人寿 $100k", tc: "高額人壽 $100k", en: "High-Sum Life $100k" }
+    ],
+    steps: {
+      sc: [
+        ["引擎 ① ｜ 黄金收入期滚雪球", "前期靠主动收入缴交固定危疾/人寿保费，同时同步供款 AXA 投连险，靠全球基金增值厚植底仓。"],
+        ["转换节点 ｜ 开启以息养保单", "中后期切换至安盛稳健派息基金池，让投连险每期派息接棒分担刚性保费支出。"],
+        ["引擎 ② ｜ 供满后无缝转养老", "待危疾/人寿保单供款期满后，已放大的投连险本金与派息流直接转为您的退休被动收入。"]
+      ],
+      tc: [
+        ["引擎 ① ｜ 黃金收入期滾雪球", "前期靠主動收入繳交固定危疾/人壽保費，同時供款 AXA 投連險，以環球基金增值厚植底倉。"],
+        ["轉換節點 ｜ 開啟以息養保單", "中後期切換至安盛穩健派息基金池，讓投連險派息接棒分擔剛性保費支出。"],
+        ["引擎 ② ｜ 供滿後無縫轉養老", "待危疾/人壽供款期滿後，已放大的投連險本金與派息流直接轉為您的退休被動收入。"]
+      ],
+      en: [
+        ["Engine 1 · Build the Base", "Cover fixed CI/Life premiums during peak earning years while compounding an AXA ILAS capital sleeve alongside."],
+        ["Income Handover", "Mid-way through the payment term, transition into AXA income funds so recurring dividends help shoulder fixed bills."],
+        ["Engine 2 · Seamless Retirement", "Once protection policies are paid up, your enlarged ILAS capital and cashflow pivot directly into retirement income."]
+      ]
+    }
+  },
+  retire: {
+    defaultInfl: 2.5,
+    horizonMin: 30,
+    lbl: { sc: "2. 期望退休后年度现金流补充（HKD）", tc: "2. 期望退休後年度現金流補充（HKD）", en: "2. Target Annual Retirement Supplement (HKD)" },
+    presets: [
+      { v: 60000, sc: "每月 $5k 补充", tc: "每月 $5k 補充", en: "$5k/mo Boost" },
+      { v: 120000, sc: "每月 $10k 品质", tc: "每月 $10k 品質", en: "$10k/mo Comfort" },
+      { v: 240000, sc: "每月 $20k 自由", tc: "每月 $20k 自由", en: "$20k/mo Freedom" }
+    ],
+    steps: {
+      sc: [
+        ["引擎 ① ｜ 职场复利放大本金", "在 20–50 岁工作期坚持每年期缴供款，借全球股债平衡与成长基金抵御通胀、做大养老底池。"],
+        ["转换节点 ｜ 退休前切换收息", "临近退休节点时，在 AXA 平台一键转入稳健派息债基与高息股基，告别看天吃饭。"],
+        ["引擎 ② ｜ 月月派息发退休工资", "按月领取派息应对退休日常开支，避免熊市被迫低位赎回份额，本金留存可控传承。"]
+      ],
+      tc: [
+        ["引擎 ① ｜ 職場複利放大本金", "於 20–50 歲工作期堅持每年期繳供款，借環球股債平衡與成長基金跑贏通脹、做大養老底池。"],
+        ["轉換節點 ｜ 退休前切換收息", "臨近退休節點時，於 AXA 平台轉入穩健派息債基與高息股基，告別低位贖回壓力。"],
+        ["引擎 ② ｜ 月月派息發退休糧", "按月領取派息應對日常開支，同時保留本金資產作長遠規劃與傳承。"]
+      ],
+      en: [
+        ["Engine 1 · Career Compounding", "Contribute annually across your working years into global growth/balanced funds to outpace inflation."],
+        ["Pre-Retirement Pivot", "Approaching retirement, rotate within AXA into monthly-distributing bond and dividend equity funds."],
+        ["Engine 2 · Monthly Paycheck", "Draw recurring dividends to fund retirement living without selling units in market downturns."]
+      ]
+    }
+  },
+  edu: {
+    defaultInfl: 4.0,
+    horizonMin: 22,
+    lbl: { sc: "2. 未来目标年度开支 / 教育金（HKD）", tc: "2. 未來目標年度開支 / 教育金（HKD）", en: "2. Target Annual Education / Goal Outflow (HKD)" },
+    presets: [
+      { v: 80000, sc: "国际教育 $80k", tc: "國際教育 $80k", en: "Schooling $80k" },
+      { v: 180000, sc: "海外升学 $180k", tc: "海外升學 $180k", en: "Overseas Uni $180k" },
+      { v: 300000, sc: "顶尖名校 $300k", tc: "頂尖名校 $300k", en: "Top Global $300k" }
+    ],
+    steps: {
+      sc: [
+        ["引擎 ① ｜ 提早 10+ 年全球积累", "在目标开支到来前 10–15 年每年定投，利用时间与全球基金增值放大专款账户。"],
+        ["转换节点 ｜ 临近支取降波收息", "在升学或大额支取前切换至低波派息债基，锁定前期增值成果、防范突发暴跌。"],
+        ["引擎 ② ｜ 派息分担开支留余量", "用派息持续补贴年度学费或定制开支，完成后剩余本金可继续滚存作未来支持。"]
+      ],
+      tc: [
+        ["引擎 ① ｜ 提早 10+ 年環球累積", "於目標開支前 10–15 年每年定投，善用時間與環球基金增值放大專款帳戶。"],
+        ["轉換節點 ｜ 臨近支取降波收息", "於升學或大額支取前切換至低波派息債基，鎖定前期增值成果、防範突發回撤。"],
+        ["引擎 ② ｜ 派息補貼開支留餘量", "以派息持續補貼年度學費或自訂開支，完成後剩餘本金可繼續滾存支援未來。"]
+      ],
+      en: [
+        ["Engine 1 · Early Global Accumulation", "Fund annually 10–15 years ahead of tuition or milestone outlays so compounding does the heavy lifting."],
+        ["De-Risk Into Income", "Before withdrawals begin, shift toward lower-volatility income bond funds to shield accumulated gains."],
+        ["Engine 2 · Cashflow Subsidy", "Use steady distributions to cushion annual outlays while preserving surplus capital for future goals."]
+      ]
+    }
+  }
+};
+
+function setSynScene(sceneId) {
+  const cfg = SYN_SCENES[sceneId] || SYN_SCENES.medical;
+  state.synergy.scene = sceneId;
+  state.synergy.baseInfl = cfg.defaultInfl;
+  state.synergy.targetUserEdited = false;
+  state.synergy.targetAnnual = cfg.presets[0].v;
+  if (sceneId === "medical") {
+    state.synergy.targetAnnual = state.synergy.age < 30 ? 6000 : (state.synergy.age < 40 ? 10000 : 18000);
+  }
+  if (!state.synergy.switchUserEdited) {
+    state.synergy.switchYears = sceneId === "retire"
+      ? Math.max(8, Math.min(25, 60 - state.synergy.age))
+      : (state.synergy.age < 30 ? 18 : (state.synergy.age < 40 ? 12 : 10));
+  }
+  ["medical", "cilife", "retire", "edu"].forEach(k => {
+    const id = k === "medical" ? "synScMedical" : k === "cilife" ? "synScCiLife" : k === "retire" ? "synScRetire" : "synScEdu";
+    document.getElementById(id)?.classList.toggle("active", k === sceneId);
+  });
+  const slInfl = document.getElementById("synSlInfl");
+  if (slInfl) slInfl.value = String(state.synergy.baseInfl);
+  const slSw = document.getElementById("synSlSwitch");
+  if (slSw) slSw.value = String(state.synergy.switchYears);
+  const inT = document.getElementById("synInTarget");
+  if (inT) inT.value = String(state.synergy.targetAnnual);
+  renderPolicySynergy();
+}
+
+function setSynStress(factor) {
+  state.synergy.stress = factor < 1 ? 0.75 : 1.0;
+  document.getElementById("btnSynBase")?.classList.toggle("active", state.synergy.stress >= 1);
+  document.getElementById("btnSynStress")?.classList.toggle("active", state.synergy.stress < 1);
+  renderPolicySynergy();
+}
+
+function applySynAgePreset(age) {
+  const sl = document.getElementById("synSlAge");
+  if (sl) sl.value = String(age);
+  onSynAgeInput(age);
+}
+
+function onSynAgeInput(raw) {
+  const age = Math.max(18, Math.min(60, Math.round(Number(raw) || 35)));
+  state.synergy.age = age;
+  if (!state.synergy.targetUserEdited && state.synergy.scene === "medical") {
+    state.synergy.targetAnnual = age < 30 ? 6000 : (age < 40 ? 10000 : 18000);
+    const inT = document.getElementById("synInTarget");
+    if (inT) inT.value = String(state.synergy.targetAnnual);
+  }
+  if (!state.synergy.switchUserEdited) {
+    state.synergy.switchYears = state.synergy.scene === "retire"
+      ? Math.max(8, Math.min(25, 60 - age))
+      : (age < 30 ? 18 : (age < 40 ? 12 : 10));
+    const slSw = document.getElementById("synSlSwitch");
+    if (slSw) slSw.value = String(state.synergy.switchYears);
+  }
+  [25, 35, 45].forEach(p => document.getElementById("synAge" + p)?.classList.toggle("active", age === p));
+  renderPolicySynergy();
+}
+
+function onSynTargetInput(raw) {
+  const v = Math.max(2000, Math.min(1000000, Math.round(Number(raw) || 10000)));
+  state.synergy.targetAnnual = v;
+  state.synergy.targetUserEdited = true;
+  renderPolicySynergy();
+}
+
+function setSynTargetVal(v) {
+  state.synergy.targetAnnual = v;
+  state.synergy.targetUserEdited = true;
+  const inT = document.getElementById("synInTarget");
+  if (inT) inT.value = String(v);
+  renderPolicySynergy();
+}
+
+function setSynPayMode(mode) {
+  state.synergy.payMode = mode === "lump" ? "lump" : "regular";
+  document.getElementById("btnSynRegular")?.classList.toggle("active", state.synergy.payMode === "regular");
+  document.getElementById("btnSynLump")?.classList.toggle("active", state.synergy.payMode === "lump");
+  const rRow = document.getElementById("synRegularRow");
+  const lRow = document.getElementById("synLumpRow");
+  if (rRow) rRow.style.display = state.synergy.payMode === "regular" ? "flex" : "none";
+  if (lRow) lRow.style.display = state.synergy.payMode === "lump" ? "flex" : "none";
+  renderPolicySynergy();
+}
+
+function onSynAnnualInput(raw) {
+  const v = Math.max(6000, Math.min(5000000, Math.round(Number(raw) || 36000)));
+  state.synergy.annualContrib = v;
+  renderPolicySynergy();
+}
+
+function onSynPayYearsChange(raw) {
+  state.synergy.payYears = Math.max(5, Math.min(25, Math.round(Number(raw) || 10)));
+  renderPolicySynergy();
+}
+
+function onSynLumpInput(raw) {
+  const v = Math.max(50000, Math.min(50000000, Math.round(Number(raw) || 250000)));
+  state.synergy.lumpSum = v;
+  renderPolicySynergy();
+}
+
+function setSynLumpVal(v) {
+  state.synergy.lumpSum = v;
+  const inp = document.getElementById("synInLump");
+  if (inp) inp.value = String(v);
+  renderPolicySynergy();
+}
+
+function onSynGrowthInput(raw) {
+  state.synergy.growthGross = Math.max(3.0, Math.min(11.0, Number(raw) || 7.5));
+  renderPolicySynergy();
+}
+
+function onSynDivInput(raw) {
+  state.synergy.divGross = Math.max(3.0, Math.min(10.5, Number(raw) || 7.5));
+  renderPolicySynergy();
+}
+
+function onSynSwitchInput(raw) {
+  state.synergy.switchYears = Math.max(5, Math.min(25, Math.round(Number(raw) || 12)));
+  state.synergy.switchUserEdited = true;
+  renderPolicySynergy();
+}
+
+function onSynInflInput(raw) {
+  state.synergy.baseInfl = Math.max(0, Math.min(9.0, Number(raw) || 0));
+  renderPolicySynergy();
+}
+
+function onSynFeeInput(raw) {
+  state.synergy.feeRate = Math.max(0.8, Math.min(2.2, Number(raw) || 1.35));
+  renderPolicySynergy();
+}
+
+function toggleSynAdvanced() {
+  state.synergy.advOpen = !state.synergy.advOpen;
+  const box = document.getElementById("synAdvBox");
+  const arr = document.getElementById("synAdvArrow");
+  if (box) box.style.display = state.synergy.advOpen ? "grid" : "none";
+  if (arr) arr.textContent = state.synergy.advOpen ? "▴" : "▾";
+}
+
+function syncSynRatesFromAxa() {
+  const all = getCurrentPlanFundsScored().filter(f => f.is_active);
+  // Engine 2: Prefer active Portfolio Simulator weighted dividend yield if > 0; else Top 5 official income funds in current plan
+  let divRate = 7.5;
+  const chosen = (state.compareList || []).map(id => all.find(f => f.fund_id === id)).filter(Boolean);
+  if (chosen.length >= 2) {
+    const nw = getNormalizedSimWeights();
+    const simY = chosen.reduce((s, f) => s + (nw[f.fund_id] || 0) * ((f.metrics?.div_yield_12m ?? f.div_yield_12m) || 0), 0);
+    if (simY >= 3.0) divRate = simY;
+  }
+  if (divRate === 7.5) {
+    const incTop = all.filter(f => ((f.metrics?.div_yield_12m ?? f.div_yield_12m) || 0) >= 4.0).slice(0, 5);
+    if (incTop.length) {
+      divRate = incTop.reduce((s, f) => s + ((f.metrics?.div_yield_12m ?? f.div_yield_12m) || 0), 0) / incTop.length;
+    }
+  }
+  // Engine 1: Verified balanced/growth flagship 1Y Total Return median/mean capped prudently at [5.5%, 10.0%]
+  const growthPool = all.filter(f => f.metrics?.verified_history && f.metrics.ret_1y > 2 && ["us_eq", "global_eq", "multi", "tech", "bond"].includes(f.sector_code)).slice(0, 8);
+  let gRate = 7.5;
+  if (growthPool.length) {
+    gRate = growthPool.reduce((s, f) => s + f.metrics.ret_1y, 0) / growthPool.length;
+  }
+  state.synergy.growthGross = Math.round(Math.max(5.0, Math.min(10.0, gRate)) * 2) / 2;
+  state.synergy.divGross = Math.round(Math.max(4.5, Math.min(10.0, divRate)) * 2) / 2;
+  const slG = document.getElementById("synSlGrowth");
+  const slD = document.getElementById("synSlDiv");
+  if (slG) slG.value = String(state.synergy.growthGross);
+  if (slD) slD.value = String(state.synergy.divGross);
+  renderPolicySynergy();
+  showToast(pick({
+    sc: `已同步当前 AXA 计划真实池参考率：前期增值 ${state.synergy.growthGross.toFixed(1)}% · 后期派息 ${state.synergy.divGross.toFixed(1)}%`,
+    tc: `已同步當前 AXA 計劃真實池參考率：前期增值 ${state.synergy.growthGross.toFixed(1)}% · 後期派息 ${state.synergy.divGross.toFixed(1)}%`,
+    en: `Synced from active AXA plan: Growth ${state.synergy.growthGross.toFixed(1)}% · Dividend ${state.synergy.divGross.toFixed(1)}%`
+  }));
+}
+
+function computePolicySynergyProjection(cfg) {
+  const a0 = cfg.age;
+  const horizon = Math.max(25, Math.min(42, Math.max(68 - a0, cfg.switchYears + 15)));
+  const rAccNet = Math.max(0, (cfg.growthGross * cfg.stress - cfg.feeRate) / 100);
+  const yDistNet = Math.max(0, (cfg.divGross * cfg.stress - cfg.feeRate) / 100);
+  const gNav = cfg.stress < 1 ? -0.005 : 0.005;
+  const gBase = cfg.baseInfl / 100;
+
+  let V = cfg.payMode === "lump" ? cfg.lumpSum : 0;
+  let E = cfg.targetAnnual;
+  let totalPaid = cfg.payMode === "lump" ? cfg.lumpSum : 0;
+  let cumExp = 0;
+  let cumOff = 0;
+  let switchVal = V;
+
+  // Optional traditional savings reference trajectory (non-guaranteed ~4.0% net IRR, low early liquidity before yr 12)
+  let Vsav = cfg.payMode === "lump" ? cfg.lumpSum : 0;
+  const savRate = cfg.stress < 1 ? 0.030 : 0.042;
+
+  const rows = [];
+  for (let t = 1; t <= horizon; t++) {
+    const age = a0 + t;
+    let rE = gBase;
+    if (cfg.scene === "medical") {
+      rE = age < 45 ? Math.max(0, gBase - 0.01) : (age < 60 ? gBase + 0.005 : (age < 75 ? gBase + 0.01 : Math.max(0.035, gBase - 0.02)));
+    }
+    E = t === 1 ? cfg.targetAnnual : E * (1 + rE);
+    // For CI/Life fixed premium mode, assume fixed payment obligation lasts 20 years then stops
+    const activeExp = (cfg.scene === "cilife" && t > 20) ? 0 : E;
+    const C = (cfg.payMode === "regular" && t <= cfg.payYears) ? cfg.annualContrib : 0;
+    totalPaid += C;
+
+    // Savings reference line
+    let savDiv = 0;
+    if (t <= Math.max(12, cfg.switchYears + 2)) {
+      Vsav = (Vsav + C) * (1 + savRate * 0.85);
+    } else {
+      savDiv = Vsav * savRate;
+      Vsav = (Vsav + C) + Math.max(0, savDiv - activeExp);
+    }
+
+    let D = 0;
+    let off = 0;
+    if (t <= cfg.switchYears) {
+      V = (V + C) * (1 + rAccNet);
+      if (t === cfg.switchYears) switchVal = V;
+    } else {
+      D = V * yDistNet;
+      off = Math.min(activeExp, D);
+      V = (V + C) * (1 + gNav) + Math.max(0, D - activeExp);
+    }
+    const oop = Math.max(0, activeExp - off);
+    cumExp += activeExp;
+    cumOff += off;
+    const covPct = activeExp > 0 ? (D / activeExp) * 100 : (D > 0 ? 100 : 0);
+    rows.push({ t, age, exp: activeExp, div: D, off, oop, covPct, val: V, savDiv });
+  }
+
+  // Key benchmark year: 5 years after switching to income (or last active obligation year)
+  const postRows = rows.filter(r => r.t > cfg.switchYears && r.exp > 0);
+  const keyRow = postRows[Math.min(4, Math.max(0, postRows.length - 1))] || rows[rows.length - 1];
+  const avgCovPost10 = postRows.slice(0, 10).length
+    ? postRows.slice(0, 10).reduce((s, r) => s + Math.min(100, r.covPct), 0) / postRows.slice(0, 10).length
+    : 0;
+  const noGrowthDiv = totalPaid * yDistNet;
+  const noGrowthCovKey = keyRow && keyRow.exp > 0 ? (noGrowthDiv / keyRow.exp) * 100 : 0;
+  const ampRatio = totalPaid > 0 ? switchVal / totalPaid : 1;
+
+  return {
+    a0,
+    endAge: a0 + horizon,
+    horizon,
+    rAccNet: rAccNet * 100,
+    yDistNet: yDistNet * 100,
+    totalPaid,
+    switchAge: a0 + cfg.switchYears,
+    switchVal,
+    ampRatio,
+    noGrowthDiv,
+    noGrowthCovKey,
+    keyRow,
+    avgCovPost10,
+    cumExp,
+    cumOff,
+    endVal: rows[rows.length - 1]?.val || 0,
+    rows
+  };
+}
+
+function drawPolicySynergyChart(proj, showSavingsRef) {
+  const box = document.getElementById("synSvgChartBox");
+  const rangeEl = document.getElementById("synChartRangeInfo");
+  const hoverEl = document.getElementById("synChartHoverVal");
+  const legEl = document.getElementById("synChartLegend");
+  if (!box || !proj || !proj.rows.length) return;
+
+  const isLight = state.theme === "light";
+  const rows = proj.rows;
+  const W = 820, H = 242, padL = 58, padR = 16, padT = 16, padB = 28;
+  const maxY = Math.max(10000, ...rows.map(r => Math.max(r.exp, r.div, showSavingsRef ? r.savDiv : 0))) * 1.12;
+
+  const xOf = (i) => padL + (i / Math.max(1, rows.length - 1)) * (W - padL - padR);
+  const yOf = (v) => padT + (1 - v / maxY) * (H - padT - padB);
+
+  const expLine = rows.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.exp).toFixed(1)}`).join(" ");
+  const oopLine = rows.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.oop).toFixed(1)}`).join(" ");
+  const savLine = showSavingsRef ? rows.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.savDiv).toFixed(1)}`).join(" ") : "";
+
+  // Gold offset band between total expenditure (top) and net out-of-pocket (bottom)
+  const topPts = rows.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.exp).toFixed(1)}`);
+  const botPts = rows.slice().reverse().map((r, ri) => {
+    const i = rows.length - 1 - ri;
+    return `${xOf(i).toFixed(1)},${yOf(r.oop).toFixed(1)}`;
+  });
+  const offsetPoly = [...topPts, ...botPts].join(" ");
+
+  const swIdx = Math.min(rows.length - 1, Math.max(0, state.synergy.switchYears - 1));
+  const swX = xOf(swIdx);
+
+  const gridStroke = isLight ? "rgba(15,23,42,0.08)" : "rgba(148,163,184,0.12)";
+  const axisTxt = isLight ? "#64748b" : "#94a3b8";
+  const expCol = isLight ? "#e11d48" : "#fb7185";
+  const oopCol = isLight ? "#00008f" : "#38bdf8";
+  const goldFill = isLight ? "rgba(217,119,6,0.22)" : "rgba(245,158,11,0.28)";
+
+  const yTicks = [0, 0.5, 1].map(f => {
+    const v = f * maxY;
+    const y = yOf(v);
+    const lbl = v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : `${Math.round(v / 1000)}k`;
+    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${gridStroke}" stroke-dasharray="3,4" />
+            <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="${axisTxt}" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">${lbl}</text>`;
+  }).join("");
+
+  const xIndices = [0, swIdx, Math.floor((swIdx + rows.length - 1) / 2), rows.length - 1]
+    .filter((v, i, a) => a.indexOf(v) === i);
+  const xTicks = xIndices.map(idx => {
+    const x = xOf(idx);
+    const lbl = pick({ sc: `${rows[idx].age}岁`, tc: `${rows[idx].age}歲`, en: `Age ${rows[idx].age}` });
+    return `<text x="${x.toFixed(1)}" y="${H - 7}" fill="${axisTxt}" font-size="10.5" text-anchor="${idx === 0 ? "start" : idx === rows.length - 1 ? "end" : "middle"}" font-family="ui-monospace,monospace">${lbl}</text>`;
+  }).join("");
+
+  const swLbl = pick({ sc: `${proj.switchAge}岁切入派息`, tc: `${proj.switchAge}歲切入派息`, en: `Switch Age ${proj.switchAge}` });
+
+  if (rangeEl) {
+    rangeEl.textContent = pick({
+      sc: `${proj.a0} 岁 → ${proj.endAge} 岁（共 ${proj.horizon} 年模拟 · HKD）`,
+      tc: `${proj.a0} 歲 → ${proj.endAge} 歲（共 ${proj.horizon} 年模擬 · HKD）`,
+      en: `Age ${proj.a0} → ${proj.endAge} (${proj.horizon}Y Projection · HKD)`
+    });
+  }
+  if (legEl) {
+    legEl.innerHTML = `
+      <span><span class="legend-dot" style="background:${expCol};"></span>${pick({ sc: "无投连险年支出", tc: "無投連險年支出", en: "Unfunded Outflow" })}</span>
+      <span><span class="legend-dot" style="background:#f59e0b; height:8px; border-radius:2px;"></span>${pick({ sc: "投连险派息承接面积", tc: "投連險派息承接面積", en: "AXA ILAS Dividend Offset" })}</span>
+      <span><span class="legend-dot" style="background:${oopCol};"></span>${pick({ sc: "实际净自付余额", tc: "實際淨自付餘額", en: "Net Out-of-Pocket" })}</span>
+      ${showSavingsRef ? `<span><span class="legend-dot" style="background:#94a3b8;"></span>${pick({ sc: "传统储蓄险参考派息", tc: "傳統儲蓄險參考派息", en: "Savings Plan Ref" })}</span>` : ""}
+    `;
+  }
+
+  box.innerHTML = `
+    <svg id="synChartSvg" viewBox="0 0 ${W} ${H}" style="width:100%; height:100%; display:block; touch-action:pan-y;">
+      ${yTicks}
+      ${xTicks}
+      <polygon points="${offsetPoly}" fill="${goldFill}" />
+      <line x1="${swX.toFixed(1)}" y1="${padT}" x2="${swX.toFixed(1)}" y2="${H - padB}" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.85" />
+      <text x="${Math.min(W - 95, Math.max(padL + 6, swX + 5)).toFixed(1)}" y="${padT + 12}" fill="#f59e0b" font-size="10.5" font-weight="700">${swLbl}</text>
+      ${savLine ? `<polyline points="${savLine}" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.85" />` : ""}
+      <polyline points="${expLine}" fill="none" stroke="${expCol}" stroke-width="2" stroke-dasharray="5,3" stroke-linejoin="round" />
+      <polyline points="${oopLine}" fill="none" stroke="${oopCol}" stroke-width="2.4" stroke-linejoin="round" />
+      <line id="synCrossX" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="${axisTxt}" stroke-width="1" stroke-dasharray="3,3" opacity="0" />
+      <circle id="synDotE" cx="0" cy="0" r="4" fill="${expCol}" stroke="#fff" stroke-width="1.4" opacity="0" />
+      <circle id="synDotO" cx="0" cy="0" r="4.5" fill="${oopCol}" stroke="#fff" stroke-width="1.5" opacity="0" />
+      <rect id="synHitRect" x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="transparent" style="cursor:crosshair;" />
+    </svg>
+  `;
+
+  const updateHover = (idx) => {
+    const r = rows[idx];
+    if (!hoverEl || !r) return;
+    hoverEl.textContent = pick({
+      sc: `${r.age}岁 · 目标支出 $${fmtNum(r.exp, 0)} · 派息承接 $${fmtNum(r.off, 0)} (${Math.min(100, r.covPct).toFixed(0)}%) · 净自付 $${fmtNum(r.oop, 0)} · 账户 $${fmtNum(r.val, 0)}`,
+      tc: `${r.age}歲 · 目標支出 $${fmtNum(r.exp, 0)} · 派息承接 $${fmtNum(r.off, 0)} (${Math.min(100, r.covPct).toFixed(0)}%) · 淨自付 $${fmtNum(r.oop, 0)} · 帳戶 $${fmtNum(r.val, 0)}`,
+      en: `Age ${r.age} · Outflow $${fmtNum(r.exp, 0)} · Offset $${fmtNum(r.off, 0)} (${Math.min(100, r.covPct).toFixed(0)}%) · Net OOP $${fmtNum(r.oop, 0)} · Acct $${fmtNum(r.val, 0)}`
+    });
+  };
+  const defIdx = Math.min(rows.length - 1, Math.max(0, state.synergy.switchYears + 4));
+  updateHover(defIdx);
+
+  const svg = document.getElementById("synChartSvg");
+  const hit = document.getElementById("synHitRect");
+  const crossX = document.getElementById("synCrossX");
+  const dotE = document.getElementById("synDotE");
+  const dotO = document.getElementById("synDotO");
+  const onMove = (clientX) => {
+    const rect = svg.getBoundingClientRect();
+    const relX = (clientX - rect.left) / rect.width * W;
+    const ratio = Math.max(0, Math.min(1, (relX - padL) / (W - padL - padR)));
+    const idx = Math.round(ratio * (rows.length - 1));
+    const r = rows[idx];
+    const cx = xOf(idx);
+    crossX.setAttribute("x1", cx); crossX.setAttribute("x2", cx); crossX.setAttribute("opacity", "0.75");
+    dotE.setAttribute("cx", cx); dotE.setAttribute("cy", yOf(r.exp)); dotE.setAttribute("opacity", "1");
+    dotO.setAttribute("cx", cx); dotO.setAttribute("cy", yOf(r.oop)); dotO.setAttribute("opacity", "1");
+    updateHover(idx);
+  };
+  hit.addEventListener("mousemove", e => onMove(e.clientX));
+  hit.addEventListener("touchmove", e => { if (e.touches[0]) onMove(e.touches[0].clientX); }, { passive: true });
+  hit.addEventListener("mouseleave", () => {
+    crossX.setAttribute("opacity", "0");
+    dotE.setAttribute("opacity", "0");
+    dotO.setAttribute("opacity", "0");
+    updateHover(defIdx);
+  });
+}
+
+function renderPolicySynergy() {
+  const sec = document.getElementById("secPolicySynergy");
+  if (!sec) return;
+  const cfg = state.synergy;
+  const scObj = SYN_SCENES[cfg.scene] || SYN_SCENES.medical;
+
+  // Update dynamic labels & quick preset chips
+  const lblT = document.getElementById("synLblTarget");
+  if (lblT) lblT.textContent = scObj.lbl[state.lang] || scObj.lbl.sc;
+  const valAge = document.getElementById("synValAge");
+  if (valAge) valAge.textContent = pick({ sc: `${cfg.age} 岁`, tc: `${cfg.age} 歲`, en: `Age ${cfg.age}` });
+  const valT = document.getElementById("synValTarget");
+  if (valT) valT.textContent = `HK$${fmtNum(cfg.targetAnnual, 0)}/${pick({ sc: "年", tc: "年", en: "yr" })}`;
+
+  const tpWrap = document.getElementById("synTargetPresets");
+  if (tpWrap) {
+    tpWrap.innerHTML = scObj.presets.map(p =>
+      `<button type="button" class="syn-chip ${cfg.targetAnnual === p.v ? "active" : ""}" onclick="setSynTargetVal(${p.v})">${escHtml(p[state.lang] || p.sc)}</button>`
+    ).join("");
+  }
+
+  const tlWrap = document.getElementById("synTimeline");
+  if (tlWrap) {
+    const steps = scObj.steps[state.lang] || scObj.steps.sc;
+    tlWrap.innerHTML = steps.map(([k, v]) => `
+      <div class="syn-step">
+        <div class="syn-step-k">${escHtml(k)}</div>
+        <div class="syn-step-v">${escHtml(v)}</div>
+      </div>
+    `).join("");
+  }
+
+  const proj = computePolicySynergyProjection(cfg);
+
+  const valPaid = document.getElementById("synValTotalPaid");
+  if (valPaid) valPaid.textContent = pick({ sc: `累计投入 HK$${fmtNum(proj.totalPaid, 0)}`, tc: `累計投入 HK$${fmtNum(proj.totalPaid, 0)}`, en: `Total HK$${fmtNum(proj.totalPaid, 0)}` });
+  const monHint = document.getElementById("synMonthlyHint");
+  if (monHint) monHint.textContent = pick({ sc: `(约月供 HK$${fmtNum(cfg.annualContrib / 12, 0)})`, tc: `(約月供 HK$${fmtNum(cfg.annualContrib / 12, 0)})`, en: `(~HK$${fmtNum(cfg.annualContrib / 12, 0)}/mo)` });
+
+  const valG = document.getElementById("synValGrowth");
+  if (valG) valG.textContent = `${cfg.growthGross.toFixed(1)}%`;
+  const valD = document.getElementById("synValDiv");
+  if (valD) valD.textContent = `${cfg.divGross.toFixed(1)}%`;
+  const valSw = document.getElementById("synValSwitch");
+  if (valSw) valSw.textContent = pick({ sc: `${cfg.switchYears} 年（${proj.switchAge} 岁切派息）`, tc: `${cfg.switchYears} 年（${proj.switchAge} 歲切派息）`, en: `${cfg.switchYears} yrs (Age ${proj.switchAge})` });
+  const valInfl = document.getElementById("synValInfl");
+  if (valInfl) valInfl.textContent = `${cfg.baseInfl.toFixed(1)}%`;
+  const valFee = document.getElementById("synValFee");
+  if (valFee) valFee.textContent = `${cfg.feeRate.toFixed(2)}%`;
+
+  const feeSum = document.getElementById("synFeeSummary");
+  if (feeSum) {
+    const modeTag = cfg.stress < 1
+      ? pick({ sc: "保守压测 ×75%", tc: "保守壓測 ×75%", en: "Stress ×75%" })
+      : pick({ sc: "基准情景", tc: "基準情景", en: "Base Case" });
+    feeSum.textContent = pick({
+      sc: `${modeTag} · 扣减估算保单年费 ${cfg.feeRate.toFixed(2)}% 后 → 净增值 ${proj.rAccNet.toFixed(2)}% / 净派息 ${proj.yDistNet.toFixed(2)}%`,
+      tc: `${modeTag} · 扣減估算保單年費 ${cfg.feeRate.toFixed(2)}% 後 → 淨增值 ${proj.rAccNet.toFixed(2)}% / 淨派息 ${proj.yDistNet.toFixed(2)}%`,
+      en: `${modeTag} · Net after ${cfg.feeRate.toFixed(2)}% est. fee → Growth ${proj.rAccNet.toFixed(2)}% / Payout ${proj.yDistNet.toFixed(2)}%`
+    });
+  }
+
+  const kpiEl = document.getElementById("synKpiGrid");
+  if (kpiEl && proj.keyRow) {
+    const kr = proj.keyRow;
+    const covCap = Math.min(100, kr.covPct);
+    const savePct = proj.cumExp > 0 ? Math.round((proj.cumOff / proj.cumExp) * 100) : 0;
+    kpiEl.innerHTML = `
+      <div class="kpi-box">
+        <div class="kpi-label">${pick({ sc: `${kr.age}岁关键期年度保费承接`, tc: `${kr.age}歲關鍵期年度保費承接`, en: `Coverage at Age ${kr.age}` })}</div>
+        <div class="kpi-value mono ${covCap >= 80 ? "text-up" : ""}" style="color:${covCap >= 80 ? "var(--up)" : "var(--gold-text)"};">${kr.covPct >= 100 ? "100%+" : covCap.toFixed(1) + "%"}</div>
+        <div class="sim-kpi-sub mono">${pick({ sc: `支出 $${fmtNum(kr.exp, 0)} · 派息 $${fmtNum(kr.div, 0)}`, tc: `支出 $${fmtNum(kr.exp, 0)} · 派息 $${fmtNum(kr.div, 0)}`, en: `Bill $${fmtNum(kr.exp, 0)} · Div $${fmtNum(kr.div, 0)}` })}</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">${pick({ sc: `${proj.horizon}年累计预计减轻自付`, tc: `${proj.horizon}年累計預計減輕自付`, en: `${proj.horizon}Y Cumulative Offset` })}</div>
+        <div class="kpi-value mono" style="color:var(--gold-text);">HK$${fmtNum(proj.cumOff, 0)}</div>
+        <div class="sim-kpi-sub mono">${pick({ sc: `总支出约 $${fmtNum(proj.cumExp, 0)}（分担 ${savePct}%）`, tc: `總支出約 $${fmtNum(proj.cumExp, 0)}（分擔 ${savePct}%）`, en: `Of $${fmtNum(proj.cumExp, 0)} total (${savePct}% offset)` })}</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">${pick({ sc: `${proj.endAge}岁期末预估留存资产`, tc: `${proj.endAge}歲期末預估留存資產`, en: `Retained Capital (Age ${proj.endAge})` })}</div>
+        <div class="kpi-value mono text-up">HK$${fmtNum(proj.endVal, 0)}</div>
+        <div class="sim-kpi-sub">${pick({ sc: "不止分担支出，本金资产仍留存", tc: "不止分擔支出，本金資產仍留存", en: "Capital preserved beyond payouts" })}</div>
+      </div>
+    `;
+  }
+
+  const engEl = document.getElementById("synEngineBanner");
+  if (engEl && proj.keyRow) {
+    const kr = proj.keyRow;
+    const rawNoG = Math.min(100, proj.noGrowthCovKey);
+    const withG = Math.min(100, kr.covPct);
+    engEl.innerHTML = pick({
+      sc: `<strong>双引擎协同价值（为什么增值和分红都重要）：</strong> 累计投入 <strong class="mono">HK$${fmtNum(proj.totalPaid, 0)}</strong> → 经前 ${cfg.switchYears} 年全球基金增值，${proj.switchAge} 岁切入派息时本金池滚大至 <strong class="mono" style="color:var(--blue-text);">HK$${fmtNum(proj.switchVal, 0)}（放大 ${proj.ampRatio.toFixed(2)}×）</strong>。若无前期增值仅靠原始投入分红，${kr.age} 岁仅能覆盖 <strong class="mono">${rawNoG.toFixed(0)}%</strong>；经增值放大后再切分红，覆盖率直接跃升至 <strong class="mono" style="color:var(--up);">${kr.covPct >= 100 ? "100%+" : withG.toFixed(0) + "%"}</strong>。`,
+      tc: `<strong>雙引擎協同價值（點解增值同分紅都重要）：</strong> 累計投入 <strong class="mono">HK$${fmtNum(proj.totalPaid, 0)}</strong> → 經前 ${cfg.switchYears} 年環球基金增值，${proj.switchAge} 歲切入派息時本金池滾大至 <strong class="mono" style="color:var(--blue-text);">HK$${fmtNum(proj.switchVal, 0)}（放大 ${proj.ampRatio.toFixed(2)}×）</strong>。若無前期增值僅靠原始投入分紅，${kr.age} 歲僅能覆蓋 <strong class="mono">${rawNoG.toFixed(0)}%</strong>；經增值放大後再切分紅，覆蓋率直接躍升至 <strong class="mono" style="color:var(--up);">${kr.covPct >= 100 ? "100%+" : withG.toFixed(0) + "%"}</strong>。`,
+      en: `<strong>Why Both Growth & Dividends Matter:</strong> Total paid <strong class="mono">HK$${fmtNum(proj.totalPaid, 0)}</strong> compounds over ${cfg.switchYears} yrs to <strong class="mono" style="color:var(--blue-text);">HK$${fmtNum(proj.switchVal, 0)} (${proj.ampRatio.toFixed(2)}×)</strong> by Age ${proj.switchAge}. Without early capital growth, dividends on raw principal would only cover <strong class="mono">${rawNoG.toFixed(0)}%</strong> at Age ${kr.age} — with Engine 1 enlarging the pool first, coverage jumps to <strong class="mono" style="color:var(--up);">${kr.covPct >= 100 ? "100%+" : withG.toFixed(0) + "%"}</strong>.`
+    });
+  }
+
+  const showSav = document.getElementById("chkSynSavingsRef")?.checked ?? false;
+  drawPolicySynergyChart(proj, showSav);
+}
+
+function jumpToAxaGoal(goal) {
+  selectClientGoal(goal);
+  scrollToFundsSection("secGoalTop6");
+  showToast(pick({
+    sc: goal === "income" ? "已为您筛选最适合「以息承接保费」的 AXA 稳健高息 Top 6" : "已为您切换至「攻守平衡」AXA 前期增值核心 Top 6",
+    tc: goal === "income" ? "已為您篩選最適合「以息承接保費」的 AXA 穩健高息 Top 6" : "已為您切換至「攻守平衡」AXA 前期增值核心 Top 6",
+    en: goal === "income" ? "Filtered to AXA Top 6 Steady Income dividend funds" : "Switched to AXA Core Balanced accumulation Top 6"
+  }));
+}
+
+function openWechatForSynergy() {
+  const cfg = state.synergy;
+  const proj = computePolicySynergyProjection(cfg);
+  const sceneName = pick({
+    sc: cfg.scene === "medical" ? "自愿医保/医疗险续保" : cfg.scene === "cilife" ? "危疾/人寿保费接棒" : cfg.scene === "retire" ? "退休被动现金流" : "教育金/定制目标",
+    tc: cfg.scene === "medical" ? "自願醫保/醫療險續保" : cfg.scene === "cilife" ? "危疾/人壽保費接棒" : cfg.scene === "retire" ? "退休被動現金流" : "教育金/訂製目標",
+    en: cfg.scene === "medical" ? "Medical Renewal Offset" : cfg.scene === "cilife" ? "CI/Life Premium Offset" : cfg.scene === "retire" ? "Retirement Cashflow" : "Education / Custom"
+  });
+  const payStr = cfg.payMode === "regular"
+    ? `HK$${fmtNum(cfg.annualContrib, 0)}/yr × ${cfg.payYears}Y`
+    : `Lump Sum HK$${fmtNum(cfg.lumpSum, 0)}`;
+  const summary = [
+    pick({ sc: `协同场景：${sceneName}（${cfg.age} 岁起步）`, tc: `協同場景：${sceneName}（${cfg.age} 歲起步）`, en: `Goal: ${sceneName} (Start Age ${cfg.age})` }),
+    pick({ sc: `目标年支出：HK$${fmtNum(cfg.targetAnnual, 0)} · 投连险供款：${payStr}`, tc: `目標年支出：HK$${fmtNum(cfg.targetAnnual, 0)} · 投連險供款：${payStr}`, en: `Target: HK$${fmtNum(cfg.targetAnnual, 0)}/yr · ILAS: ${payStr}` }),
+    pick({ sc: `情景结果（${cfg.stress < 1 ? "保守75折压测" : "基准"}）：${proj.switchAge}岁起派息，累计预计减负 HK$${fmtNum(proj.cumOff, 0)}，${proj.endAge}岁留存约 HK$${fmtNum(proj.endVal, 0)}`, tc: `情景結果（${cfg.stress < 1 ? "保守75折壓測" : "基準"}）：${proj.switchAge}歲起派息，累計預計減負 HK$${fmtNum(proj.cumOff, 0)}，${proj.endAge}歲留存約 HK$${fmtNum(proj.endVal, 0)}`, en: `Projection (${cfg.stress < 1 ? "75% Stress" : "Base"}): Switch Age ${proj.switchAge}, ${proj.horizon}Y offset HK$${fmtNum(proj.cumOff, 0)}, Retained HK$${fmtNum(proj.endVal, 0)}` })
+  ].join("\n");
+  openWechatModal(summary);
+}
+
 /* ---------------- TAB 3: TRILINGUAL COPYWRITING STUDIO ---------------- */
 function selectChannel(ch) {
   state.channel = ch;
-  ["chWechat", "chWhatsapp", "chArticle", "chVip"].forEach(id => document.getElementById(id).classList.remove("active"));
-  const map = { wechat: "chWechat", whatsapp: "chWhatsapp", article: "chArticle", vip: "chVip" };
-  document.getElementById(map[ch]).classList.add("active");
+  ["chWechat", "chWhatsapp", "chArticle", "chVip", "chSynergy", "chObjection"].forEach(id => document.getElementById(id)?.classList.remove("active"));
+  const map = { wechat: "chWechat", whatsapp: "chWhatsapp", article: "chArticle", vip: "chVip", synergy: "chSynergy", objection: "chObjection" };
+  document.getElementById(map[ch])?.classList.add("active");
   regenerateCopy();
 }
 
@@ -4560,9 +5330,19 @@ function regenerateCopy() {
       : `${i + 1}. ${nm}（${f.fund_id}｜${sec}）— NAV ${f.ccy} ${f.nav ?? "--"}`;
   }).join("\n");
 
+  const topIncome3 = getCurrentPlanFundsScored()
+    .filter(f => f.is_active && ((f.metrics?.div_yield_12m ?? f.div_yield_12m) || 0) >= 4.0)
+    .slice(0, 3)
+    .map(f => `${f.fund_id} ${getFundPrimaryName(f)}（${((f.metrics?.div_yield_12m ?? f.div_yield_12m) || 0).toFixed(1)}%）`)
+    .join("、");
+
   let text = "";
   if (state.lang === "sc") {
-    if (state.channel === "wechat") {
+    if (state.channel === "synergy") {
+      text = `【为什么懂规划的人，配完基础保障后，往往会顺手每年供一份「AXA 投连险」？】\n\n无论您是 20 多岁刚入职场，还是 30–40 岁成家立业，配置自愿医保（VHIS）、高端医疗或长期危疾险时，多半都会遇到同一个现实问题：医疗保费随年龄与医疗通胀越往后越贵（从早期每年几千一万，到中后期两三万甚至五六万+），长期靠工资硬扛压力不小。\n\n不少人把投连险（ILAS）狭隘理解成“拿保单炒股”，其实它真正的核心价值是家庭保单里的「增值 × 分红双引擎」：\n1）引擎① 前期靠「增值」把本金池滚大：趁年轻/收入黄金期每年期缴供款，借道 AXA 安盛「${planName}」配置全球一线公募基金，靠时间把本金雪球做大；\n2）引擎② 中后期靠「分红」稳稳承接保费与现金流：等医疗续保爬升至高位、或进入退休阶段时，灵活转换至安盛高息派息基金，用放大后的本金池持续派息，大幅缓释医疗/危疾保费或补充退休生活费；\n3）更关键的一点：医疗险是纯消费，交完归零；但用投连险双引擎去养保单，未来账户里的本金资产依然有机会留给自己和家人。\n\n当前 AXA「${planName}」官方派息池代表选项：${topIncome3 || "联博/安盛/富兰克林等多只月派息选项"}。\n\n如果您想按自己真实的年龄和保费水平，测算每年期缴多少、以及「派息打 75 折」保守压力测试下的承接比例，随时把年龄发我，1 分钟跑份可视化测算表供您参考。`;
+    } else if (state.channel === "objection") {
+      text = `【一对一高阶面谈 · 投连险两大高频异议破解话术】\n\n━━ 异议 1：「投连险风险太大了吧？我就想买稳一点的保险，不想像炒股一样提心吊胆。」 ━━\n• 先共情：“您这个顾虑非常理性——如果买投连险只是为了追涨杀跌，确实太累也没必要。”\n• 切换双引擎视角：“但我们用每年期缴 + 分阶段配置，完全不需要择时盯盘：前期定投平摊成本，挑安盛库里的 R2–R3 稳健平衡与核心基金把本金池滚大；等 10–15 年后医疗/保障保费贵起来了，再一键转进稳健美元派息债基收息承接。前面靠时间平抑波动，后面靠派息提供现金流。”\n• 压测托底：“我们可以直接点开「保守压测 ×75%」——扣完保单费用、再假设增值与派息都打七五折，看看最不利市况下依然能帮您分担多少保费，心中有底再做决定。”\n\n━━ 异议 2：「那我直接买传统分红储蓄险来交医疗保费不行吗？」 ━━\n• 保持客观：“完全可以，如果您极度排斥任何净值波动，传统储蓄险可以作为超长期稳健底仓，两者并不冲突。”\n• 点透投连险三大进阶优势：\n  ① 底层 100% 透明：直投联博、贝莱德、摩根等全球一线公募基金，每日净值与官方派息记录公开可查，告别分红黑盒；\n  ② 两段式自由切换：前期享受全球资产增值放大本金池，中期无需漫长锁定期即可灵活切换高息现金流，精准卡位 45–55 岁保费爬坡窗口；\n  ③ 一单多用：同一份 AXA「${planName}」既可承接医疗续保、接棒危疾供款，也能无缝转为退休月度被动现金流。`;
+    } else if (state.channel === "wechat") {
       text = `【全球大盘速读 · ${dateStr}】\n\n刚更新完今天 Yahoo Finance 实时大盘与 AXA 安盛「${planName}」全量基金定量扫描：\n• 标普 500：${fmtNum(sp?.price)}（${fmtPct(sp?.chg_pct)}）｜纳指 100：${fmtNum(ndx?.price)}（${fmtPct(ndx?.chg_pct)}）\n• 恒生指数：${fmtNum(hsi?.price)}（${fmtPct(hsi?.chg_pct)}）｜上证综指：${fmtNum(ssec?.price)}（${fmtPct(ssec?.chg_pct)}）\n• 10Y 美债：${fmtNum(tn?.price)}%｜现货黄金：${fmtNum(gold?.price)}\n\n行情分化时，投连险配置最怕“谁涨得多就追谁”。我们坚持用五维量化框架（顺风动量 × 夏普效率 × 资管护城河 × 回撤派息 × 跨象限分散）持续跟踪全库基金，让进攻有纪律、防守有缓冲。\n\n本期定量观察靠前的跨赛道标的：\n${topLines}\n\n有持有 AXA 星耀 / 隽宇 II 保单的朋友，欢迎随时私信做一次免费的持仓结构与波动率体检。`;
     } else if (state.channel === "whatsapp") {
       text = `Hi [客户称呼]，近来可好？\n\n刚帮您跑完最新一期 Yahoo Finance 全球大盘及 AXA「${planName}」基金库数据（截至 ${dateStr}），顺手同步两个重点：\n1）市场面：标普 500 报 ${fmtNum(sp?.price)}（${fmtPct(sp?.chg_pct)}），纳指 100 收报 ${fmtNum(ndx?.price)}（${fmtPct(ndx?.chg_pct)}），10 年期美债收益率在 ${fmtNum(tn?.price)}% 一线，黄金报 ${fmtNum(gold?.price)}，整体依然是结构性分化格局。\n2）组合思路：建议保持“核心成长 + 美元派息债/多元平衡”的跨象限分散，控制回撤比盲目追涨更重要。\n\n我整理了几只近期风险收益比表现较稳健的 AXA 基金选项：\n${topLines}\n\n方便的话这周找个 10 分钟通个电话，帮您一起核对下现有保单的基金配置比例是否需要微调？`;
@@ -4572,7 +5352,11 @@ function regenerateCopy() {
       text = `[客户称呼] 您好，\n\n趁着这周刚更新完 AXA「${planName}」全量基金的最新净值与历史回撤数据，给您做一份简短的持仓检视提醒：\n\n当前 10 年期美债收益率位于 ${fmtNum(tn?.price)}%，美股（纳指 ${fmtPct(ndx?.chg_pct)}）与港股（恒指 ${fmtPct(hsi?.chg_pct)}）节奏分化明显。如果您的保单组合超过半年未做再平衡，单一资产权重可能已经偏离最初设定的风险目标。\n\n近期定量模型中综合夏普与抗跌表现靠前的代表基金供您参考：\n${topLines}\n\n如果您希望查看具体某只基金近 1-2 年相对大盘（标普 500 / 恒指）的净值走势与最大回撤测算，回复我基金名称或发我最新保单截图即可，我整理好发您。`;
     }
   } else if (state.lang === "tc") {
-    if (state.channel === "wechat") {
+    if (state.channel === "synergy") {
+      text = `【點解識規劃嘅人，配完基礎保障之後，往往會順手每年供多份「AXA 投連險」？】\n\n無論您係 20 幾歲啱啱出身，定係 30–40 歲家庭主力，買自願醫保（VHIS）、高端醫療或長期危疾險時，多半都有同一個現實隱憂：醫療保費隨年齡同醫療通脹越後越貴，長期靠主動人工硬頂壓力唔細。\n\n唔少人以為投連險（ILAS）只係「拎保單去炒股」，其實佢真正嘅進階價值係家庭保單嘅「增值 × 分紅雙引擎」：\n1）引擎① 前期靠「增值」滾大本金池：趁保費尚平或收入黃金期每年期繳供款，透過 AXA「${planName}」配置環球一線公募基金，靠時間將本金雪球做大；\n2）引擎② 中後期靠「分紅」承接保費與現金流：等醫療續保爬升至高位或臨近退休時，靈活轉換至安盛高息派息基金，用放大咗嘅本金池持續派息，大幅緩釋醫療/危疾保費或補充退休現金流；\n3）本金留存傳承：醫療險屬純消費、交完歸零，但以投連險雙引擎去養保單，未來帳戶本金資產仍有機會留畀自己同屋企人。\n\n當前 AXA「${planName}」官方派息池代表選項：${topIncome3 || "聯博/安盛/富蘭克林等多隻月派息選項"}。\n\n想按您實際年齡同保費水平，試算每年期繳幾多、以及「派息打 75 折」保守壓測結果？隨時搵我，1 分鐘跑份圖表畀您參考。`;
+    } else if (state.channel === "objection") {
+      text = `【一對一高階面談 · 投連險兩大高頻異議破解話術】\n\n━━ 異議 1：「投連險風險太大，我只想買穩陣啲嘅保險，唔想好似炒股咁日日睇市。」 ━━\n• 先共情：「您嘅顧慮好合理——如果買投連險只係為咗短炒博升幅，確實無必要。」\n• 切換雙引擎視角：「但如果用每年期繳 + 分階段配置，完全唔使估頂摸底：前期定投平攤成本，揀安盛庫內 R2–R3 穩健平衡與核心基金滾大本金池；等 10–15 年後醫療保費貴起嚟，再一鍵轉入穩健美元派息債基收息承接。前面靠時間平抑波動，後面靠派息提供現金流。」\n• 壓測托底：「可以直接開『保守壓測 ×75%』，扣完保單費用、再假設增值同派息都打七五折，睇清最保守情況下依然能幫您分擔幾多。」\n\n━━ 異議 2：「咁我直接買傳統分紅儲蓄險交醫療保費唔得咩？」 ━━\n• 保持客觀：「當然可以，若您完全唔接受任何淨值波動，儲蓄險可作超長期穩健底倉，兩者並不衝突。」\n• 點透投連險三大進階優勢：\n  ① 底層 100% 透明：直投聯博、貝萊德、摩根等環球公募基金，每日淨值與官方派息公開可查；\n  ② 兩段式靈活切換：前期捕捉環球增值放大本金，中期無需漫長鎖定期即可靈活切換高息現金流；\n  ③ 一單多用：同一份 AXA「${planName}」可兼顧醫療續保、危疾接棒與退休被動現金流。`;
+    } else if (state.channel === "wechat") {
       text = `【環球大市速讀 · ${dateStr}】\n\n剛更新完今日 Yahoo Finance 即時大市與 AXA 安盛「${planName}」全量基金定量掃描：\n• 標普 500：${fmtNum(sp?.price)}（${fmtPct(sp?.chg_pct)}）｜納指 100：${fmtNum(ndx?.price)}（${fmtPct(ndx?.chg_pct)}）\n• 恆生指數：${fmtNum(hsi?.price)}（${fmtPct(hsi?.chg_pct)}）｜上證綜指：${fmtNum(ssec?.price)}（${fmtPct(ssec?.chg_pct)}）\n• 10Y 美債：${fmtNum(tn?.price)}%｜現貨黃金：${fmtNum(gold?.price)}\n\n市況分化時，投連險配置最忌「邊隻升得多就追邊隻」。我們堅持以五維量化框架（順風動量 × 夏普效率 × 資管護城河 × 回撤派息 × 跨象限分散）持續追蹤全庫基金，做到進攻有紀律、防守有緩衝。\n\n本期定量觀察靠前的跨賽道標的：\n${topLines}\n\n有持有 AXA 星耀 / 雋宇 II 保單的朋友，歡迎隨時私訊做一次免費的持倉結構與波動率體檢。`;
     } else if (state.channel === "whatsapp") {
       text = `Hi [客戶稱呼]，近排好嗎？\n\n剛幫您跑完最新一期 Yahoo Finance 環球大市及 AXA「${planName}」基金庫數據（截至 ${dateStr}），順手同您同步兩個重點：\n1）市場面：標普 500 報 ${fmtNum(sp?.price)}（${fmtPct(sp?.chg_pct)}），納指 100 收報 ${fmtNum(ndx?.price)}（${fmtPct(ndx?.chg_pct)}），10 年期美債收益率企穩 ${fmtNum(tn?.price)}% 水平，黃金處於 ${fmtNum(gold?.price)}，整體仍屬結構性分化格局。\n2）組合思路：建議維持「核心成長 + 美元派息債/多元平衡」的跨象限分散，控制回撤比盲目高追更重要。\n\n我整理了幾隻近期風險收益比較穩健的 AXA 基金選項：\n${topLines}\n\n方便的話今個星期約個 10 分鐘傾一傾，幫您一齊檢視下現有保單的基金配置比例需唔需要微調？`;
@@ -4582,7 +5366,11 @@ function regenerateCopy() {
       text = `[客戶稱呼] 您好，\n\n趁著今個星期剛更新完 AXA「${planName}」全量基金的最新淨值與歷史回撤數據，為您送上一份簡短的持倉檢視提醒：\n\n目前 10 年期美債收益率位於 ${fmtNum(tn?.price)}%，美股（納指 ${fmtPct(ndx?.chg_pct)}）與港股（恆指 ${fmtPct(hsi?.chg_pct)}）節奏分化明顯。如您的保單組合超過半年未作再平衡，單一資產權重可能已偏離最初設定的風險目標。\n\n近期定量模型中綜合夏普與抗跌表現靠前的代表基金供您參考：\n${topLines}\n\n如您想查閱個別基金近 1-2 年相對大市（標普 500 / 恆指）的淨值走勢與最大回撤測算，隨時回覆基金名稱或最新保單截圖即可，我整理好發給您。`;
     }
   } else {
-    if (state.channel === "wechat") {
+    if (state.channel === "synergy") {
+      text = `[Why Smart Policyholders Pair Protection Plans with an Annual-Contribution AXA ILAS]\n\nWhether you are in your 20s starting your career or in your 30s–40s supporting a family, medical insurance (VHIS / high-end medical) and long-term CI plans share a universal reality: renewal premiums climb steeply with age and medical inflation.\n\nViewing an ILAS as short-term stock trading misses its real lifecycle purpose—it is a Growth × Dividend Dual Engine for your family's protection stack:\n1) Engine 1 (Capital Growth): Contribute annually during your prime earning years into institutional global funds inside AXA "${planName}" (AB, BlackRock, J.P. Morgan, Fidelity) to enlarge your capital pool.\n2) Engine 2 (Dividend Cashflow): When medical renewals or retirement needs kick in, rotate flexibly into income-distributing sleeves so payouts from your enlarged capital help cushion renewal bills or fund monthly retirement income—while aiming to preserve underlying capital.\n\nSample official income options in AXA "${planName}": ${topIncome3 || "leading monthly USD income & dividend sleeves"}.\n\nHappy to run a quick, fee-adjusted projection (including a 75% conservative stress test) tailored to your exact age and policy goals.`;
+    } else if (state.channel === "objection") {
+      text = `[1-on-1 Advisory Playbook · Addressing Top 2 ILAS Objections]\n\n━━ Objection 1: "Isn't an ILAS too volatile? I want steady insurance, not stock trading." ━━\n• Empathize: "That's a completely sensible concern—an ILAS shouldn't be treated like short-term market timing."\n• Reframe via Dual Engine: "With annual regular contributions, dollar-cost averaging smooths entry volatility across R2–R3 balanced/core global funds early on. Later, when rising medical bills arrive, you can switch into steady USD income bond funds so distributions do the heavy lifting."\n• Stress-Test Proof: "Let's flip on the Conservative ×75% Stress Test right here—even after deducting estimated annual policy fees and cutting assumed returns by 25%, you can see clearly how much bill relief and capital remain."\n\n━━ Objection 2: "Why not just use a traditional participating savings plan?" ━━\n• Stay Objective: "Traditional par plans work well as ultra-low-volatility, long-horizon anchors—the two complement rather than conflict."\n• Highlight 3 ILAS Advantages:\n  1) Full Transparency: Direct exposure to published institutional mutual funds with daily NAVs and official payout records—no black-box bonuses.\n  2) Two-Phase Flexibility: Capture global equity/balanced upside early, then pivot into monthly dividend cashflow without waiting 15–20 years for high surrender liquidity.\n  3) Multi-Goal Utility: One AXA "${planName}" wrapper can adapt from medical renewal funding to CI premium offset or retirement income.`;
+    } else if (state.channel === "wechat") {
       text = `[Global Market & AXA ILAS Pulse · ${dateStr}]\n\nJust finished today's live Yahoo Finance market scan and full quantitative screen across AXA HK's "${planName}":\n• S&P 500: ${fmtNum(sp?.price)} (${fmtPct(sp?.chg_pct)}) | Nasdaq 100: ${fmtNum(ndx?.price)} (${fmtPct(ndx?.chg_pct)})\n• Hang Seng: ${fmtNum(hsi?.price)} (${fmtPct(hsi?.chg_pct)}) | US 10Y: ${fmtNum(tn?.price)}% | Gold: $${fmtNum(gold?.price)}\n\nIn a diverging tape, chasing last month's top performer is the fastest way to suffer drawdowns. Our 5D buy-side framework evaluates every option on Macro Tailwind × Sharpe Efficiency × Manager Moat × Drawdown/Income × Cross-Asset Diversification.\n\nCross-sector standouts from this week's screen:\n${topLines}\n\nIf you hold an AXA Polaris or Pulsar II policy and would like a complimentary portfolio structure & volatility review, feel free to DM.`;
     } else if (state.channel === "whatsapp") {
       text = `Hi [Client Name], hope you're having a great week!\n\nI just refreshed our live Yahoo Finance macro dashboard and quantitative screen for AXA's "${planName}" (as of ${dateStr}). Two quick takeaways for your radar:\n1) Markets: S&P 500 closed at ${fmtNum(sp?.price)} (${fmtPct(sp?.chg_pct)}) and Nasdaq 100 at ${fmtNum(ndx?.price)} (${fmtPct(ndx?.chg_pct)}), while the US 10Y yield is holding around ${fmtNum(tn?.price)}% and Gold near $${fmtNum(gold?.price)}.\n2) Portfolio Positioning: Keeping a disciplined blend of core growth + USD dividend bond / multi-asset funds helps control drawdowns without stepping out of the market.\n\nA few AXA options currently ranking well on risk-adjusted efficiency:\n${topLines}\n\nWould you have 10 minutes this week to review your policy's current allocation and check if any rebalancing makes sense?`;
