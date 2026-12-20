@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="AXA ILAS" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="./manifest.webmanifest?v=202612192255" />
-  <link rel="icon" type="image/png" href="./favicon.png?v=202612192255" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612192255" />
+  <link rel="manifest" href="./manifest.webmanifest?v=202612201915" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=202612201915" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612201915" />
   <script>
     (function () {
       try {
@@ -384,31 +384,79 @@
     .tab-pane.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Hero Banner */
+    .mono, .m-price, .kpi-value, .score-num, .td-num {
+      font-variant-numeric: tabular-nums;
+    }
+    .svg-ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: -2px;
+    }
+    .mob-tab-btn .svg-ico {
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+    }
+    /* Slim Executive Status Strip (UBS Private Bank × Apple Minimalist) */
     .hero {
-      background:
-        linear-gradient(125deg, rgba(0, 0, 143, 0.42) 0%, rgba(16, 26, 48, 0.92) 55%, rgba(255, 45, 58, 0.14) 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 22px 26px;
-      margin-bottom: 20px;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 20px;
+      background: linear-gradient(125deg, rgba(0, 0, 143, 0.24) 0%, rgba(13, 22, 41, 0.92) 60%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
       box-shadow: var(--shadow);
     }
-    @media (max-width: 960px) { .hero { grid-template-columns: 1fr; } }
+    .hero-main { flex: 1; min-width: 280px; }
     .hero h1 {
-      font-size: 22px;
+      font-size: 17.5px;
       font-weight: 800;
-      letter-spacing: -0.2px;
-      margin-bottom: 8px;
+      letter-spacing: -0.25px;
+      margin-bottom: 4px;
+      line-height: 1.3;
     }
     .hero p {
-      color: var(--text-2);
-      font-size: 13.5px;
-      max-width: 720px;
+      color: var(--text-3);
+      font-size: 12.5px;
+      max-width: 680px;
+      line-height: 1.5;
     }
+    .hero-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(6, 11, 22, 0.52);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .hero-stat-pill strong { color: var(--text-1); font-weight: 700; }
+    html[data-theme="light"] .hero {
+      background: linear-gradient(125deg, #ffffff 0%, #f8fafc 70%, #f1f5ff 100%);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      border-left: 3px solid #00008f;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .hero-stat-pill {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.09);
+      color: #475569;
+    }
+    html[data-theme="light"] .hero-stat-pill strong { color: #00008f; }
     .verify-box {
       background: rgba(6, 11, 22, 0.62);
       border: 1px solid var(--border);
@@ -425,13 +473,14 @@
     }
     .verify-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px 18px;
       font-size: 12.5px;
     }
+    @media (max-width: 768px) { .verify-grid { grid-template-columns: 1fr 1fr; } }
     .verify-item { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: var(--text-2); }
     .verify-item span { white-space: nowrap; }
-    .verify-item strong { color: #86efac; white-space: nowrap; flex-shrink: 0; }
+    .verify-item strong { color: var(--green-text); white-space: nowrap; flex-shrink: 0; }
 
     /* Cards & Sections */
     .card {
@@ -1070,7 +1119,7 @@
 
       /* Collapse desktop Hero wall by default on mobile so interactive quotes & funds show immediately */
       .hero { display: none; padding: 14px; border-radius: 13px; margin-bottom: 12px; }
-      .hero.mobile-open { display: grid; }
+      .hero.mobile-open { display: flex; }
       .hero h1 { font-size: 16.5px; }
       .verify-grid { grid-template-columns: 1fr; gap: 6px; }
 
@@ -1968,6 +2017,341 @@
     }
     .modal-news-box .news-row { padding: 7px 4px; }
     .modal-news-box .news-title { font-size: 12.5px; }
+
+    /* ==================== TAB 1 -> TAB 2 AXA BRIDGE CARD ==================== */
+    .axa-bridge-card {
+      background: linear-gradient(135deg, rgba(0, 0, 143, 0.16) 0%, rgba(15, 23, 42, 0.88) 65%);
+      border: 1px solid var(--border-strong);
+    }
+    html[data-theme="light"] .axa-bridge-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f6f9ff 100%);
+      border-color: rgba(0, 0, 143, 0.16);
+    }
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 860px) { .bridge-grid { grid-template-columns: 1fr; gap: 9px; } }
+    .bridge-pick {
+      background: rgba(6, 11, 22, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bridge-pick:hover {
+      border-color: var(--axa-sky);
+      transform: translateY(-2px);
+    }
+    html[data-theme="light"] .bridge-pick {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    html[data-theme="light"] .bridge-pick:hover {
+      border-color: #1d4ed8;
+      box-shadow: 0 8px 20px rgba(0, 0, 143, 0.08);
+    }
+    .bridge-pick-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .bridge-pick-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-1);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .bridge-pick-metrics {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      color: var(--text-2);
+    }
+
+    /* ==================== TAB 2 STICKY SUB-SECTION JUMP BAR ==================== */
+    .funds-subnav {
+      position: sticky;
+      top: 66px;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: rgba(11, 18, 34, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+    html[data-theme="light"] .funds-subnav {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(15, 23, 42, 0.09);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .funds-subnav-links {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .funds-subnav-links::-webkit-scrollbar { display: none; }
+    .subnav-pill {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .subnav-pill:hover { color: var(--text-1); background: rgba(255, 255, 255, 0.06); }
+    html[data-theme="light"] .subnav-pill:hover { color: #00008f; background: #f1f5f9; }
+    @media (max-width: 768px) {
+      .funds-subnav {
+        top: 52px;
+        padding: 6px 8px;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--bg-1);
+      }
+      html[data-theme="light"] .funds-subnav { background: #ffffff; }
+    }
+
+    /* ==================== MOBILE NATIVE FUND CARD STREAM (<= 768px) ==================== */
+    .fund-mobile-list {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .f-mob-card {
+      background: rgba(6, 11, 22, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    html[data-theme="light"] .f-mob-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.09);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .f-mob-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .f-mob-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .f-mob-score {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--green-text);
+      flex-shrink: 0;
+    }
+    .f-mob-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-1);
+      line-height: 1.35;
+    }
+    .f-mob-sub {
+      font-size: 11.5px;
+      color: var(--text-3);
+      line-height: 1.4;
+    }
+    .f-mob-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+    }
+    .f-mob-m-lbl { font-size: 10px; color: var(--text-3); }
+    .f-mob-m-val { font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .f-mob-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .f-mob-actions .btn { flex: 1; justify-content: center; }
+    .f-mob-actions .btn.f-mob-sq { flex: 0 0 auto; padding: 5px 10px; }
+    @media (max-width: 768px) {
+      #fundTableWrap { display: none; }
+      .fund-mobile-list { display: flex; }
+    }
+
+    /* ==================== INTERACTIVE PORTFOLIO SIMULATOR MODAL ==================== */
+    .sim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .sim-amt-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .sim-amt-input {
+      width: 124px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-2);
+      color: var(--text-1);
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+    html[data-theme="light"] .sim-amt-input { background: #ffffff; border-color: rgba(15, 23, 42, 0.16); }
+    .sim-weights-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sim-w-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 1.35fr) 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .sim-w-row { grid-template-columns: 1fr auto; gap: 8px; }
+      .sim-w-slider { grid-column: 1 / -1; }
+    }
+    .sim-w-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+    .sim-w-pct {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--blue-text);
+      min-width: 52px;
+      text-align: right;
+    }
+    .sim-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 760px) { .sim-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .sim-kpi-sub { font-size: 11px; color: var(--text-3); margin-top: 3px; }
+    .sim-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-wechat {
+      background: linear-gradient(135deg, #07c160, #059669);
+      border-color: rgba(7, 193, 96, 0.55);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(7, 193, 96, 0.25);
+    }
+    .btn-wechat:hover { filter: brightness(1.06); color: #ffffff; }
+    html[data-theme="light"] .btn-wechat {
+      background: linear-gradient(135deg, #07c160, #059669);
+      border-color: #059669;
+      color: #ffffff;
+    }
+    .btn-wechat-subtle {
+      border-color: rgba(7, 193, 96, 0.36);
+      background: rgba(7, 193, 96, 0.10);
+      color: #4ade80;
+    }
+    .btn-wechat-subtle:hover {
+      background: rgba(7, 193, 96, 0.18);
+      border-color: rgba(7, 193, 96, 0.62);
+    }
+    html[data-theme="light"] .btn-wechat-subtle {
+      border-color: rgba(5, 150, 105, 0.30);
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    /* ==================== WECHAT CONSULTATION MODAL ==================== */
+    .wechat-qr-frame {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      max-width: 268px;
+      margin: 12px auto 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .wechat-qr-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .wechat-inquiry-box {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-2);
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .wechat-compliance {
+      font-size: 11px;
+      color: var(--text-3);
+      line-height: 1.55;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
   </style>
 </head>
 <body>
@@ -1975,7 +2359,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <a class="brand-logo" href="./" title="AXA HK ILAS Research Hub">
-          <img src="./logo.png?v=202612192255" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
+          <img src="./logo.png?v=202612201915" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
         </a>
         <div>
           <div class="brand-title">
@@ -2019,34 +2403,39 @@
       <button type="button" class="btn sm" id="btnMobHeroToggle" onclick="toggleMobileHero()" style="flex-shrink:0;" data-i18n="btnMobInfo">ⓘ 简介</button>
     </div>
 
-    <!-- Hero Summary -->
+    <!-- Slim Executive Status Strip (Hero) -->
     <section class="hero" id="heroSection">
-      <div>
-        <h1 data-i18n="heroTitle">AXA 香港 20+ 投连险计划全量直连 × CIO 买方量化投研台</h1>
+      <div class="hero-main">
+        <h1 data-i18n="heroTitle">AXA 香港投连险量化投研与资产配置平台</h1>
         <p data-i18n="heroDesc">
-          直接对接安盛香港官网公开基金接口（getLatestFundPrice 全量净值表 + getHistoricalFundPrice 日频历史净值）与全球市场实时行情。
-          支持按需秒拉任意基金历史净值、实时真算年化波动率 / 夏普比率 / 最大回撤，并自动联动生成香港合规客户沟通文案。
+          同步全球 12 项大盘实时行情与一线宏观催化，直连 AXA 香港 6 大旗舰计划全量基金净值与官方分红记录，支持任意基金 1Y/2Y 含息真算与互动组合模拟。
         </p>
       </div>
-      <div class="verify-box">
-        <div class="verify-box-title" data-i18n="verifyTitle">AXA 香港官网公开接口实测验证</div>
-        <div class="verify-grid" id="verifyGrid">
-          <div class="verify-item"><span data-i18n="planPolaris">星耀 (Polaris)</span><strong class="mono" id="vPolaris">--</strong></div>
-          <div class="verify-item"><span data-i18n="planPulsar2">隽宇 II (Pulsar II)</span><strong class="mono" id="vPulsar2">--</strong></div>
-          <div class="verify-item"><span data-i18n="planOrion2">盛域 II (Orion II)</span><strong class="mono" id="vOrion2">--</strong></div>
-          <div class="verify-item"><span data-i18n="planSig3">盛名 III (Signature III)</span><strong class="mono" id="vSig3">--</strong></div>
-          <div class="verify-item"><span data-i18n="totalPlans">覆盖 AXA 计划</span><strong class="mono" id="vTotalPlans">--</strong></div>
-          <div class="verify-item"><span data-i18n="dataSyncTime">最新同步</span><strong class="mono" id="vSyncTime">--</strong></div>
-        </div>
+      <div class="hero-right">
+        <span class="hero-stat-pill"><span data-i18n="heroStatPlans">覆盖计划</span> <strong class="mono" id="vTotalPlans">--</strong></span>
+        <span class="hero-stat-pill"><span data-i18n="dataSyncTime">实时同步</span> <strong class="mono" id="vSyncTime">--</strong></span>
+        <button type="button" class="btn sm primary" onclick="openPortfolioQuick()" data-i18n="btnOpenSimQuick">组合配置模拟器</button>
       </div>
     </section>
 
-    <!-- Navigation Tabs -->
+    <!-- Navigation Tabs (Clean Linear SVG Icons) -->
     <nav class="nav-tabs">
-      <button class="nav-tab active" data-tab="market" onclick="switchTab('market')">🌍 <span data-i18n="tabMarket">全球市场快照</span></button>
-      <button class="nav-tab" data-tab="funds" onclick="switchTab('funds')">📊 <span data-i18n="tabFunds">AXA 全量基金 & 五维打分</span></button>
-      <button class="nav-tab" id="navTabCopy" data-tab="copy" onclick="switchTab('copy')">✍️ <span data-i18n="tabCopy">投连险客户高频发文</span></button>
-      <button class="nav-tab" id="navTabSources" data-tab="sources" onclick="switchTab('sources')">⚙️ <span id="tabSourcesLabel" data-i18n="tabSources">数据源、定时同步与研报箱</span></button>
+      <button class="nav-tab active" data-tab="market" onclick="switchTab('market')">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-i18n="tabMarket">全球大盘与要闻</span>
+      </button>
+      <button class="nav-tab" data-tab="funds" onclick="switchTab('funds')">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        <span data-i18n="tabFunds">AXA 精选与组合模拟</span>
+      </button>
+      <button class="nav-tab" id="navTabCopy" data-tab="copy" onclick="switchTab('copy')">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span data-i18n="tabCopy">投连险客户高频发文</span>
+      </button>
+      <button class="nav-tab" id="navTabSources" data-tab="sources" onclick="switchTab('sources')">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <span id="tabSourcesLabel" data-i18n="tabSources">数据源与量化方法论</span>
+      </button>
     </nav>
 
     <!-- TAB 1: Global Market -->
@@ -2088,6 +2477,24 @@
         </div>
       </div>
 
+      <!-- Bridge Card: From Global Markets -> AXA Flagship Picks & Simulator -->
+      <div class="card axa-bridge-card" id="marketAxaBridge">
+        <div class="card-header" style="margin-bottom:12px;">
+          <div>
+            <div class="card-title">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span id="bridgeTitle" data-i18n="bridgeTitle">今日精选直达 · AXA 核心基金预览</span>
+            </div>
+            <div class="card-sub" data-i18n="bridgeSub">看完全球宏观大盘后，一键切入当前 AXA 计划得分最高的 3 只代表基金，或直接组合模拟测算</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn sm" onclick="compareTop3()" data-i18n="btnBridgeSim">一键模拟 Top 3 组合</button>
+            <button type="button" class="btn sm primary" onclick="switchTab('funds')" data-i18n="btnBridgeExplore">进入全部 AXA 基金 →</button>
+          </div>
+        </div>
+        <div class="bridge-grid" id="marketBridgeGrid"></div>
+      </div>
+
       <div class="insight-grid">
         <div class="card">
           <div class="card-header">
@@ -2113,8 +2520,18 @@
 
     <!-- TAB 2: AXA Funds + Guided Client Navigator + 5D CIO Scoring -->
     <section id="tab-funds" class="tab-pane">
+      <!-- Sticky Lightweight Section Jump Bar -->
+      <div class="funds-subnav" id="fundsSubnav">
+        <div class="funds-subnav-links">
+          <button type="button" class="subnav-pill" onclick="scrollToFundsSection('secGoalTop6')" data-i18n="subnavGoal">目标与 Top 6</button>
+          <button type="button" class="subnav-pill" onclick="scrollToFundsSection('divVisualCard')" data-i18n="subnavDiv">分红 vs 波动</button>
+          <button type="button" class="subnav-pill" onclick="scrollToFundsSection('secFundExplorer')" data-i18n="subnavExplorer">全量基金库</button>
+        </div>
+        <button type="button" class="btn sm primary" onclick="openPortfolioQuick()" data-i18n="btnOpenSimQuick">组合配置模拟器</button>
+      </div>
+
       <!-- 30-Second Plain-English De-Mystifier Banner -->
-      <div class="guide-banner">
+      <div class="guide-banner" id="secGoalTop6">
         <div id="guideBannerText">
           💡 <strong>30 秒看懂安盛基金库（消除选择困难）</strong>：为什么安盛有 20 个计划、上千个代码？其实各计划<strong>共用同一套约 200 只全球一线底层基金</strong>（联博、贝莱德、富达、施罗德、富兰克林等），只是保单外壳不同。下面先按<strong>四大投资目标</strong>或<strong>五大资产篮子</strong>筛选，再点击任意基金查看白话解读，并保留完整官方代码与名称方便核对下单。
         </div>
@@ -2282,7 +2699,7 @@
       </div>
 
       <!-- Full Fund Explorer with 5-Bucket Visual Shelf Map -->
-      <div class="card">
+      <div class="card" id="secFundExplorer">
         <div class="card-header">
           <div>
             <div class="card-title">🗂️ <span id="explorerTitle">第二步：按 5 大易懂资产篮子逛全量基金库</span></div>
@@ -2303,7 +2720,7 @@
 
         <div class="chips" id="sectorChips"></div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" id="fundTableWrap">
           <table>
             <thead>
               <tr>
@@ -2319,6 +2736,7 @@
             <tbody id="fundTableBody"></tbody>
           </table>
         </div>
+        <div class="fund-mobile-list" id="fundMobileList"></div>
       </div>
     </section>
 
@@ -2366,6 +2784,23 @@
 
     <!-- TAB 4: Sources & Scheduler -->
     <section id="tab-sources" class="tab-pane">
+      <div class="card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div>
+            <div class="card-title" data-i18n="verifyTitle">AXA 香港官网公开接口实测验证</div>
+            <div class="card-sub" data-i18n="verifySub">直连 AXA 香港公开净值接口（getLatestFundPrice / getHistoricalFundPrice）与官方派息总览实时核验</div>
+          </div>
+        </div>
+        <div class="verify-box">
+          <div class="verify-grid" id="verifyGrid">
+            <div class="verify-item"><span data-i18n="planPolaris">星耀 (Polaris)</span><strong class="mono" id="vPolaris">--</strong></div>
+            <div class="verify-item"><span data-i18n="planPulsar2">隽宇 II (Pulsar II)</span><strong class="mono" id="vPulsar2">--</strong></div>
+            <div class="verify-item"><span data-i18n="planOrion2">盛域 II (Orion II)</span><strong class="mono" id="vOrion2">--</strong></div>
+            <div class="verify-item"><span data-i18n="planSig3">盛名 III (Signature III)</span><strong class="mono" id="vSig3">--</strong></div>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <div>
@@ -2429,11 +2864,12 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
     <footer class="site-footer">
       <div class="footer-brand">
-        <img src="./logo.png?v=202612192255" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
+        <img src="./logo.png?v=202612201915" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
         <span data-i18n="footerCredit">AXA HK ILAS Hub · 香港安盛投连险量化投研与含息数据平台（仅供研究与一般资讯参考，非投资建议或保单招揽）</span>
       </div>
       <div class="footer-links">
-        <button id="btnFooterInstall" type="button" class="footer-site-btn" onclick="handleInstallApp()" style="cursor:pointer;" data-i18n="btnInstallApp">📱 添加到手机主屏</button>
+        <button id="btnFooterWechat" type="button" class="btn sm btn-wechat-subtle" onclick="openWechatModal('')" data-i18n="btnFooterWechat">微信咨询 / 预约组合复盘</button>
+        <button id="btnFooterInstall" type="button" class="footer-site-btn" onclick="handleInstallApp()" style="cursor:pointer;" data-i18n="btnInstallApp">添加到手机主屏</button>
       </div>
     </footer>
   </main>
@@ -2548,7 +2984,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
     <div class="modal" style="max-width:500px;">
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:12px;">
-          <img src="./apple-touch-icon.png?v=202612192255" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
+          <img src="./apple-touch-icon.png?v=202612201915" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
           <div>
             <h2 style="font-size:17px; font-weight:800;" data-i18n="pwaModalTitle">添加到手机主屏幕（独立 App 模式）</h2>
             <div style="font-size:12px; color:var(--text-3);" data-i18n="pwaModalSub">桌面直接显示专属 Logo，全屏秒开、数据自动同步</div>
@@ -2563,33 +2999,107 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
     </div>
   </div>
 
-  <!-- Side-by-Side 3-Fund Comparison Modal -->
+  <!-- Interactive Portfolio Simulator & Side-by-Side Comparison Modal -->
   <div class="modal-backdrop" id="compareModal" onclick="if(event.target===this) closeCompareModal()">
-    <div class="modal" style="max-width:960px;">
+    <div class="modal" style="max-width:980px;">
       <div class="modal-header">
         <div>
-          <h2 style="font-size:18px; font-weight:800;" data-i18n="cmpModalTitle">⚖️ 基金横向 PK 对比（白话定位 × 风险 × 含息收益）</h2>
-          <div style="font-size:12.5px; color:var(--text-3); margin-top:2px;" data-i18n="cmpModalSub">一眼看清不同基金之间的互补关系，保留官方全称与代码方便实际配置核对</div>
+          <h2 style="font-size:18px; font-weight:800;" data-i18n="simModalTitle">AXA 组合配置模拟器 & 横向对比</h2>
+          <div style="font-size:12.5px; color:var(--text-3); margin-top:2px;" data-i18n="simModalSub">自由调配 2–5 只安盛基金权重与模拟金额，实时合成近 1 年含息回测曲线、月均派息现金流与最大回撤</div>
         </div>
-        <button class="btn sm" onclick="closeCompareModal()">✕</button>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="seg" role="group" id="simModeSeg">
+            <button type="button" id="btnSimTabBuilder" class="active" onclick="setCompareModalTab('sim')" data-i18n="simTabBuilder">组合模拟器</button>
+            <button type="button" id="btnSimTabTable" onclick="setCompareModalTab('pk')" data-i18n="simTabPk">逐项参数 PK</button>
+          </div>
+          <button class="btn sm modal-close-btn" onclick="closeCompareModal()">✕</button>
+        </div>
       </div>
-      <div class="table-wrap" id="compareModalBody"></div>
-      <div class="blend-box" id="compareBlendBox" style="display:none;"></div>
+
+      <!-- View A: Interactive Portfolio Builder & Backtest -->
+      <div id="simBuilderPane">
+        <div class="sim-toolbar">
+          <div class="sim-amt-wrap">
+            <div class="seg" role="group" aria-label="Simulation Currency">
+              <button type="button" id="btnSimUSD" class="active" onclick="setSimCurrency('USD')">USD</button>
+              <button type="button" id="btnSimHKD" onclick="setSimCurrency('HKD')">HKD</button>
+            </div>
+            <input type="number" id="simAmountInput" class="sim-amt-input mono" value="100000" min="1000" step="10000" onchange="onSimAmountChange(this.value)" />
+            <button type="button" class="btn sm" onclick="equalizeSimWeights()" data-i18n="btnSimEqual">一键等权</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <select id="simAddFundSelect" class="bench-select" onchange="addFundFromSimSelect(this.value)" style="max-width:220px;"></select>
+            <button type="button" class="btn sm primary" onclick="copySharePortfolioLink()" data-i18n="btnSimShare">复制专属方案链接</button>
+          </div>
+        </div>
+
+        <div class="sim-weights-list" id="simWeightsList"></div>
+        <div class="sim-kpi-grid" id="simKpiGrid"></div>
+
+        <div class="chart-wrap">
+          <div class="chart-hover">
+            <span id="simChartRangeInfo">--</span>
+            <span class="mono" id="simChartHoverVal" style="color:var(--blue-text); font-weight:700;">--</span>
+          </div>
+          <div class="legend-row" id="simChartLegend" style="margin-bottom:6px;"></div>
+          <div id="simSvgChartBox" style="width:100%; height:230px;"></div>
+        </div>
+      </div>
+
+      <!-- View B: Preserved Side-by-Side Parameter PK Table -->
+      <div id="simPkPane" style="display:none;">
+        <div class="table-wrap" id="compareModalBody"></div>
+        <div class="blend-box" id="compareBlendBox" style="display:none;"></div>
+      </div>
+
+      <div class="sim-cta-bar">
+        <div style="font-size:11.5px; color:var(--text-3); max-width:560px; line-height:1.5;" data-i18n="simDisclaimer">
+          按 AXA 官网公开底层基金近 1 年历史日净值与官方分红记录复利测算，未扣除投连险保单平台费及管理费；过往表现不代表未来回报，股息可能从资本中拨付。
+        </div>
+        <button type="button" class="btn sm btn-wechat" onclick="openWechatForCurrentPortfolio()" data-i18n="btnSimWechat">微信咨询此组合配置细节</button>
+      </div>
     </div>
   </div>
 
-  <!-- Native Mobile Bottom Tab Bar (iOS HIG style, visible <= 768px) -->
+  <!-- Private-Bank Tasteful WeChat Consultation Modal -->
+  <div class="modal-backdrop" id="wechatModal" onclick="if(event.target===this) closeWechatModal()">
+    <div class="modal" style="max-width:440px; text-align:center;">
+      <div class="modal-header" style="margin-bottom:8px; text-align:left;">
+        <div>
+          <h2 style="font-size:17.5px; font-weight:800;" data-i18n="wechatModalTitle">微信咨询 · 专属组合复盘</h2>
+          <div style="font-size:12px; color:var(--text-3); margin-top:2px;" data-i18n="wechatModalSub">扫码或长按识别微信二维码，一对一沟通 AXA 投连险基金搭配与保单检视</div>
+        </div>
+        <button class="btn sm" onclick="closeWechatModal()">✕</button>
+      </div>
+      <div class="wechat-qr-frame">
+        <img src="./wechat-qr.png?v=202612201915" alt="WeChat QR Code" />
+      </div>
+      <div style="font-size:12px; color:var(--text-2); margin-bottom:10px;" data-i18n="wechatScanTip">手机端可长按图片识别二维码，或截图保存后在微信扫一扫打开</div>
+      <div class="wechat-inquiry-box" id="wechatInquiryWrap" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <strong style="font-size:12px; color:var(--text-1);" data-i18n="wechatSummaryLabel">当前模拟组合摘要（添加后可直接粘贴发送）</strong>
+          <button type="button" class="btn sm primary" onclick="copyWechatInquiry()" data-i18n="btnCopyInquiry">复制摘要</button>
+        </div>
+        <div id="wechatInquiryText" class="mono" style="font-size:11.5px; line-height:1.55; white-space:pre-line;"></div>
+      </div>
+      <div class="wechat-compliance" data-i18n="wechatCompliance">
+        合规提示：本平台数据仅供一般资讯与投研参考，不构成任何投资邀约或保单招揽。实际香港投连险配置须按监管要求完成财务需要分析（FNA）及风险承受能力评估（RPQ）。
+      </div>
+    </div>
+  </div>
+
+  <!-- Native Mobile Bottom Tab Bar (iOS HIG style, Clean Linear SVG Icons, visible <= 768px) -->
   <nav class="mobile-tabbar" id="mobileTabBar" aria-label="Mobile Navigation">
     <button type="button" class="mob-tab-btn active" data-tab="market" onclick="switchTab('market')">
-      <span class="mob-tab-ico">🌍</span>
+      <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
       <span data-i18n="mobTabMarket">全球大盘</span>
     </button>
     <button type="button" class="mob-tab-btn" data-tab="funds" onclick="switchTab('funds')">
-      <span class="mob-tab-ico">📊</span>
+      <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
       <span data-i18n="mobTabFunds">AXA 基金</span>
     </button>
     <button type="button" class="mob-tab-btn" data-tab="sources" onclick="switchTab('sources')">
-      <span class="mob-tab-ico">⚙️</span>
+      <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
       <span data-i18n="mobTabSources">数据方法</span>
     </button>
   </nav>
@@ -2600,7 +3110,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
   <div id="toast" class="toast"></div>
 
   <!-- Optional offline snapshot fallback -->
-  <script src="./initial_data.js?v=202612192255"></script>
-  <script src="./app.js?v=202612192255"></script>
+  <script src="./initial_data.js?v=202612201915"></script>
+  <script src="./app.js?v=202612201915"></script>
 </body>
 </html>

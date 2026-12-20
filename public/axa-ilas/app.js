@@ -51,9 +51,34 @@ const I18N = {
     methodTitle: "量化指标与五维打分方法论",
     methodSub: "基于 AXA 香港官网公开历史日净值与 Yahoo Finance 全球基准序列真算",
     publicNoHist: "AXA 官网暂未返回该基金的日频历史净值（可能为新成立或已停止交易的选项，上方已展示最新官方 NAV 与基础评估）。<br/>您可直接点击右下角进入 <b>AXA 官网核实官方基金单张 PDF</b>。",
-    heroTitle: "AXA 香港 20+ 投连险计划全量直连 × Yahoo Finance 大盘 × CIO 量化投研台",
-    heroDesc: "直接对接安盛香港官网公开基金接口（getLatestFundPrice 全量净值表 + getHistoricalFundPrice 日频历史净值）与 Yahoo Finance 全球实时大盘行情。支持任意基金按需深拉历史净值、大盘相对收益（Alpha）对比、实时真算年化波动率 / 夏普比率 / 最大回撤，并自动生成简/繁/英三语香港合规客户文案。",
+    heroTitle: "AXA 香港投连险量化投研与资产配置平台",
+    heroDesc: "同步全球 12 项大盘实时行情与一线宏观催化，直连 AXA 香港旗舰计划全量基金净值与官方分红记录，支持任意基金 1Y/2Y 含息真算与互动组合模拟。",
+    heroStatPlans: "覆盖计划",
+    btnOpenSimQuick: "组合配置模拟器",
     verifyTitle: "AXA 香港官网公开接口实测验证",
+    verifySub: "直连 AXA 香港公开净值接口（getLatestFundPrice / getHistoricalFundPrice）与官方派息总览实时核验",
+    bridgeTitle: "今日精选直达 · AXA 核心基金预览",
+    bridgeSub: "看完全球宏观大盘后，一键切入当前 AXA 计划得分最高的 3 只代表基金，或直接组合模拟测算",
+    btnBridgeSim: "一键模拟 Top 3 组合",
+    btnBridgeExplore: "进入全部 AXA 基金 →",
+    subnavGoal: "目标与 Top 6",
+    subnavDiv: "分红 vs 波动",
+    subnavExplorer: "全量基金库",
+    simModalTitle: "AXA 组合配置模拟器 & 横向对比",
+    simModalSub: "自由调配 2–5 只安盛基金权重与模拟金额，实时合成近 1 年含息回测曲线、月均派息现金流与最大回撤",
+    simTabBuilder: "组合模拟器",
+    simTabPk: "逐项参数 PK",
+    btnSimEqual: "一键等权",
+    btnSimShare: "复制专属方案链接",
+    simDisclaimer: "按 AXA 官网公开底层基金近 1 年历史日净值与官方分红记录复利测算，未扣除投连险保单平台费及管理费；过往表现不代表未来回报，股息可能从资本中拨付。",
+    btnSimWechat: "微信咨询此组合配置细节",
+    btnFooterWechat: "微信咨询 / 预约组合复盘",
+    wechatModalTitle: "微信咨询 · 专属组合复盘",
+    wechatModalSub: "扫码或长按识别微信二维码，一对一沟通 AXA 投连险基金搭配与保单检视",
+    wechatScanTip: "手机端可长按图片识别二维码，或截图保存后在微信扫一扫打开",
+    wechatSummaryLabel: "当前模拟组合摘要（添加后可直接粘贴发送）",
+    btnCopyInquiry: "复制摘要",
+    wechatCompliance: "合规提示：本平台数据仅供一般资讯与投研参考，不构成任何投资邀约或保单招揽。实际香港投连险配置须按监管要求完成财务需要分析（FNA）及风险承受能力评估（RPQ）。",
     planPolaris: "星耀 (Polaris)",
     planPulsar2: "隽宇 II (Pulsar II)",
     planOrion2: "盛域 II (Orion II)",
@@ -62,8 +87,8 @@ const I18N = {
     dataSyncTime: "最新同步",
     unitFund: "只",
     unitPlan: "个计划",
-    tabMarket: "Yahoo 全球大盘",
-    tabFunds: "AXA 全量基金 & 五维打分",
+    tabMarket: "全球大盘与要闻",
+    tabFunds: "AXA 精选与组合模拟",
     tabCopy: "投连险客户高频发文",
     tabSources: "数据源、定时同步与研报箱",
     connLive: "实时直连服务已就绪",
@@ -279,9 +304,34 @@ const I18N = {
     methodTitle: "量化指標與五維打分方法論",
     methodSub: "基於 AXA 香港官網公開歷史日淨值與 Yahoo Finance 環球基準序列真算",
     publicNoHist: "AXA 官網暫未返回該基金的日頻歷史淨值（可能為新成立或已停止交易的選項，上方已展示最新官方 NAV 與基礎評估）。<br/>您可直接點擊右下角進入 <b>AXA 官網核實官方基金單張 PDF</b>。",
-    heroTitle: "AXA 香港 20+ 投連險計劃全量直連 × Yahoo Finance 大市 × CIO 量化投研台",
-    heroDesc: "直接對接安盛香港官網公開基金接口（getLatestFundPrice 全量淨值表 + getHistoricalFundPrice 日頻歷史淨值）與 Yahoo Finance 環球即時大市行情。支援按需秒拉任意基金歷史淨值、大市相對回報（Alpha）對比、即時真算年化波動率 / 夏普比率 / 最大回撤，並自動生成簡/繁/英三語香港合規客戶文案。",
+    heroTitle: "AXA 香港投連險量化投研與資產配置平台",
+    heroDesc: "同步環球 12 項大市即時行情與一線宏觀催化，直連 AXA 香港旗艦計劃全量基金淨值與官方分紅記錄，支援任意基金 1Y/2Y 含息真算與互動組合模擬。",
+    heroStatPlans: "覆蓋計劃",
+    btnOpenSimQuick: "組合配置模擬器",
     verifyTitle: "AXA 香港官網公開接口實測驗證",
+    verifySub: "直連 AXA 香港公開淨值接口（getLatestFundPrice / getHistoricalFundPrice）與官方派息總覽即時核驗",
+    bridgeTitle: "今日精選直達 · AXA 核心基金預覽",
+    bridgeSub: "看完環球宏觀大市後，一鍵切入當前 AXA 計劃得分最高的 3 隻代表基金，或直接組合模擬測算",
+    btnBridgeSim: "一鍵模擬 Top 3 組合",
+    btnBridgeExplore: "進入全部 AXA 基金 →",
+    subnavGoal: "目標與 Top 6",
+    subnavDiv: "分紅 vs 波動",
+    subnavExplorer: "全量基金庫",
+    simModalTitle: "AXA 組合配置模擬器 & 橫向對比",
+    simModalSub: "自由調配 2–5 隻安盛基金權重與模擬金額，即時合成近 1 年含息回測曲線、月均派息現金流與最大回撤",
+    simTabBuilder: "組合模擬器",
+    simTabPk: "逐項參數 PK",
+    btnSimEqual: "一鍵等權",
+    btnSimShare: "複製專屬方案連結",
+    simDisclaimer: "按 AXA 官網公開底層基金近 1 年歷史日淨值與官方分紅記錄複利測算，未扣除投連險保單平台費及管理費；過往表現不代表未來回報，股息可能從資本中撥付。",
+    btnSimWechat: "微信諮詢此組合配置細節",
+    btnFooterWechat: "微信諮詢 / 預約組合覆盤",
+    wechatModalTitle: "微信諮詢 · 專屬組合覆盤",
+    wechatModalSub: "掃碼或長按識別微信二維碼，一對一溝通 AXA 投連險基金搭配與保單檢視",
+    wechatScanTip: "手機端可長按圖片識別二維碼，或截圖儲存後在微信掃一掃開啟",
+    wechatSummaryLabel: "當前模擬組合摘要（新增後可直接貼上傳送）",
+    btnCopyInquiry: "複製摘要",
+    wechatCompliance: "合規提示：本平台數據僅供一般資訊與投研參考，不構成任何投資邀約或保單招攬。實際香港投連險配置須按監管要求完成財務需要分析（FNA）及風險承受能力評估（RPQ）。",
     planPolaris: "星耀 (Polaris)",
     planPulsar2: "雋宇 II (Pulsar II)",
     planOrion2: "盛域 II (Orion II)",
@@ -290,8 +340,8 @@ const I18N = {
     dataSyncTime: "最新同步",
     unitFund: "隻",
     unitPlan: "個計劃",
-    tabMarket: "Yahoo 環球大市",
-    tabFunds: "AXA 全量基金 & 五維打分",
+    tabMarket: "環球大市與要聞",
+    tabFunds: "AXA 精選與組合模擬",
     tabCopy: "投連險客戶高頻發文",
     tabSources: "數據源、定時同步與研報箱",
     connLive: "即時直連服務已就緒",
@@ -507,9 +557,34 @@ const I18N = {
     methodTitle: "Quantitative Metrics & 5D Scoring Methodology",
     methodSub: "Computed directly from public AXA HK daily NAV series and Yahoo Finance global benchmarks",
     publicNoHist: "AXA HK returned no daily NAV history for this option (it may be newly launched or discontinued; latest official NAV is shown above).<br/>Click below to check the <b>official AXA HK Factsheet PDF</b>.",
-    heroTitle: "AXA HK 20+ ILAS Plans Direct Feed × Yahoo Finance Markets × CIO Quant Workbench",
-    heroDesc: "Connects directly to AXA Hong Kong's public fund-price endpoints (getLatestFundPrice + getHistoricalFundPrice) and live Yahoo Finance global market indices. Pull real daily NAV history on demand, benchmark any fund against Yahoo Finance indices for Alpha, compute true volatility / Sharpe / max drawdown, and generate trilingual (SC / TC / EN) HK-compliant client notes.",
+    heroTitle: "AXA Hong Kong ILAS Quantitative Research & Portfolio Hub",
+    heroDesc: "Live 12-benchmark global markets & curated macro catalysts paired with AXA HK flagship fund NAVs, official dividend histories, on-demand 1Y/2Y analytics, and an interactive portfolio simulator.",
+    heroStatPlans: "Plans",
+    btnOpenSimQuick: "Portfolio Simulator",
     verifyTitle: "AXA HK Public API Verification",
+    verifySub: "Direct verification against AXA HK public NAV endpoints (getLatestFundPrice / getHistoricalFundPrice) & official dividend schedules",
+    bridgeTitle: "Market to Allocation · Top 3 AXA Picks Preview",
+    bridgeSub: "Jump directly from global macro trends into the top-scoring funds for your active AXA plan, or simulate them together",
+    btnBridgeSim: "Simulate Top 3 Mix",
+    btnBridgeExplore: "Explore All AXA Funds →",
+    subnavGoal: "Goals & Top 6",
+    subnavDiv: "Dividend vs Vol",
+    subnavExplorer: "Full Fund Library",
+    simModalTitle: "AXA Portfolio Simulator & Comparison",
+    simModalSub: "Combine 2–5 AXA funds with custom weights & amount to backtest 1Y dividend-reinvested performance, estimated monthly payouts, and max drawdown",
+    simTabBuilder: "Portfolio Simulator",
+    simTabPk: "Side-by-Side Table",
+    btnSimEqual: "Equal Weight",
+    btnSimShare: "Copy Shareable Link",
+    simDisclaimer: "Backtested from public AXA HK underlying daily NAV & official dividend payouts (1Y total return) before ILAS policy/platform fees. Past performance is not indicative of future results; dividends may be paid out of capital.",
+    btnSimWechat: "Discuss This Mix on WeChat",
+    btnFooterWechat: "WeChat · Request Portfolio Review",
+    wechatModalTitle: "WeChat Consultation · Portfolio Review",
+    wechatModalSub: "Scan or long-press the QR code to discuss AXA ILAS fund allocation and policy review one-on-one",
+    wechatScanTip: "On mobile, long-press the QR code to recognize it or save a screenshot to scan in WeChat",
+    wechatSummaryLabel: "Your Simulated Portfolio Summary (Copy & Paste After Adding)",
+    btnCopyInquiry: "Copy Summary",
+    wechatCompliance: "Regulatory Notice: For general information and research only; does not constitute an offer or solicitation. Any Hong Kong ILAS application requires formal Financial Needs Analysis (FNA) and Risk Profile Questionnaire (RPQ).",
     planPolaris: "Polaris",
     planPulsar2: "Pulsar II",
     planOrion2: "Orion II",
@@ -518,8 +593,8 @@ const I18N = {
     dataSyncTime: "Last Synced",
     unitFund: "funds",
     unitPlan: "plans",
-    tabMarket: "Yahoo Global Markets",
-    tabFunds: "AXA Fund Explorer & 5D Quant",
+    tabMarket: "Global Markets & News",
+    tabFunds: "AXA Picks & Simulator",
     tabCopy: "Client Copywriting Studio",
     tabSources: "Data Sources, Cron & Inbox",
     connLive: "Live Local Server Connected",
@@ -747,6 +822,11 @@ const state = {
   shelfBucket: "all",
   cioDrawerOpen: false,
   compareList: [],
+  simWeights: {},
+  simCurrency: "USD",
+  simAmount: 100000,
+  compareModalTab: "sim",
+  wechatInquiryText: "",
   sectorFilter: "all",
   divVizFilter: "all",
   marketGroup: "all",
@@ -896,13 +976,14 @@ async function initApp() {
   if (state.liveServer && !forcedPublic) {
     checkServerStatus(true);
   }
-  // Always pull fresh live Yahoo Finance quotes (20s) and curated WSJ/CNBC market-moving news (10m)
+  // Always pull fresh live Yahoo Finance quotes (20s) and curated CNBC/Yahoo/BBC/WSJ market-moving news (10m)
   if (window.location.protocol.startsWith("http")) {
     refreshMarketLive(true);
     startMarketLivePolling();
     refreshMarketNews(true);
     startNewsLivePolling();
   }
+  hydrateSharedPortfolioFromUrl();
 }
 
 function getInitialTheme() {
@@ -940,6 +1021,9 @@ function setTheme(theme, isInit = false) {
       const cacheKey = `${sym}:${state.modalMarketRange}`;
       const cached = state.marketHistories[cacheKey] || state.marketHistories[`${sym}:1y`] || state.marketHistories[sym];
       if (cached) renderMarketModalData(state.modalMarketItem, cached);
+    }
+    if (document.getElementById("compareModal")?.classList.contains("open") && state.compareModalTab === "sim") {
+      renderPortfolioSimulator();
     }
   }
 }
@@ -2558,6 +2642,53 @@ function renderFundsView() {
   renderDividendVisuals();
   renderFundTable();
   renderCompareDock();
+  renderMarketAxaBridge();
+}
+
+function scrollToFundsSection(sectionId) {
+  const el = document.getElementById(sectionId);
+  if (!el) return;
+  const offset = window.innerWidth <= 768 ? 112 : 124;
+  const top = el.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+}
+
+function renderMarketAxaBridge() {
+  const grid = document.getElementById("marketBridgeGrid");
+  if (!grid) return;
+  const top3 = getTop6Funds().slice(0, 3);
+  const planObj = state.plans.find(p => p.plan_id === state.currentPlan);
+  const titleEl = document.getElementById("bridgeTitle");
+  if (titleEl && planObj) {
+    titleEl.textContent = pick({
+      sc: `今日精选直达 · ${getPlanName(planObj)} Top 3 核心预览`,
+      tc: `今日精選直達 · ${getPlanName(planObj)} Top 3 核心預覽`,
+      en: `Market to Allocation · ${getPlanName(planObj)} Top 3 Picks`
+    });
+  }
+  grid.innerHTML = top3.map((f, idx) => {
+    const m = f.metrics || {};
+    const verified = !!m.verified_history;
+    const prof = decodeFundProfile(f);
+    const yld = (m.div_yield_12m ?? f.div_yield_12m) || 0;
+    const r1y = verified ? fmtPct(m.ret_1y) : "--";
+    const rCls = verified && m.ret_1y >= 0 ? "text-up" : "text-down";
+    return `
+      <div class="bridge-pick" onclick="openFundModal('${f.fund_id}')">
+        <div class="bridge-pick-top">
+          <span class="mono" style="font-weight:700; color:var(--blue-text);">TOP ${idx + 1} · ${escHtml(f.fund_id)}</span>
+          <span class="risk-pill ${prof.riskMap.cls}">${escHtml(prof.riskMap[state.lang] || prof.riskMap.sc)}</span>
+        </div>
+        <div class="bridge-pick-name" title="${escHtml(getFundPrimaryName(f))}">${escHtml(getFundPrimaryName(f))}</div>
+        <div class="muted" style="font-size:11.5px; line-height:1.4;">${escHtml(prof.oneLiner)}</div>
+        <div class="bridge-pick-metrics">
+          <span>${t("msTotal1y")} <strong class="mono ${rCls}">${r1y}</strong></span>
+          <span>${yld > 0 ? `<strong class="mono" style="color:var(--gold-text);">${t("msDivYield")} ${yld.toFixed(1)}%</strong>` : `<span class="muted">${escHtml(prof.roleBadge)}</span>`}</span>
+          <span class="mono" style="font-weight:800; color:var(--green-text);">${f.total_score}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
 function renderFundTable() {
@@ -2643,6 +2774,52 @@ function renderFundTable() {
       </tr>
     `;
   }).join("");
+
+  // Render zero-horizontal-scroll Native Mobile Fund Card Stream (<= 768px)
+  const mobList = document.getElementById("fundMobileList");
+  if (mobList) {
+    mobList.innerHTML = filtered.slice(0, 120).map(f => {
+      const m = f.metrics || {};
+      const verified = !!m.verified_history;
+      const prof = decodeFundProfile(f);
+      const isCmp = state.compareList.includes(f.fund_id);
+      const primaryNm = getFundPrimaryName(f);
+      const yld = (m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
+      const r1yHtml = verified
+        ? `<span class="${m.ret_1y >= 0 ? "text-up" : "text-down"}">${fmtPct(m.ret_1y)}</span>`
+        : `<span class="muted">${t("clickCompute")}</span>`;
+      const yldHtml = yld > 0
+        ? `<span style="color:var(--gold-text);">${yld.toFixed(1)}%</span>`
+        : `<span class="muted">0%</span>`;
+      const axaUrl = getAxaPageUrl(f);
+      return `
+        <div class="f-mob-card">
+          <div class="f-mob-head">
+            <div class="f-mob-tags">
+              <span class="mono" style="font-size:12px; font-weight:700; color:var(--blue-text);">${escHtml(f.fund_id)}</span>
+              <span class="risk-pill ${prof.riskMap.cls}">${escHtml(prof.riskMap[state.lang] || prof.riskMap.sc)}</span>
+              ${getReturnStyleBadge(f)}
+            </div>
+            <span class="f-mob-score mono">${f.total_score}</span>
+          </div>
+          <div>
+            <div class="f-mob-name">${escHtml(primaryNm)}</div>
+            <div class="f-mob-sub">${escHtml(getManagerName(f))} · ${escHtml(prof.oneLiner)}</div>
+          </div>
+          <div class="f-mob-metrics">
+            <div><div class="f-mob-m-lbl">${t("msTotal1y")}</div><div class="f-mob-m-val mono">${r1yHtml}</div></div>
+            <div><div class="f-mob-m-lbl">${t("msDivYield")}</div><div class="f-mob-m-val mono">${yldHtml}</div></div>
+            <div><div class="f-mob-m-lbl">NAV (${escHtml(f.ccy)})</div><div class="f-mob-m-val mono">${f.nav !== null ? fmtNum(f.nav, 2) : "--"}</div></div>
+          </div>
+          <div class="f-mob-actions">
+            <button type="button" class="btn sm primary" onclick="openFundModal('${f.fund_id}')">${t("btnDeepShort")}</button>
+            <button type="button" class="btn sm btn-cmp f-mob-sq ${isCmp ? "selected" : ""}" onclick="toggleCompareFund('${f.fund_id}')">${isCmp ? "✓ " + t("btnAddedCompare") : "+ " + t("btnAddCompare")}</button>
+            ${axaUrl ? `<a class="btn sm f-mob-sq" href="${axaUrl}" target="_blank" rel="noopener noreferrer">${t("btnFactsheetShort")}</a>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
 }
 
 /* ---------------- MODAL: DEEP QUANT + YAHOO FINANCE BENCHMARK OVERLAY ---------------- */
@@ -2738,25 +2915,65 @@ function updateModalCompareBtn(fund) {
   btn.innerHTML = isCmp ? `✓ ${t("btnAddedCompare")}` : `⚖️ ${t("btnAddCompare")}`;
 }
 
+const SIM_PALETTE = ["#2563eb", "#f59e0b", "#10b981", "#8b5cf6", "#ec4899"];
+
+function ensureSimWeights() {
+  const list = state.compareList || [];
+  if (!list.length) return {};
+  const next = {};
+  let hasExisting = false;
+  for (const id of list) {
+    if (state.simWeights[id] > 0) {
+      next[id] = Number(state.simWeights[id]);
+      hasExisting = true;
+    }
+  }
+  if (!hasExisting) {
+    const eq = Math.round((100 / list.length) * 10) / 10;
+    list.forEach(id => { next[id] = eq; });
+  } else {
+    const avg = Object.values(next).reduce((a, b) => a + b, 0) / Math.max(1, Object.keys(next).length);
+    list.forEach(id => { if (!(next[id] > 0)) next[id] = Math.round(avg); });
+  }
+  state.simWeights = next;
+  return next;
+}
+
+function getNormalizedSimWeights() {
+  const w = ensureSimWeights();
+  const list = state.compareList || [];
+  const total = list.reduce((s, id) => s + (Number(w[id]) || 0), 0) || 1;
+  const out = {};
+  list.forEach(id => { out[id] = (Number(w[id]) || 0) / total; });
+  return out;
+}
+
 function toggleCompareFund(fundId) {
   if (!fundId) return;
   const idx = state.compareList.indexOf(fundId);
   if (idx >= 0) {
     state.compareList.splice(idx, 1);
+    delete state.simWeights[fundId];
   } else {
-    if (state.compareList.length >= 3) {
-      showToast(pick({ sc: "最多同时横向 PK 3 只基金，请先移除 1 只", tc: "最多同時橫向 PK 3 隻基金，請先移除 1 隻", en: "You can compare up to 3 funds at once — remove one first" }));
+    if (state.compareList.length >= 5) {
+      showToast(pick({ sc: "组合模拟器最多同时配置 5 只基金，请先移除 1 只", tc: "組合模擬器最多同時配置 5 隻基金，請先移除 1 隻", en: "Portfolio simulator supports up to 5 funds — remove one first" }));
       return;
     }
     state.compareList.push(fundId);
+    ensureSimWeights();
   }
   renderFundsView();
   if (state.modalFund && state.modalFund.fund_id === fundId) updateModalCompareBtn(state.modalFund);
   renderCompareDock();
+  if (document.getElementById("compareModal")?.classList.contains("open")) {
+    if (!state.compareList.length) closeCompareModal();
+    else openCompareModal();
+  }
 }
 
 function clearCompareFunds() {
   state.compareList = [];
+  state.simWeights = {};
   renderFundsView();
   if (state.modalFund) updateModalCompareBtn(state.modalFund);
   renderCompareDock();
@@ -2766,9 +2983,19 @@ function compareTop3() {
   const top3 = getTop6Funds().slice(0, 3).map(f => f.fund_id);
   if (!top3.length) return;
   state.compareList = top3;
+  state.simWeights = {};
+  ensureSimWeights();
   renderFundsView();
   renderCompareDock();
-  openCompareModal();
+  openCompareModal("sim");
+}
+
+function openPortfolioQuick() {
+  if (state.compareList.length < 2) {
+    compareTop3();
+    return;
+  }
+  openCompareModal("sim");
 }
 
 function renderCompareDock() {
@@ -2786,14 +3013,506 @@ function renderCompareDock() {
   }
   dock.classList.add("show");
   dock.innerHTML = `
-    <span style="font-size:12.5px; font-weight:700; color:var(--text-1);">⚖️ ${pick({ sc: `已选 ${chosen.length}/3`, tc: `已選 ${chosen.length}/3`, en: `${chosen.length}/3 Selected` })}</span>
-    ${chosen.map(f => `<span class="cmp-pill"><span class="mono">${escHtml(f.fund_id)}</span> ${escHtml(getFundPrimaryName(f).slice(0, 12))}<button type="button" onclick="toggleCompareFund('${f.fund_id}')">×</button></span>`).join("")}
-    <button type="button" class="btn sm primary" onclick="openCompareModal()">${pick({ sc: "开始横向 PK", tc: "開始橫向 PK", en: "Compare Now" })}</button>
+    <span style="font-size:12.5px; font-weight:700; color:var(--text-1);">${pick({ sc: `组合已选 ${chosen.length}/5`, tc: `組合已選 ${chosen.length}/5`, en: `${chosen.length}/5 in Mix` })}</span>
+    ${chosen.map(f => `<span class="cmp-pill"><span class="mono">${escHtml(f.fund_id)}</span> ${escHtml(getFundPrimaryName(f).slice(0, 11))}<button type="button" onclick="toggleCompareFund('${f.fund_id}')">×</button></span>`).join("")}
+    <button type="button" class="btn sm primary" onclick="openCompareModal('sim')">${pick({ sc: "组合模拟 & PK", tc: "組合模擬 & PK", en: "Simulate & Compare" })}</button>
     <button type="button" class="btn sm" onclick="clearCompareFunds()">${pick({ sc: "清空", tc: "清空", en: "Clear" })}</button>
   `;
 }
 
-function openCompareModal() {
+function setCompareModalTab(tab) {
+  state.compareModalTab = tab === "pk" ? "pk" : "sim";
+  document.getElementById("btnSimTabBuilder")?.classList.toggle("active", state.compareModalTab === "sim");
+  document.getElementById("btnSimTabTable")?.classList.toggle("active", state.compareModalTab === "pk");
+  const simPane = document.getElementById("simBuilderPane");
+  const pkPane = document.getElementById("simPkPane");
+  if (simPane) simPane.style.display = state.compareModalTab === "sim" ? "block" : "none";
+  if (pkPane) pkPane.style.display = state.compareModalTab === "pk" ? "block" : "none";
+  if (state.compareModalTab === "sim") renderPortfolioSimulator();
+}
+
+function setSimCurrency(ccy) {
+  const next = ccy === "HKD" ? "HKD" : "USD";
+  if (state.simCurrency !== next) {
+    state.simCurrency = next;
+    state.simAmount = next === "HKD" ? 1000000 : 100000;
+  }
+  document.getElementById("btnSimUSD")?.classList.toggle("active", state.simCurrency === "USD");
+  document.getElementById("btnSimHKD")?.classList.toggle("active", state.simCurrency === "HKD");
+  const inp = document.getElementById("simAmountInput");
+  if (inp) inp.value = String(state.simAmount);
+  renderPortfolioSimulator();
+}
+
+function onSimAmountChange(raw) {
+  const v = Number(raw);
+  if (Number.isFinite(v) && v >= 1000) {
+    state.simAmount = Math.round(v);
+    renderPortfolioSimulator();
+  }
+}
+
+function onSimWeightSlider(fundId, val) {
+  state.simWeights[fundId] = Math.max(5, Number(val) || 5);
+  renderPortfolioSimulator();
+}
+
+function equalizeSimWeights() {
+  state.simWeights = {};
+  ensureSimWeights();
+  renderPortfolioSimulator();
+}
+
+function addFundFromSimSelect(fundId) {
+  const sel = document.getElementById("simAddFundSelect");
+  if (sel) sel.value = "";
+  if (!fundId || state.compareList.includes(fundId)) return;
+  if (state.compareList.length >= 5) {
+    showToast(pick({ sc: "最多配置 5 只基金", tc: "最多配置 5 隻基金", en: "Maximum 5 funds in simulator" }));
+    return;
+  }
+  state.compareList.push(fundId);
+  ensureSimWeights();
+  renderFundsView();
+  renderCompareDock();
+  openCompareModal("sim");
+}
+
+function populateSimAddSelect() {
+  const sel = document.getElementById("simAddFundSelect");
+  if (!sel) return;
+  const topList = getCurrentPlanFundsScored().filter(f => f.is_active && !state.compareList.includes(f.fund_id)).slice(0, 30);
+  const ph = pick({ sc: "+ 添加基金到组合...", tc: "+ 新增基金到組合...", en: "+ Add fund to mix..." });
+  sel.innerHTML = `<option value="">${escHtml(ph)}</option>` + topList.map(f => {
+    const yld = (f.metrics?.div_yield_12m ?? f.div_yield_12m) || 0;
+    const tag = yld >= 4 ? ` · ${yld.toFixed(1)}%` : "";
+    return `<option value="${escHtml(f.fund_id)}">${escHtml(f.fund_id)} ${escHtml(getFundPrimaryName(f).slice(0, 22))}${tag}</option>`;
+  }).join("");
+}
+
+async function ensureSimHistories(chosen) {
+  if (!window.location.protocol.startsWith("http")) return;
+  const missing = chosen.filter(f => {
+    const key = `${state.currentPlan}:${f.fund_id}`;
+    return !(state.histories[key] && state.histories[key].series && state.histories[key].series.length >= 5);
+  });
+  if (!missing.length) return;
+
+  const box = document.getElementById("simSvgChartBox");
+  if (box) {
+    box.innerHTML = `<div style="height:230px; display:grid; place-items:center; color:var(--blue-text); font-size:13px; text-align:center; padding:16px;">${pick({
+      sc: `正在实时直连 AXA 官网补齐 ${missing.length} 只基金的 1Y 历史净值与官方分红...`,
+      tc: `正在即時直連 AXA 官網補齊 ${missing.length} 隻基金的 1Y 歷史淨值與官方分紅...`,
+      en: `Live-fetching 1Y NAV & official dividends for ${missing.length} fund(s) from AXA HK...`
+    })}</div>`;
+  }
+
+  await Promise.all(missing.map(async (f) => {
+    const key = `${state.currentPlan}:${f.fund_id}`;
+    try {
+      let hist;
+      if (state.liveServer && !state.publicMode) {
+        const r = await fetch(`/api/fund-history?plan=${encodeURIComponent(state.currentPlan)}&fund=${encodeURIComponent(f.fund_id)}&years=1`);
+        hist = await r.json();
+      } else {
+        const r = await fetch(`${CLOUD_MARKET_API}/api/fund-history?plan=${encodeURIComponent(state.currentPlan)}&fund=${encodeURIComponent(f.fund_id)}&years=1`);
+        const j = await r.json();
+        if (j.ok && j.series && j.series.length >= 2) {
+          hist = computeLiveFundHistoryPayload(f, j.series, 1, state.dividendsByFund[f.fund_id] || []);
+        }
+      }
+      if (hist && hist.ok && hist.series && hist.series.length >= 2) {
+        state.histories[key] = hist;
+        f.metrics = hist.metrics;
+        if (hist.metrics?.factors) f.factors = hist.metrics.factors;
+      }
+    } catch (_) {}
+  }));
+}
+
+function computePortfolioSimulation(chosen, normWeights, amount) {
+  const valid = chosen.map(f => {
+    const h = state.histories[`${state.currentPlan}:${f.fund_id}`];
+    const s = (h && h.series && h.series.length >= 5) ? h.series : null;
+    return { f, w: normWeights[f.fund_id] || 0, s };
+  }).filter(x => x.s && x.w > 0);
+
+  if (!valid.length) return null;
+
+  // Re-normalize weights across valid historical series
+  const wSum = valid.reduce((a, x) => a + x.w, 0) || 1;
+  valid.forEach(x => { x.nw = x.w / wSum; });
+
+  const maps = valid.map(x => {
+    const m = new Map();
+    x.s.forEach(pt => m.set(pt.date, Number(pt.tr ?? pt.price)));
+    return m;
+  });
+
+  const startDate = valid.map(x => x.s[0].date).sort().pop();
+  const endDate = valid.map(x => x.s[x.s.length - 1].date).sort()[0];
+  const dateSet = new Set();
+  valid.forEach(x => x.s.forEach(pt => {
+    if (pt.date >= startDate && pt.date <= endDate) dateSet.add(pt.date);
+  }));
+  const dates = [...dateSet].sort();
+  if (dates.length < 5) return null;
+
+  // Forward-fill per fund across common date range
+  const filled = valid.map((x, idx) => {
+    const mp = maps[idx];
+    let lastV = null;
+    for (const pt of x.s) {
+      if (pt.date <= startDate) lastV = Number(pt.tr ?? pt.price);
+      else break;
+    }
+    if (lastV === null) lastV = Number(x.s[0].tr ?? x.s[0].price);
+    const arr = [];
+    for (const d of dates) {
+      if (mp.has(d)) lastV = mp.get(d);
+      arr.push(lastV);
+    }
+    return arr;
+  });
+
+  const baseVals = filled.map(arr => arr[0] || 1);
+  const series = dates.map((d, di) => {
+    let idxVal = 0;
+    for (let fi = 0; fi < valid.length; fi++) {
+      idxVal += valid[fi].nw * (filled[fi][di] / baseVals[fi]);
+    }
+    const val = amount * idxVal;
+    return { date: d, val, pct: (idxVal - 1) * 100 };
+  });
+
+  const endVal = series[series.length - 1].val;
+  const gainAmt = endVal - amount;
+  const totalRetPct = (endVal / amount - 1) * 100;
+
+  // Max drawdown & worst dollar loss from peak
+  let peak = series[0].val;
+  let maxDdPct = 0;
+  let maxDdAmt = 0;
+  for (const pt of series) {
+    if (pt.val > peak) peak = pt.val;
+    const ddPct = (pt.val - peak) / peak * 100;
+    if (ddPct < maxDdPct) {
+      maxDdPct = ddPct;
+      maxDdAmt = pt.val - peak;
+    }
+  }
+
+  // Annualized volatility & Sharpe
+  const rets = [];
+  for (let i = 1; i < series.length; i++) {
+    if (series[i - 1].val > 0) rets.push((series[i].val - series[i - 1].val) / series[i - 1].val);
+  }
+  const meanR = rets.length ? rets.reduce((a, b) => a + b, 0) / rets.length : 0;
+  const varR = rets.length > 1 ? rets.reduce((a, r) => a + (r - meanR) ** 2, 0) / (rets.length - 1) : 0;
+  const annVol = Math.sqrt(varR * 252) * 100;
+  const spanDays = Math.max(1, (Date.parse(dates[dates.length - 1] + "T00:00:00Z") - Date.parse(dates[0] + "T00:00:00Z")) / 86400000);
+  const annRet = spanDays >= 90 && endVal > 0 ? (Math.pow(endVal / amount, 365.25 / spanDays) - 1) * 100 : totalRetPct;
+  const sharpe = annVol > 0.25 ? ((annRet / 100 - 0.0425) / (annVol / 100)) : 0;
+
+  // Weighted official 12M dividend cashflow estimate across ALL chosen funds
+  const blendedDivYield = chosen.reduce((sum, f) => {
+    const y = (f.metrics?.div_yield_12m ?? f.div_yield_12m) || 0;
+    return sum + (normWeights[f.fund_id] || 0) * y;
+  }, 0);
+  const estAnnualDiv = amount * (blendedDivYield / 100);
+  const estMonthlyDiv = estAnnualDiv / 12;
+
+  return {
+    startDate: dates[0],
+    endDate: dates[dates.length - 1],
+    pointsCount: dates.length,
+    amount,
+    endVal,
+    gainAmt,
+    totalRetPct,
+    maxDdPct,
+    maxDdAmt,
+    annVol,
+    sharpe,
+    blendedDivYield,
+    estAnnualDiv,
+    estMonthlyDiv,
+    series
+  };
+}
+
+function drawPortfolioSimChart(sim, benchSeries) {
+  const box = document.getElementById("simSvgChartBox");
+  const rangeEl = document.getElementById("simChartRangeInfo");
+  const hoverEl = document.getElementById("simChartHoverVal");
+  const legEl = document.getElementById("simChartLegend");
+  if (!box || !sim || !sim.series.length) return;
+
+  const isLight = state.theme === "light";
+  const ccy = state.simCurrency;
+  const pts = sim.series;
+
+  // Align optional S&P 500 benchmark to the same starting dollar amount
+  let bVals = null;
+  if (benchSeries && benchSeries.length >= 5) {
+    const bMap = new Map(benchSeries.map(p => [p.date, p.price]));
+    let lastB = benchSeries[0].price;
+    for (const p of benchSeries) {
+      if (p.date <= pts[0].date) lastB = p.price;
+      else break;
+    }
+    const baseB = lastB || 1;
+    bVals = pts.map(p => {
+      if (bMap.has(p.date)) lastB = bMap.get(p.date);
+      return sim.amount * (lastB / baseB);
+    });
+  }
+
+  const benchEndRet = bVals ? ((bVals[bVals.length - 1] / sim.amount - 1) * 100) : null;
+  const alpha = benchEndRet !== null ? (sim.totalRetPct - benchEndRet) : null;
+
+  if (rangeEl) {
+    rangeEl.textContent = `${sim.startDate} → ${sim.endDate} (${sim.pointsCount} pts · ${ccy})`;
+  }
+  if (legEl) {
+    const portColor = isLight ? "#00008f" : "#38bdf8";
+    legEl.innerHTML = `
+      <span><span class="legend-dot" style="background:${portColor};"></span>${pick({ sc: "模拟含息组合", tc: "模擬含息組合", en: "Simulated Portfolio (TR)" })} (${fmtPct(sim.totalRetPct)})</span>
+      ${bVals ? `<span><span class="legend-dot" style="background:#f59e0b;"></span>S&P 500 (${fmtPct(benchEndRet)})</span>` : ""}
+      ${alpha !== null ? `<span class="mono" style="font-weight:700; color:${alpha >= 0 ? "var(--up)" : "var(--down)"};">Alpha ${fmtPct(alpha)}</span>` : ""}
+    `;
+  }
+
+  const W = 860, H = 228, padL = 62, padR = 16, padT = 14, padB = 28;
+  const allVals = bVals ? [...pts.map(p => p.val), ...bVals] : pts.map(p => p.val);
+  let minV = Math.min(...allVals), maxV = Math.max(...allVals);
+  const span = Math.max(1, maxV - minV);
+  minV -= span * 0.08;
+  maxV += span * 0.08;
+
+  const xOf = (i) => padL + (i / Math.max(1, pts.length - 1)) * (W - padL - padR);
+  const yOf = (v) => padT + (1 - (v - minV) / (maxV - minV)) * (H - padT - padB);
+
+  const portLine = pts.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(" ");
+  const portArea = `${xOf(0).toFixed(1)},${(H - padB).toFixed(1)} ${portLine} ${xOf(pts.length - 1).toFixed(1)},${(H - padB).toFixed(1)}`;
+  const benchLine = bVals ? bVals.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ") : "";
+
+  const gridStroke = isLight ? "rgba(15,23,42,0.08)" : "rgba(148,163,184,0.12)";
+  const axisTxt = isLight ? "#64748b" : "#94a3b8";
+  const lineCol = isLight ? "#00008f" : "#38bdf8";
+
+  const yTicks = [0, 0.5, 1].map(f => {
+    const v = minV + f * (maxV - minV);
+    const y = yOf(v);
+    const lbl = v >= 1000000 ? `${(v / 1000000).toFixed(2)}M` : `${Math.round(v / 1000)}k`;
+    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${gridStroke}" stroke-dasharray="3,4" />
+            <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="${axisTxt}" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">${lbl}</text>`;
+  }).join("");
+
+  const xTicks = [0, Math.floor(pts.length / 2), pts.length - 1].map(idx => {
+    const x = xOf(idx);
+    return `<text x="${x.toFixed(1)}" y="${H - 7}" fill="${axisTxt}" font-size="10.5" text-anchor="${idx === 0 ? "start" : idx === pts.length - 1 ? "end" : "middle"}" font-family="ui-monospace,monospace">${pts[idx].date.slice(2)}</text>`;
+  }).join("");
+
+  box.innerHTML = `
+    <svg id="simChartSvg" viewBox="0 0 ${W} ${H}" style="width:100%; height:100%; display:block; touch-action:pan-y;">
+      <defs>
+        <linearGradient id="simAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${lineCol}" stop-opacity="${isLight ? "0.20" : "0.28"}"/>
+          <stop offset="100%" stop-color="${lineCol}" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      ${yTicks}
+      ${xTicks}
+      <polygon points="${portArea}" fill="url(#simAreaGrad)" />
+      ${benchLine ? `<polyline points="${benchLine}" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,4" opacity="0.88" />` : ""}
+      <polyline points="${portLine}" fill="none" stroke="${lineCol}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+      <line id="simCrossX" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="${axisTxt}" stroke-width="1" stroke-dasharray="3,3" opacity="0" />
+      <circle id="simDotP" cx="0" cy="0" r="4.5" fill="${lineCol}" stroke="#fff" stroke-width="1.5" opacity="0" />
+      <rect id="simHitRect" x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="transparent" style="cursor:crosshair;" />
+    </svg>
+  `;
+
+  const updateHover = (idx) => {
+    const p = pts[idx];
+    const bTxt = bVals ? `  vs  S&P ${fmtPct((bVals[idx] / sim.amount - 1) * 100)}` : "";
+    if (hoverEl) hoverEl.textContent = `${p.date} · ${ccy} ${fmtNum(p.val, 0)} (${fmtPct(p.pct)})${bTxt}`;
+  };
+  updateHover(pts.length - 1);
+
+  const svg = document.getElementById("simChartSvg");
+  const hit = document.getElementById("simHitRect");
+  const crossX = document.getElementById("simCrossX");
+  const dotP = document.getElementById("simDotP");
+  const onMove = (clientX) => {
+    const rect = svg.getBoundingClientRect();
+    const relX = (clientX - rect.left) / rect.width * W;
+    const ratio = Math.max(0, Math.min(1, (relX - padL) / (W - padL - padR)));
+    const idx = Math.round(ratio * (pts.length - 1));
+    const cx = xOf(idx), cy = yOf(pts[idx].val);
+    crossX.setAttribute("x1", cx); crossX.setAttribute("x2", cx); crossX.setAttribute("opacity", "0.75");
+    dotP.setAttribute("cx", cx); dotP.setAttribute("cy", cy); dotP.setAttribute("opacity", "1");
+    updateHover(idx);
+  };
+  hit.addEventListener("mousemove", (e) => onMove(e.clientX));
+  hit.addEventListener("touchmove", (e) => { if (e.touches[0]) onMove(e.touches[0].clientX); }, { passive: true });
+  hit.addEventListener("mouseleave", () => {
+    crossX.setAttribute("opacity", "0");
+    dotP.setAttribute("opacity", "0");
+    updateHover(pts.length - 1);
+  });
+}
+
+async function renderPortfolioSimulator() {
+  const funds = getCurrentPlanFundsScored();
+  const chosen = state.compareList.map(id => funds.find(f => f.fund_id === id)).filter(Boolean);
+  if (!chosen.length) return;
+
+  populateSimAddSelect();
+  document.getElementById("btnSimUSD")?.classList.toggle("active", state.simCurrency === "USD");
+  document.getElementById("btnSimHKD")?.classList.toggle("active", state.simCurrency === "HKD");
+  const inp = document.getElementById("simAmountInput");
+  if (inp && Number(inp.value) !== state.simAmount) inp.value = String(state.simAmount);
+
+  const rawW = ensureSimWeights();
+  const normW = getNormalizedSimWeights();
+  const ccy = state.simCurrency;
+  const amt = state.simAmount;
+
+  const wBox = document.getElementById("simWeightsList");
+  if (wBox) {
+    wBox.innerHTML = chosen.map((f, idx) => {
+      const col = SIM_PALETTE[idx % SIM_PALETTE.length];
+      const pct = Math.round(normW[f.fund_id] * 1000) / 10;
+      const allocAmt = Math.round(amt * normW[f.fund_id]);
+      const yld = (f.metrics?.div_yield_12m ?? f.div_yield_12m) || 0;
+      return `
+        <div class="sim-w-row">
+          <div style="min-width:0;">
+            <div style="display:flex; align-items:center; font-size:13px; font-weight:700; color:var(--text-1);">
+              <span class="sim-w-dot" style="background:${col};"></span>
+              <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escHtml(getFundPrimaryName(f))}</span>
+            </div>
+            <div class="muted mono" style="font-size:11px; padding-left:15px;">
+              ${escHtml(f.fund_id)} · ${ccy} ${fmtNum(allocAmt, 0)}${yld > 0 ? ` · ${pick({ sc: "派息", tc: "派息", en: "Div" })} ${yld.toFixed(1)}%` : ""}
+            </div>
+          </div>
+          <input class="sim-w-slider" type="range" min="5" max="100" step="5" value="${Math.round(rawW[f.fund_id] || 20)}" oninput="onSimWeightSlider('${f.fund_id}', this.value)" />
+          <div class="sim-w-pct mono">${pct.toFixed(1)}%</div>
+          <button type="button" class="btn sm" onclick="toggleCompareFund('${f.fund_id}')" title="Remove" style="padding:3px 8px;">×</button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  await ensureSimHistories(chosen);
+  const sim = computePortfolioSimulation(chosen, normW, amt);
+  const kpiBox = document.getElementById("simKpiGrid");
+
+  if (!sim) {
+    if (kpiBox) kpiBox.innerHTML = "";
+    const box = document.getElementById("simSvgChartBox");
+    if (box) box.innerHTML = `<div style="height:230px; display:grid; place-items:center; color:var(--text-3); font-size:13px;">${pick({ sc: "所选基金暂无足够共同交易日数据，请更换或添加其他在售基金。", tc: "所選基金暫無足夠共同交易日數據，請更換或新增其他在售基金。", en: "Insufficient overlapping NAV history for the selected funds." })}</div>`;
+    return;
+  }
+
+  if (kpiBox) {
+    const retCls = sim.gainAmt >= 0 ? "text-up" : "text-down";
+    const gainSign = sim.gainAmt >= 0 ? "+" : "-";
+    kpiBox.innerHTML = `
+      <div class="kpi-box">
+        <div class="kpi-label">${pick({ sc: "模拟 1Y 期末资产（含息）", tc: "模擬 1Y 期末資產（含息）", en: "Simulated 1Y End Value" })}</div>
+        <div class="kpi-value mono ${retCls}">${ccy} ${fmtNum(sim.endVal, 0)}</div>
+        <div class="sim-kpi-sub mono ${retCls}">${gainSign}${ccy} ${fmtNum(Math.abs(sim.gainAmt), 0)} (${fmtPct(sim.totalRetPct)})</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">${pick({ sc: "预估月均派息现金流", tc: "預估月均派息現金流", en: "Est. Monthly Dividends" })}</div>
+        <div class="kpi-value mono" style="color:var(--gold-text);">${ccy} ${fmtNum(sim.estMonthlyDiv, 0)}<span style="font-size:12px; font-weight:600;">/mo</span></div>
+        <div class="sim-kpi-sub mono">${pick({ sc: "年派息约", tc: "年派息約", en: "Annual" })} ${ccy} ${fmtNum(sim.estAnnualDiv, 0)} (${sim.blendedDivYield.toFixed(2)}%)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">${pick({ sc: "历史最大回撤 / 最差浮亏", tc: "歷史最大回撤 / 最差浮虧", en: "Max Drawdown / Worst Dip" })}</div>
+        <div class="kpi-value mono text-down">${sim.maxDdPct.toFixed(2)}%</div>
+        <div class="sim-kpi-sub mono text-down">${pick({ sc: "约", tc: "約", en: "~" })}-${ccy} ${fmtNum(Math.abs(sim.maxDdAmt), 0)}</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">${pick({ sc: "组合年化波动 / 夏普", tc: "組合年化波動 / 夏普", en: "Portfolio Vol / Sharpe" })}</div>
+        <div class="kpi-value mono">${sim.annVol.toFixed(2)}%</div>
+        <div class="sim-kpi-sub mono">Sharpe ${sim.sharpe.toFixed(2)}</div>
+      </div>
+    `;
+  }
+
+  const spBench = await fetchBenchmarkSeries("^GSPC", 1);
+  drawPortfolioSimChart(sim, spBench?.series || null);
+}
+
+function buildPortfolioShareUrl() {
+  const normW = getNormalizedSimWeights();
+  const parts = state.compareList.map(id => `${id}:${Math.round((normW[id] || 0) * 100)}`);
+  const url = new URL(window.location.href);
+  url.searchParams.set("plan", state.currentPlan);
+  url.searchParams.set("port", parts.join(","));
+  url.searchParams.set("ccy", state.simCurrency);
+  url.searchParams.set("amt", String(state.simAmount));
+  url.searchParams.set("lang", state.lang);
+  return url.toString();
+}
+
+function copySharePortfolioLink() {
+  const link = buildPortfolioShareUrl();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(() => {
+      showToast(pick({
+        sc: "专属组合方案链接已复制！发给客户点开即可直接看到这套配置",
+        tc: "專屬組合方案連結已複製！發給客戶點開即可直接看到這套配置",
+        en: "Shareable portfolio link copied — recipients open straight into this mix"
+      }));
+    }).catch(() => prompt("Copy Link:", link));
+  } else {
+    prompt("Copy Link:", link);
+  }
+}
+
+function hydrateSharedPortfolioFromUrl() {
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    const portStr = sp.get("port");
+    if (!portStr) return;
+    const reqPlan = sp.get("plan");
+    if (reqPlan && state.plansFunds[reqPlan]) {
+      state.currentPlan = reqPlan;
+      populatePlanSelect();
+      renderFundsView();
+    }
+    const reqCcy = sp.get("ccy");
+    if (reqCcy === "USD" || reqCcy === "HKD") state.simCurrency = reqCcy;
+    const reqAmt = Number(sp.get("amt"));
+    if (Number.isFinite(reqAmt) && reqAmt >= 1000) state.simAmount = Math.round(reqAmt);
+
+    const funds = state.plansFunds[state.currentPlan] || [];
+    const validIds = new Set(funds.map(f => f.fund_id));
+    const parsedIds = [];
+    const parsedW = {};
+    portStr.split(",").slice(0, 5).forEach(tok => {
+      const [id, wStr] = tok.split(":");
+      if (id && validIds.has(id) && !parsedIds.includes(id)) {
+        parsedIds.push(id);
+        const w = Number(wStr);
+        parsedW[id] = (Number.isFinite(w) && w > 0) ? w : 20;
+      }
+    });
+    if (parsedIds.length) {
+      state.compareList = parsedIds;
+      state.simWeights = parsedW;
+      switchTab("funds");
+      renderFundsView();
+      openCompareModal("sim");
+    }
+  } catch (_) {}
+}
+
+function openCompareModal(initialTab = null) {
   const funds = getCurrentPlanFundsScored();
   const chosen = state.compareList.map(id => funds.find(f => f.fund_id === id)).filter(Boolean);
   if (!chosen.length) return;
@@ -2821,15 +3540,14 @@ function openCompareModal() {
         ${row(pick({ sc: "白话投向", tc: "白話投向", en: "Invests In" }), ({ prof }) => escHtml(prof.investsIn))}
         ${row(pick({ sc: "收益来源", tc: "回報來源", en: "Return Engine" }), ({ f, prof }) => `${getReturnStyleBadge(f)}<div style="margin-top:4px; font-size:12px; color:var(--text-2);">${escHtml(prof.returnEngine)}</div>`)}
         ${row(pick({ sc: "1Y 含息总回报", tc: "1Y 含息總回報", en: "1Y Total Return" }), ({ m }) => m.verified_history ? `<strong class="mono ${m.ret_1y >= 0 ? "text-up" : "text-down"}" style="font-size:15px;">${fmtPct(m.ret_1y)}</strong><div class="muted mono" style="font-size:11px;">${pick({ sc: "纯净值", tc: "純淨值", en: "Price" })} ${fmtPct(m.ret_1y_price ?? m.ret_1y)}</div>` : `<span class="muted">${t("clickCompute")}</span>`)}
-        ${row(pick({ sc: "12M 官方派息率", tc: "12M 官方派息率", en: "12M Official Yield" }), ({ f, m }) => { const y = (m.div_yield_12m ?? f.div_yield_12m) || 0; return y > 0 ? `<strong class="mono" style="color:var(--gold-text); font-size:14px;">💰 ${y.toFixed(2)}%</strong>` : `<span class="muted">0% (${t("styleTagGrowth")})</span>`; })}
+        ${row(pick({ sc: "12M 官方派息率", tc: "12M 官方派息率", en: "12M Official Yield" }), ({ f, m }) => { const y = (m.div_yield_12m ?? f.div_yield_12m) || 0; return y > 0 ? `<strong class="mono" style="color:var(--gold-text); font-size:14px;">${y.toFixed(2)}%</strong>` : `<span class="muted">0% (${t("styleTagGrowth")})</span>`; })}
         ${row(pick({ sc: "年化波动 / 最大回撤", tc: "年化波動 / 最大回撤", en: "Vol / Max DD" }), ({ m }) => m.verified_history ? `<span class="mono">${m.ann_vol}%</span> / <span class="mono text-down">${m.max_dd}%</span>` : `<span class="muted">--</span>`)}
         ${row(pick({ sc: "CIO 五维得分", tc: "CIO 五維得分", en: "CIO 5D Score" }), ({ f }) => `<strong class="mono" style="font-size:15px; color:var(--green-text);">${f.total_score}</strong> / 100`)}
-        ${row(pick({ sc: "快捷操作", tc: "快捷操作", en: "Actions" }), ({ f }) => `<button class="btn sm primary" onclick="closeCompareModal(); openFundModal('${f.fund_id}')">📈 ${t("btnDeepShort")}</button>`)}
+        ${row(pick({ sc: "快捷操作", tc: "快捷操作", en: "Actions" }), ({ f }) => `<button class="btn sm primary" onclick="closeCompareModal(); openFundModal('${f.fund_id}')">${t("btnDeepShort")}</button>`)}
       </tbody>
     </table>
   `;
 
-  // Equal-weight blended preview when 2+ verified funds are compared
   const blendEl = document.getElementById("compareBlendBox");
   const verCols = cols.filter(c => c.m && c.m.verified_history && c.m.ret_1y !== null);
   const uniqBuckets = new Set(cols.map(c => c.prof.bucketId)).size;
@@ -2839,13 +3557,13 @@ function openCompareModal() {
     const avgYld = cols.reduce((a, c) => a + ((c.m.div_yield_12m ?? c.f.div_yield_12m) || 0), 0) / cols.length;
     const avgVol = verCols.length ? (verCols.reduce((a, c) => a + (c.m.ann_vol || 0), 0) / verCols.length) : null;
     const divVerdict = uniqBuckets >= 2
-      ? pick({ sc: `✅ 跨了 ${uniqBuckets} 个不同资产篮子，具备良好的分散互补效果。`, tc: `✅ 跨了 ${uniqBuckets} 個不同資產籃子，具備良好的分散互補效果。`, en: `✅ Spans ${uniqBuckets} distinct asset baskets — strong cross-asset diversification.` })
-      : pick({ sc: "⚠️ 所选基金均属于同一资产篮子，建议搭配 1 只低波债基或货币仓平衡波动。", tc: "⚠️ 所選基金均屬於同一資產籃子，建議搭配 1 隻低波債基或貨幣倉平衡波動。", en: "⚠️ All selected funds sit in the same basket — consider pairing with a bond or cash sleeve." });
+      ? pick({ sc: `跨了 ${uniqBuckets} 个不同资产篮子，具备良好的分散互补效果。`, tc: `跨了 ${uniqBuckets} 個不同資產籃子，具備良好的分散互補效果。`, en: `Spans ${uniqBuckets} distinct asset baskets — strong cross-asset diversification.` })
+      : pick({ sc: "所选基金均属于同一资产篮子，建议搭配 1 只低波债基或货币仓平衡波动。", tc: "所選基金均屬於同一資產籃子，建議搭配 1 隻低波債基或貨幣倉平衡波動。", en: "All selected funds sit in the same basket — consider pairing with a bond or cash sleeve." });
     blendEl.innerHTML = `
-      <strong>🧩 ${pick({ sc: `等权搭配速算参考（每只约 ${Math.round(100 / cols.length)}%）`, tc: `等權搭配速算參考（每隻約 ${Math.round(100 / cols.length)}%）`, en: `Equal-Weight Mix Preview (~${Math.round(100 / cols.length)}% each)` })}</strong>：
-      ${avgTot !== null ? `${pick({ sc: "组合近 1Y 含息参考回报", tc: "組合近 1Y 含息參考回報", en: "Blended 1Y Total Return" })} <strong class="mono ${avgTot >= 0 ? "text-up" : "text-down"}">${fmtPct(avgTot)}</strong> · ` : ""}
-      ${pick({ sc: "平均年化派息率", tc: "平均年化派息率", en: "Avg Dividend Yield" })} <strong class="mono" style="color:var(--gold-text);">${avgYld.toFixed(2)}%</strong>
-      ${avgVol !== null ? ` · ${pick({ sc: "简单平均波动率", tc: "簡單平均波動率", en: "Simple Avg Vol" })} <strong class="mono">${avgVol.toFixed(1)}%</strong>` : ""}
+      <strong>${pick({ sc: `等权速算参考（每只约 ${Math.round(100 / cols.length)}%）`, tc: `等權速算參考（每隻約 ${Math.round(100 / cols.length)}%）`, en: `Equal-Weight Mix (~${Math.round(100 / cols.length)}% each)` })}</strong>：
+      ${avgTot !== null ? `${pick({ sc: "1Y 含息参考回报", tc: "1Y 含息參考回報", en: "1Y Total Return" })} <strong class="mono ${avgTot >= 0 ? "text-up" : "text-down"}">${fmtPct(avgTot)}</strong> · ` : ""}
+      ${pick({ sc: "平均派息率", tc: "平均派息率", en: "Avg Yield" })} <strong class="mono" style="color:var(--gold-text);">${avgYld.toFixed(2)}%</strong>
+      ${avgVol !== null ? ` · ${pick({ sc: "简单平均波动", tc: "簡單平均波動", en: "Avg Vol" })} <strong class="mono">${avgVol.toFixed(1)}%</strong>` : ""}
       <div style="margin-top:4px;">${divVerdict}</div>
     `;
   } else if (blendEl) {
@@ -2853,10 +3571,60 @@ function openCompareModal() {
   }
 
   document.getElementById("compareModal").classList.add("open");
+  setCompareModalTab(initialTab || state.compareModalTab || "sim");
 }
 
 function closeCompareModal() {
   document.getElementById("compareModal")?.classList.remove("open");
+}
+
+/* ---------------- WECHAT CONSULTATION MODAL ---------------- */
+function openWechatForCurrentPortfolio() {
+  const funds = state.plansFunds[state.currentPlan] || [];
+  const chosen = state.compareList.map(id => funds.find(f => f.fund_id === id)).filter(Boolean);
+  const normW = getNormalizedSimWeights();
+  const planObj = state.plans.find(p => p.plan_id === state.currentPlan);
+  const planLabel = planObj ? `${getPlanName(planObj)} (${state.currentPlan})` : state.currentPlan;
+  const lines = [
+    pick({ sc: `计划：${planLabel}`, tc: `計劃：${planLabel}`, en: `Plan: ${planLabel}` }),
+    pick({ sc: `模拟资金：${state.simCurrency} ${fmtNum(state.simAmount, 0)}`, tc: `模擬資金：${state.simCurrency} ${fmtNum(state.simAmount, 0)}`, en: `Amount: ${state.simCurrency} ${fmtNum(state.simAmount, 0)}` }),
+    ...chosen.map(f => `• ${f.fund_id} ${getFundPrimaryName(f)} (${Math.round((normW[f.fund_id] || 0) * 100)}%)`)
+  ];
+  openWechatModal(lines.join("\n"));
+}
+
+function openWechatModal(inquirySummary = "") {
+  state.wechatInquiryText = inquirySummary || "";
+  const wrap = document.getElementById("wechatInquiryWrap");
+  const txt = document.getElementById("wechatInquiryText");
+  if (wrap && txt) {
+    if (state.wechatInquiryText) {
+      wrap.style.display = "block";
+      txt.textContent = state.wechatInquiryText;
+    } else {
+      wrap.style.display = "none";
+      txt.textContent = "";
+    }
+  }
+  document.getElementById("wechatModal")?.classList.add("open");
+}
+
+function closeWechatModal() {
+  document.getElementById("wechatModal")?.classList.remove("open");
+}
+
+function copyWechatInquiry() {
+  if (!state.wechatInquiryText) return;
+  const fullMsg = pick({
+    sc: `你好，我在 AXA 投连投研台测算了以下组合，想了解一下配置细节：\n${state.wechatInquiryText}`,
+    tc: `你好，我在 AXA 投連投研台測算了以下組合，想了解一下配置細節：\n${state.wechatInquiryText}`,
+    en: `Hi, I modeled this AXA ILAS mix on the Research Hub and would like to discuss allocation details:\n${state.wechatInquiryText}`
+  });
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(fullMsg).then(() => {
+      showToast(pick({ sc: "组合摘要已复制，扫码添加微信后可直接粘贴发送", tc: "組合摘要已複製，掃碼新增微信後可直接貼上傳送", en: "Portfolio summary copied — paste in WeChat after scanning" }));
+    });
+  }
 }
 
 function renderModalSkeleton(fund) {
