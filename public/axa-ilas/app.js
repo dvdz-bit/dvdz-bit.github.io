@@ -60,8 +60,18 @@ const I18N = {
     verifySub: "直连 AXA 香港公开净值接口（getLatestFundPrice / getHistoricalFundPrice）与官方派息总览实时核验",
     bridgeTitle: "今日精选直达 · AXA 核心基金预览",
     bridgeSub: "看完全球宏观大盘后，一键切入当前 AXA 计划得分最高的 3 只代表基金，或直接组合模拟测算",
+    btnBridgeSynergy: "保单协同测算",
     btnBridgeSim: "一键模拟 Top 3 组合",
     btnBridgeExplore: "进入全部 AXA 基金 →",
+    subTabPicks: "01 · 智能选基 & Top 6",
+    subTabSynergy: "02 · 进阶规划 & 分红透视",
+    subTabExplorer: "03 · 全量基金库",
+    nextFromPicksHint: "想看如何用「前期增值 + 后期分红」承接医疗续保、危疾供款或退休现金流？",
+    nextFromSynergyHint: "看懂增值与分红数据后，可直接挑选具体 AXA 基金加入组合模拟：",
+    nextFromExplorerHint: "勾选 2–5 只心仪基金后，可随时点底部「组合模拟 & PK」或测算保单协同规划：",
+    btnGoSynergy: "进入 02 · 进阶规划 & 分红透视 →",
+    btnGoExplorer: "逛 03 · 全量基金库 →",
+    btnBackPicks: "← 回到 01 · 智能选基 & Top 6",
     subnavGoal: "目标与 Top 6",
     subnavDiv: "分红 vs 波动",
     subnavSynergy: "保单协同规划",
@@ -349,8 +359,18 @@ const I18N = {
     verifySub: "直連 AXA 香港公開淨值接口（getLatestFundPrice / getHistoricalFundPrice）與官方派息總覽即時核驗",
     bridgeTitle: "今日精選直達 · AXA 核心基金預覽",
     bridgeSub: "看完環球宏觀大市後，一鍵切入當前 AXA 計劃得分最高的 3 隻代表基金，或直接組合模擬測算",
+    btnBridgeSynergy: "保單協同測算",
     btnBridgeSim: "一鍵模擬 Top 3 組合",
     btnBridgeExplore: "進入全部 AXA 基金 →",
+    subTabPicks: "01 · 智能選基 & Top 6",
+    subTabSynergy: "02 · 進階規劃 & 分紅透視",
+    subTabExplorer: "03 · 全量基金庫",
+    nextFromPicksHint: "想睇點樣用「前期增值 + 後期分紅」承接醫療續保、危疾供款或退休現金流？",
+    nextFromSynergyHint: "睇明增值與分紅數據後，可直接揀選具體 AXA 基金加入組合模擬：",
+    nextFromExplorerHint: "勾選 2–5 隻心儀基金後，可隨時按底部「組合模擬 & PK」或測算保單協同規劃：",
+    btnGoSynergy: "進入 02 · 進階規劃 & 分紅透視 →",
+    btnGoExplorer: "逛 03 · 全量基金庫 →",
+    btnBackPicks: "← 返回 01 · 智能選基 & Top 6",
     subnavGoal: "目標與 Top 6",
     subnavDiv: "分紅 vs 波動",
     subnavSynergy: "保單協同規劃",
@@ -638,8 +658,18 @@ const I18N = {
     verifySub: "Direct verification against AXA HK public NAV endpoints (getLatestFundPrice / getHistoricalFundPrice) & official dividend schedules",
     bridgeTitle: "Market to Allocation · Top 3 AXA Picks Preview",
     bridgeSub: "Jump directly from global macro trends into the top-scoring funds for your active AXA plan, or simulate them together",
+    btnBridgeSynergy: "Policy Cashflow",
     btnBridgeSim: "Simulate Top 3 Mix",
     btnBridgeExplore: "Explore All AXA Funds →",
+    subTabPicks: "01 · Guided Picks & Top 6",
+    subTabSynergy: "02 · Cashflow & Dividends",
+    subTabExplorer: "03 · Full Fund Library",
+    nextFromPicksHint: "Want to see how Early Growth + Later Dividends fund medical renewals, CI premiums, or retirement?",
+    nextFromSynergyHint: "Ready to pick concrete AXA funds for your growth and dividend sleeves?",
+    nextFromExplorerHint: "Select 2–5 funds to launch the Portfolio Simulator or explore the Policy Cashflow Planner:",
+    btnGoSynergy: "Open 02 · Cashflow & Dividends →",
+    btnGoExplorer: "Browse 03 · Full Fund Library →",
+    btnBackPicks: "← Back to 01 · Guided Picks & Top 6",
     subnavGoal: "Goals & Top 6",
     subnavDiv: "Dividend vs Vol",
     subnavSynergy: "Policy Cashflow",
@@ -934,6 +964,7 @@ const state = {
   simCurrency: "USD",
   simAmount: 100000,
   compareModalTab: "sim",
+  fundsSubView: "picks",
   wechatInquiryText: "",
   synergy: {
     scene: "medical",
@@ -2778,7 +2809,32 @@ function renderFundsView() {
   renderMarketAxaBridge();
 }
 
+function setFundsSubView(viewId) {
+  const next = ["picks", "synergy", "explorer"].includes(viewId) ? viewId : "picks";
+  state.fundsSubView = next;
+  ["picks", "synergy", "explorer"].forEach(v => {
+    document.getElementById(`fundsView-${v}`)?.classList.toggle("active", v === next);
+    const btnId = v === "picks" ? "subTabPicks" : v === "synergy" ? "subTabSynergy" : "subTabExplorer";
+    document.getElementById(btnId)?.classList.toggle("active", v === next);
+  });
+  if (next === "synergy") {
+    renderPolicySynergy();
+    renderDividendVisuals();
+  } else if (next === "explorer") {
+    renderShelfMap();
+    renderFundTable();
+  }
+  const subnav = document.getElementById("fundsSubnav");
+  if (subnav) {
+    const top = Math.max(0, subnav.getBoundingClientRect().top + window.scrollY - 76);
+    window.scrollTo({ top, behavior: "smooth" });
+  }
+}
+
 function scrollToFundsSection(sectionId) {
+  if (sectionId === "secGoalTop6") { setFundsSubView("picks"); return; }
+  if (sectionId === "secPolicySynergy" || sectionId === "divVisualCard") { setFundsSubView("synergy"); return; }
+  if (sectionId === "secFundExplorer") { setFundsSubView("explorer"); return; }
   const el = document.getElementById(sectionId);
   if (!el) return;
   const offset = window.innerWidth <= 768 ? 112 : 124;
@@ -2848,6 +2904,8 @@ function renderFundTable() {
   });
 
   const activeCnt = all.filter(x => x.is_active).length;
+  const cntBadge = document.getElementById("subTabExplorerCnt");
+  if (cntBadge) cntBadge.textContent = `(${activeCnt})`;
   const verifiedCnt = all.filter(f => f.metrics && f.metrics.verified_history).length;
   const divMatchedCnt = all.filter(f => (f.div_yield_12m || 0) > 0).length;
   const bucketTag = activeBucketObj ? ` · ${activeBucketObj.icon} ${activeBucketObj[state.lang] || activeBucketObj.sc}` : "";
@@ -5266,7 +5324,7 @@ function renderPolicySynergy() {
 
 function jumpToAxaGoal(goal) {
   selectClientGoal(goal);
-  scrollToFundsSection("secGoalTop6");
+  setFundsSubView("picks");
   showToast(pick({
     sc: goal === "income" ? "已为您筛选最适合「以息承接保费」的 AXA 稳健高息 Top 6" : "已为您切换至「攻守平衡」AXA 前期增值核心 Top 6",
     tc: goal === "income" ? "已為您篩選最適合「以息承接保費」的 AXA 穩健高息 Top 6" : "已為您切換至「攻守平衡」AXA 前期增值核心 Top 6",

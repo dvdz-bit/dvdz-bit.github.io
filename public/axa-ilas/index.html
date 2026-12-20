@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="AXA ILAS" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="./manifest.webmanifest?v=202612201935" />
-  <link rel="icon" type="image/png" href="./favicon.png?v=202612201935" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612201935" />
+  <link rel="manifest" href="./manifest.webmanifest?v=202612201950" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=202612201950" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=202612201950" />
   <script>
     (function () {
       try {
@@ -2127,7 +2127,33 @@
       transition: all 0.14s ease;
     }
     .subnav-pill:hover { color: var(--text-1); background: rgba(255, 255, 255, 0.06); }
+    .subnav-pill.active {
+      background: linear-gradient(135deg, #00008f, #1d4ed8);
+      border-color: rgba(96, 165, 250, 0.45);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 143, 0.24);
+    }
     html[data-theme="light"] .subnav-pill:hover { color: #00008f; background: #f1f5f9; }
+    html[data-theme="light"] .subnav-pill.active { color: #ffffff; background: linear-gradient(135deg, #00008f, #1d4ed8); }
+    .funds-subview { display: none; animation: fadeIn 0.18s ease; }
+    .funds-subview.active { display: block; }
+    .subview-next-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    html[data-theme="light"] .subview-next-bar {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.09);
+    }
     @media (max-width: 768px) {
       .funds-subnav {
         top: 52px;
@@ -2568,7 +2594,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <a class="brand-logo" href="./" title="AXA HK ILAS Research Hub">
-          <img src="./logo.png?v=202612201935" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
+          <img src="./logo.png?v=202612201950" alt="AXA HK ILAS Research Hub Logo" width="48" height="48" />
         </a>
         <div>
           <div class="brand-title">
@@ -2697,8 +2723,9 @@
             <div class="card-sub" data-i18n="bridgeSub">看完全球宏观大盘后，一键切入当前 AXA 计划得分最高的 3 只代表基金，或直接组合模拟测算</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn sm" onclick="switchTab('funds'); setFundsSubView('synergy')" data-i18n="btnBridgeSynergy">保单协同测算</button>
             <button type="button" class="btn sm" onclick="compareTop3()" data-i18n="btnBridgeSim">一键模拟 Top 3 组合</button>
-            <button type="button" class="btn sm primary" onclick="switchTab('funds')" data-i18n="btnBridgeExplore">进入全部 AXA 基金 →</button>
+            <button type="button" class="btn sm primary" onclick="switchTab('funds'); setFundsSubView('picks')" data-i18n="btnBridgeExplore">进入全部 AXA 基金 →</button>
           </div>
         </div>
         <div class="bridge-grid" id="marketBridgeGrid"></div>
@@ -2729,17 +2756,18 @@
 
     <!-- TAB 2: AXA Funds + Guided Client Navigator + 5D CIO Scoring -->
     <section id="tab-funds" class="tab-pane">
-      <!-- Sticky Lightweight Section Jump Bar -->
+      <!-- Sticky 3-View Lightweight Workbench Bar -->
       <div class="funds-subnav" id="fundsSubnav">
-        <div class="funds-subnav-links">
-          <button type="button" class="subnav-pill" onclick="scrollToFundsSection('secGoalTop6')" data-i18n="subnavGoal">目标与 Top 6</button>
-          <button type="button" class="subnav-pill" onclick="scrollToFundsSection('divVisualCard')" data-i18n="subnavDiv">分红 vs 波动</button>
-          <button type="button" class="subnav-pill" onclick="scrollToFundsSection('secPolicySynergy')" data-i18n="subnavSynergy">保单协同规划</button>
-          <button type="button" class="subnav-pill" onclick="scrollToFundsSection('secFundExplorer')" data-i18n="subnavExplorer">全量基金库</button>
+        <div class="funds-subnav-links" role="tablist" aria-label="AXA Funds Views">
+          <button type="button" class="subnav-pill active" id="subTabPicks" onclick="setFundsSubView('picks')" data-i18n="subTabPicks">01 · 智能选基 & Top 6</button>
+          <button type="button" class="subnav-pill" id="subTabSynergy" onclick="setFundsSubView('synergy')" data-i18n="subTabSynergy">02 · 进阶规划 & 分红透视</button>
+          <button type="button" class="subnav-pill" id="subTabExplorer" onclick="setFundsSubView('explorer')"><span data-i18n="subTabExplorer">03 · 全量基金库</span> <span class="mono" id="subTabExplorerCnt" style="opacity:0.85;"></span></button>
         </div>
         <button type="button" class="btn sm primary" onclick="openPortfolioQuick()" data-i18n="btnOpenSimQuick">组合配置模拟器</button>
       </div>
 
+      <!-- SUB-VIEW 1: Guided Goals + Top 6 Flagship Picks -->
+      <div class="funds-subview active" id="fundsView-picks">
       <!-- 30-Second Plain-English De-Mystifier Banner -->
       <div class="guide-banner" id="secGoalTop6">
         <div id="guideBannerText">
@@ -2866,48 +2894,17 @@
         <div class="picks-grid" id="top6Grid"></div>
       </div>
 
-      <!-- Dividend vs Volatility Return Decomposition Visualization -->
-      <div class="card" id="divVisualCard">
-        <div class="card-header">
-          <div>
-            <div class="card-title">💰 <span data-i18n="divVizTitle">分红派息 vs. 纯波动收益可视化（含息总回报归因对比）</span></div>
-            <div class="card-sub" data-i18n="divVizSub">直观区分「吃分红现金流」与「纯波动资本增值」基金：为什么高派息基金净值微跌，加上官方分红后总回报仍保持稳健</div>
-          </div>
-          <div class="seg" role="group" aria-label="Return Style Filter">
-            <button id="btnStyleAll" class="active" onclick="setDivVizFilter('all')" data-i18n="styleAll">全部旗舰</button>
-            <button id="btnStyleIncome" onclick="setDivVizFilter('income')" data-i18n="styleIncome">💰 吃分红高息</button>
-            <button id="btnStyleGrowth" onclick="setDivVizFilter('growth')" data-i18n="styleGrowth">📈 纯波动成长</button>
-          </div>
-        </div>
-
-        <div class="div-viz-grid">
-          <div class="viz-subbox">
-            <div class="viz-subhead">
-              <span data-i18n="decompTitle">收益拆解：纯净值涨跌 + 12M 官方分红 = 含息总回报</span>
-              <div class="legend-row" style="font-size:11px;">
-                <span><span class="legend-dot" style="background:#38bdf8;"></span><span data-i18n="legPrice">纯净值</span></span>
-                <span><span class="legend-dot" style="background:#f59e0b;"></span><span data-i18n="legDiv">分红收益</span></span>
-                <span><span class="legend-dot" style="background:#22c55e; width:8px; height:8px; border-radius:50%;"></span><span data-i18n="legTotal">含息总回报</span></span>
-              </div>
-            </div>
-            <div class="decomp-list" id="decompChartBox"></div>
-          </div>
-
-          <div class="viz-subbox">
-            <div class="viz-subhead">
-              <span data-i18n="scatterTitle">波动率 vs. 含息总回报分布（金环 = 高分红）</span>
-              <span class="mono" id="scatterHoverInfo" style="font-size:11.5px; color:#93c5fd; font-weight:600;">--</span>
-            </div>
-            <div id="scatterSvgBox" style="width:100%; height:290px;"></div>
-          </div>
-        </div>
-
-        <div class="div-disclaimer-note">
-          <span id="divSourceCitation">--</span>
-          <a id="divOfficialPdfLink" href="https://www.axa.com.hk/en/downloads/investment/polaris-investment-insurance-plan" target="_blank" rel="noopener noreferrer" data-i18n="btnOfficialDivPdf">📄 AXA 官方派息总览 PDF ↗</a>
+      <div class="subview-next-bar">
+        <span data-i18n="nextFromPicksHint">想看如何用「前期增值 + 后期分红」承接医疗续保、危疾供款或退休现金流？</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn sm primary" onclick="setFundsSubView('synergy')" data-i18n="btnGoSynergy">进入 02 · 进阶规划 & 分红透视 →</button>
+          <button type="button" class="btn sm" onclick="setFundsSubView('explorer')" data-i18n="btnGoExplorer">逛 03 · 全量基金库 →</button>
         </div>
       </div>
+      </div>
 
+      <!-- SUB-VIEW 2: Two-Engine Policy Synergy Planner (Hero!) + Dividend vs Vol Proof -->
+      <div class="funds-subview" id="fundsView-synergy">
       <!-- NEW: Two-Engine Policy Synergy & Cashflow Planner (AXA ILAS = Protagonist) -->
       <div class="card syn-card" id="secPolicySynergy">
         <div class="card-header" style="margin-bottom:8px;">
@@ -3078,6 +3075,59 @@
         </div>
       </div>
 
+      <!-- Dividend vs Volatility Return Decomposition Visualization (Proof Right Below Planner!) -->
+      <div class="card" id="divVisualCard">
+        <div class="card-header">
+          <div>
+            <div class="card-title">💰 <span data-i18n="divVizTitle">分红派息 vs. 纯波动收益可视化（含息总回报归因对比）</span></div>
+            <div class="card-sub" data-i18n="divVizSub">直观区分「吃分红现金流」与「纯波动资本增值」基金：为什么高派息基金净值微跌，加上官方分红后总回报仍保持稳健</div>
+          </div>
+          <div class="seg" role="group" aria-label="Return Style Filter">
+            <button id="btnStyleAll" class="active" onclick="setDivVizFilter('all')" data-i18n="styleAll">全部旗舰</button>
+            <button id="btnStyleIncome" onclick="setDivVizFilter('income')" data-i18n="styleIncome">💰 吃分红高息</button>
+            <button id="btnStyleGrowth" onclick="setDivVizFilter('growth')" data-i18n="styleGrowth">📈 纯波动成长</button>
+          </div>
+        </div>
+
+        <div class="div-viz-grid">
+          <div class="viz-subbox">
+            <div class="viz-subhead">
+              <span data-i18n="decompTitle">收益拆解：纯净值涨跌 + 12M 官方分红 = 含息总回报</span>
+              <div class="legend-row" style="font-size:11px;">
+                <span><span class="legend-dot" style="background:#38bdf8;"></span><span data-i18n="legPrice">纯净值</span></span>
+                <span><span class="legend-dot" style="background:#f59e0b;"></span><span data-i18n="legDiv">分红收益</span></span>
+                <span><span class="legend-dot" style="background:#22c55e; width:8px; height:8px; border-radius:50%;"></span><span data-i18n="legTotal">含息总回报</span></span>
+              </div>
+            </div>
+            <div class="decomp-list" id="decompChartBox"></div>
+          </div>
+
+          <div class="viz-subbox">
+            <div class="viz-subhead">
+              <span data-i18n="scatterTitle">波动率 vs. 含息总回报分布（金环 = 高分红）</span>
+              <span class="mono" id="scatterHoverInfo" style="font-size:11.5px; color:#93c5fd; font-weight:600;">--</span>
+            </div>
+            <div id="scatterSvgBox" style="width:100%; height:290px;"></div>
+          </div>
+        </div>
+
+        <div class="div-disclaimer-note">
+          <span id="divSourceCitation">--</span>
+          <a id="divOfficialPdfLink" href="https://www.axa.com.hk/en/downloads/investment/polaris-investment-insurance-plan" target="_blank" rel="noopener noreferrer" data-i18n="btnOfficialDivPdf">📄 AXA 官方派息总览 PDF ↗</a>
+        </div>
+      </div>
+
+      <div class="subview-next-bar">
+        <span data-i18n="nextFromSynergyHint">看懂增值与分红数据后，可直接挑选具体 AXA 基金加入组合模拟：</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn sm" onclick="setFundsSubView('picks')" data-i18n="btnBackPicks">← 回到 01 · 智能选基 & Top 6</button>
+          <button type="button" class="btn sm primary" onclick="setFundsSubView('explorer')" data-i18n="btnGoExplorer">逛 03 · 全量基金库 →</button>
+        </div>
+      </div>
+      </div>
+
+      <!-- SUB-VIEW 3: Full Fund Explorer (200+ Funds, 5-Bucket Shelf Map, Mobile Cards) -->
+      <div class="funds-subview" id="fundsView-explorer">
       <!-- Full Fund Explorer with 5-Bucket Visual Shelf Map -->
       <div class="card" id="secFundExplorer">
         <div class="card-header">
@@ -3117,6 +3167,15 @@
           </table>
         </div>
         <div class="fund-mobile-list" id="fundMobileList"></div>
+      </div>
+
+      <div class="subview-next-bar">
+        <span data-i18n="nextFromExplorerHint">勾选 2–5 只心仪基金后，可随时点右下角「组合模拟 & PK」或查看保单协同规划：</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn sm" onclick="setFundsSubView('picks')" data-i18n="btnBackPicks">← 回到 01 · 智能选基 & Top 6</button>
+          <button type="button" class="btn sm primary" onclick="setFundsSubView('synergy')" data-i18n="btnGoSynergy">进入 02 · 进阶规划 & 分红透视 →</button>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -3252,7 +3311,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
     <footer class="site-footer">
       <div class="footer-brand">
-        <img src="./logo.png?v=202612201935" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
+        <img src="./logo.png?v=202612201950" alt="AXA ILAS Hub" width="26" height="26" style="flex-shrink:0; display:block;" />
         <span data-i18n="footerCredit">AXA HK ILAS Hub · 香港安盛投连险量化投研与含息数据平台（仅供研究与一般资讯参考，非投资建议或保单招揽）</span>
       </div>
       <div class="footer-links">
@@ -3372,7 +3431,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
     <div class="modal" style="max-width:500px;">
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:12px;">
-          <img src="./apple-touch-icon.png?v=202612201935" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
+          <img src="./apple-touch-icon.png?v=202612201950" alt="App Icon" width="52" height="52" style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,143,0.5);" />
           <div>
             <h2 style="font-size:17px; font-weight:800;" data-i18n="pwaModalTitle">添加到手机主屏幕（独立 App 模式）</h2>
             <div style="font-size:12px; color:var(--text-3);" data-i18n="pwaModalSub">桌面直接显示专属 Logo，全屏秒开、数据自动同步</div>
@@ -3460,7 +3519,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
         <button class="btn sm" onclick="closeWechatModal()">✕</button>
       </div>
       <div class="wechat-qr-frame">
-        <img src="./wechat-qr.png?v=202612201935" alt="WeChat QR Code" />
+        <img src="./wechat-qr.png?v=202612201950" alt="WeChat QR Code" />
       </div>
       <div style="font-size:12px; color:var(--text-2); margin-bottom:10px;" data-i18n="wechatScanTip">手机端可长按图片识别二维码，或截图保存后在微信扫一扫打开</div>
       <div class="wechat-inquiry-box" id="wechatInquiryWrap" style="display:none;">
@@ -3502,7 +3561,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
   <div id="toast" class="toast"></div>
 
   <!-- Optional offline snapshot fallback -->
-  <script src="./initial_data.js?v=202612201935"></script>
-  <script src="./app.js?v=202612201935"></script>
+  <script src="./initial_data.js?v=202612201950"></script>
+  <script src="./app.js?v=202612201950"></script>
 </body>
 </html>
