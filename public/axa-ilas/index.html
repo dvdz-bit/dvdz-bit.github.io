@@ -3411,6 +3411,24 @@
                 <input type="number" id="synInTarget" class="syn-num-input mono" value="10000" min="2000" max="500000" step="1000" oninput="onSynTargetInput(this.value)" />
                 <div class="syn-quick-row" id="synTargetPresets" style="margin-top:0;"></div>
               </div>
+              <div id="synSavingsConfigBox" style="display:none; margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                  <span style="font-size:12px; font-weight:600; color:var(--text-2);" data-i18n="synSavAgeLbl">储蓄险购买年龄</span>
+                  <span class="syn-ctrl-val mono" id="synValSavAge" style="font-size:12.5px;">35 岁</span>
+                </div>
+                <input type="range" id="synSlSavAge" min="18" max="65" step="1" value="35" oninput="onSynSavAgeInput(this.value)" />
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                  <div class="syn-quick-row" style="margin-top:0;">
+                    <button type="button" class="syn-chip active" id="synSavOff0" onclick="applySynSavAgeOffset(0)" data-i18n="synSavSameAge">同岁起投</button>
+                    <button type="button" class="syn-chip" id="synSavOff3" onclick="applySynSavAgeOffset(3)" data-i18n="synSavPlus3">+3 年后买</button>
+                    <button type="button" class="syn-chip" id="synSavOff5" onclick="applySynSavAgeOffset(5)" data-i18n="synSavPlus5">+5 年后买</button>
+                  </div>
+                  <div class="seg" role="group" style="padding:2px;">
+                    <button type="button" id="btnSynSav5Y" onclick="setSynSavPayYears(5)" style="padding:3px 9px; font-size:11px;" data-i18n="synSavPay5">5 年缴</button>
+                    <button type="button" id="btnSynSav10Y" class="active" onclick="setSynSavPayYears(10)" style="padding:3px 9px; font-size:11px;" data-i18n="synSavPay10">10 年缴</button>
+                  </div>
+                </div>
+              </div>
               <div class="syn-note" data-i18n="synTargetRefNote">以上档位仅为香港市场常见情景参考，并非任何特定保单官方费率表，可按您实际保单自由输入。</div>
             </div>
 
@@ -3479,7 +3497,7 @@
                     <span data-i18n="synAdvSwitchLbl">前期增值滚存年数（之后切换派息承接）</span>
                     <strong class="mono" id="synValSwitch">12 年</strong>
                   </div>
-                  <input type="range" id="synSlSwitch" min="5" max="25" step="1" value="12" oninput="onSynSwitchInput(this.value)" />
+                  <input type="range" id="synSlSwitch" min="0" max="25" step="1" value="12" oninput="onSynSwitchInput(this.value)" />
                 </div>
                 <div>
                   <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-2);">
@@ -4067,6 +4085,6 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
   <!-- Optional offline snapshot fallback -->
   <script src="./initial_data.js?v=202612221715"></script>
-  <script src="./app.js?v=202612222005"></script>
+  <script src="./app.js?v=202612222015"></script>
 </body>
 </html>

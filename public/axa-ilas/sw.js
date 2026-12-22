@@ -1,5 +1,5 @@
 /* AXA HK ILAS Hub — Network-First Service Worker (auto-syncs latest data when online, offline-ready fallback) */
-const CACHE_NAME = "axa-ilas-pwa-v22";
+const CACHE_NAME = "axa-ilas-pwa-v23";
 const CORE_ASSETS = [
   "./",
   "./index.html",

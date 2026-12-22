@@ -85,6 +85,12 @@ const I18N = {
     synScMedical: "自愿医保 / 医疗险续保",
     synScCiLife: "危疾 / 人寿保费接棒",
     synScSavings: "储蓄险期供协同",
+    synSavAgeLbl: "储蓄险购买年龄",
+    synSavSameAge: "同岁起投",
+    synSavPlus3: "+3 年后买",
+    synSavPlus5: "+5 年后买",
+    synSavPay5: "5 年缴",
+    synSavPay10: "10 年缴",
     synScRetire: "退休被动现金流",
     synScEdu: "教育金 / 自由定制",
     synLblAge: "1. 投保起步年龄（18–60 岁浮动）",
@@ -404,6 +410,12 @@ const I18N = {
     synScMedical: "自願醫保 / 醫療險續保",
     synScCiLife: "危疾 / 人壽保費接棒",
     synScSavings: "儲蓄險期供協同",
+    synSavAgeLbl: "儲蓄險購買年齡",
+    synSavSameAge: "同歲起投",
+    synSavPlus3: "+3 年後買",
+    synSavPlus5: "+5 年後買",
+    synSavPay5: "5 年繳",
+    synSavPay10: "10 年繳",
     synScRetire: "退休被動現金流",
     synScEdu: "教育金 / 自由訂製",
     synLblAge: "1. 投保起步年齡（18–60 歲浮動）",
@@ -723,6 +735,12 @@ const I18N = {
     synScMedical: "VHIS / Medical Renewals",
     synScCiLife: "CI / Life Premium Offset",
     synScSavings: "Savings Plan Co-Funding",
+    synSavAgeLbl: "Savings Plan Start Age",
+    synSavSameAge: "Same Age",
+    synSavPlus3: "+3 Yrs Later",
+    synSavPlus5: "+5 Yrs Later",
+    synSavPay5: "5-Yr Pay",
+    synSavPay10: "10-Yr Pay",
     synScRetire: "Retirement Cashflow",
     synScEdu: "Education / Custom",
     synLblAge: "1. Starting Age (Flexible 18–60)",
@@ -1031,6 +1049,9 @@ const state = {
   synergy: {
     scene: "medical",
     age: 35,
+    savingsAge: 35,
+    savingsAgeUserEdited: false,
+    savingsPayYears: 10,
     targetAnnual: 10000,
     targetUserEdited: false,
     payMode: "regular",
@@ -5198,15 +5219,21 @@ function setSynScene(sceneId) {
   state.synergy.baseInfl = cfg.defaultInfl;
   state.synergy.targetUserEdited = false;
   state.synergy.switchUserEdited = false;
+  state.synergy.savingsAgeUserEdited = false;
   state.synergy.targetAnnual = cfg.presets[0].v;
   if (sceneId === "medical") {
     state.synergy.targetAnnual = state.synergy.age < 30 ? 6000 : (state.synergy.age < 40 ? 10000 : 18000);
+  }
+  if (sceneId === "savings") {
+    state.synergy.savingsAge = state.synergy.age;
+    const slSav = document.getElementById("synSlSavAge");
+    if (slSav) { slSav.min = String(state.synergy.age); slSav.value = String(state.synergy.savingsAge); }
   }
   if (!state.synergy.switchUserEdited) {
     state.synergy.switchYears = sceneId === "retire"
       ? Math.max(8, Math.min(25, 60 - state.synergy.age))
       : sceneId === "savings"
-      ? 6
+      ? (state.synergy.payMode === "lump" ? 0 : 3)
       : (state.synergy.age < 30 ? 18 : (state.synergy.age < 40 ? 12 : 10));
   }
   ["medical", "cilife", "savings", "retire", "edu"].forEach(k => {
@@ -5219,6 +5246,35 @@ function setSynScene(sceneId) {
   if (slSw) slSw.value = String(state.synergy.switchYears);
   const inT = document.getElementById("synInTarget");
   if (inT) inT.value = String(state.synergy.targetAnnual);
+  renderPolicySynergy();
+}
+
+function onSynSavAgeInput(raw) {
+  const minA = state.synergy.age;
+  const sa = Math.max(minA, Math.min(65, Math.round(Number(raw) || minA)));
+  state.synergy.savingsAge = sa;
+  state.synergy.savingsAgeUserEdited = true;
+  if (!state.synergy.switchUserEdited && state.synergy.scene === "savings") {
+    const gap = Math.max(0, sa - minA);
+    state.synergy.switchYears = gap > 0 ? gap : (state.synergy.payMode === "lump" ? 0 : 3);
+    const slSw = document.getElementById("synSlSwitch");
+    if (slSw) slSw.value = String(state.synergy.switchYears);
+  }
+  renderPolicySynergy();
+}
+
+function applySynSavAgeOffset(offsetYrs) {
+  const sa = Math.min(65, state.synergy.age + offsetYrs);
+  const slSav = document.getElementById("synSlSavAge");
+  if (slSav) slSav.value = String(sa);
+  state.synergy.switchUserEdited = false;
+  onSynSavAgeInput(sa);
+}
+
+function setSynSavPayYears(yrs) {
+  state.synergy.savingsPayYears = yrs === 5 ? 5 : 10;
+  document.getElementById("btnSynSav5Y")?.classList.toggle("active", state.synergy.savingsPayYears === 5);
+  document.getElementById("btnSynSav10Y")?.classList.toggle("active", state.synergy.savingsPayYears === 10);
   renderPolicySynergy();
 }
 
@@ -5237,16 +5293,29 @@ function applySynAgePreset(age) {
 
 function onSynAgeInput(raw) {
   const age = Math.max(18, Math.min(60, Math.round(Number(raw) || 35)));
+  const prevGap = Math.max(0, (state.synergy.savingsAge || age) - state.synergy.age);
   state.synergy.age = age;
+  if (!state.synergy.savingsAgeUserEdited) {
+    state.synergy.savingsAge = age;
+  } else {
+    state.synergy.savingsAge = Math.min(65, Math.max(age, age + prevGap));
+  }
+  const slSav = document.getElementById("synSlSavAge");
+  if (slSav) { slSav.min = String(age); slSav.value = String(state.synergy.savingsAge); }
   if (!state.synergy.targetUserEdited && state.synergy.scene === "medical") {
     state.synergy.targetAnnual = age < 30 ? 6000 : (age < 40 ? 10000 : 18000);
     const inT = document.getElementById("synInTarget");
     if (inT) inT.value = String(state.synergy.targetAnnual);
   }
   if (!state.synergy.switchUserEdited) {
-    state.synergy.switchYears = state.synergy.scene === "retire"
-      ? Math.max(8, Math.min(25, 60 - age))
-      : (age < 30 ? 18 : (age < 40 ? 12 : 10));
+    if (state.synergy.scene === "savings") {
+      const gap = Math.max(0, state.synergy.savingsAge - age);
+      state.synergy.switchYears = gap > 0 ? gap : (state.synergy.payMode === "lump" ? 0 : 3);
+    } else {
+      state.synergy.switchYears = state.synergy.scene === "retire"
+        ? Math.max(8, Math.min(25, 60 - age))
+        : (age < 30 ? 18 : (age < 40 ? 12 : 10));
+    }
     const slSw = document.getElementById("synSlSwitch");
     if (slSw) slSw.value = String(state.synergy.switchYears);
   }
@@ -5277,6 +5346,12 @@ function setSynPayMode(mode) {
   const lRow = document.getElementById("synLumpRow");
   if (rRow) rRow.style.display = state.synergy.payMode === "regular" ? "flex" : "none";
   if (lRow) lRow.style.display = state.synergy.payMode === "lump" ? "flex" : "none";
+  if (state.synergy.scene === "savings" && !state.synergy.switchUserEdited) {
+    const gap = Math.max(0, (state.synergy.savingsAge || state.synergy.age) - state.synergy.age);
+    state.synergy.switchYears = gap > 0 ? gap : (state.synergy.payMode === "lump" ? 0 : 3);
+    const slSw = document.getElementById("synSlSwitch");
+    if (slSw) slSw.value = String(state.synergy.switchYears);
+  }
   renderPolicySynergy();
 }
 
@@ -5315,7 +5390,8 @@ function onSynDivInput(raw) {
 }
 
 function onSynSwitchInput(raw) {
-  state.synergy.switchYears = Math.max(5, Math.min(25, Math.round(Number(raw) || 12)));
+  const n = Number(raw);
+  state.synergy.switchYears = Math.max(0, Math.min(25, Number.isFinite(n) ? Math.round(n) : 12));
   state.synergy.switchUserEdited = true;
   renderPolicySynergy();
 }
@@ -5401,11 +5477,13 @@ function computePolicySynergyProjection(cfg) {
       rE = age < 45 ? Math.max(0, gBase - 0.01) : (age < 60 ? gBase + 0.005 : (age < 75 ? gBase + 0.01 : Math.max(0.035, gBase - 0.02)));
     }
     E = t === 1 ? cfg.targetAnnual : E * (1 + rE);
-    // For CI/Life fixed premium mode (20Y) or Savings co-funding window (10Y fixed premium starting upon dividend switch)
+    // For CI/Life fixed premium mode (20Y) or Savings co-funding window (independent start age & 5Y/10Y pay term)
+    const savStartT = Math.max(1, (cfg.savingsAge || a0) - a0 + 1);
+    const savEndT = savStartT + (cfg.savingsPayYears || 10) - 1;
     const activeExp = (cfg.scene === "cilife" && t > 20)
       ? 0
       : (cfg.scene === "savings")
-      ? (t > cfg.switchYears && t <= cfg.switchYears + 10 ? E : 0)
+      ? (t >= savStartT && t <= savEndT ? E : 0)
       : E;
     const C = (cfg.payMode === "regular" && t <= cfg.payYears) ? cfg.annualContrib : 0;
     totalPaid += C;
@@ -5476,14 +5554,24 @@ function drawPolicySynergyChart(proj, showSavingsRef) {
 
   const isLight = state.theme === "light";
   const rows = proj.rows;
-  const W = 820, H = 242, padL = 58, padR = 16, padT = 16, padB = 28;
-  const maxY = Math.max(10000, ...rows.map(r => Math.max(r.exp, r.div, showSavingsRef ? r.savDiv : 0))) * 1.12;
+  const W = 820, H = 242, padL = 58, padR = 16, padT = 18, padB = 28;
+  // Scale Y-axis around actual target expenses (never crushed by late-year compounding dividends!)
+  const maxExp = Math.max(10000, ...rows.map(r => r.exp));
+  const activeDivs = rows.filter(r => r.exp > 0).map(r => r.div);
+  const maxRelevantDiv = activeDivs.length ? Math.min(maxExp * 1.38, Math.max(...activeDivs)) : maxExp;
+  const maxSav = showSavingsRef ? Math.min(maxExp * 1.38, Math.max(0, ...rows.map(r => r.savDiv))) : 0;
+  const maxY = Math.max(maxExp * 1.28, maxRelevantDiv * 1.12, maxSav * 1.12);
 
   const xOf = (i) => padL + (i / Math.max(1, rows.length - 1)) * (W - padL - padR);
-  const yOf = (v) => padT + (1 - v / maxY) * (H - padT - padB);
+  const yOf = (v) => padT + (1 - Math.min(maxY, Math.max(0, v)) / maxY) * (H - padT - padB);
 
   const expLine = rows.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.exp).toFixed(1)}`).join(" ");
   const oopLine = rows.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.oop).toFixed(1)}`).join(" ");
+  // Subtle green dividend line during active expense / payout phase (clamped smoothly to chart top)
+  const divPts = rows
+    .map((r, i) => r.div > 0 ? `${xOf(i).toFixed(1)},${yOf(Math.min(maxY * 0.98, r.div)).toFixed(1)}` : null)
+    .filter(Boolean);
+  const divLine = divPts.length >= 2 ? divPts.join(" ") : "";
   const savLine = showSavingsRef ? rows.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.savDiv).toFixed(1)}`).join(" ") : "";
 
   // Gold offset band between total expenditure (top) and net out-of-pocket (bottom)
@@ -5494,14 +5582,37 @@ function drawPolicySynergyChart(proj, showSavingsRef) {
   });
   const offsetPoly = [...topPts, ...botPts].join(" ");
 
-  const swIdx = Math.min(rows.length - 1, Math.max(0, state.synergy.switchYears - 1));
+  const swIdx = state.synergy.switchYears <= 0 ? 0 : Math.min(rows.length - 1, Math.max(0, state.synergy.switchYears - 1));
   const swX = xOf(swIdx);
 
   const gridStroke = isLight ? "rgba(15,23,42,0.08)" : "rgba(148,163,184,0.12)";
   const axisTxt = isLight ? "#64748b" : "#94a3b8";
   const expCol = isLight ? "#e11d48" : "#fb7185";
   const oopCol = isLight ? "#00008f" : "#38bdf8";
-  const goldFill = isLight ? "rgba(217,119,6,0.22)" : "rgba(245,158,11,0.28)";
+  const divCol = isLight ? "#059669" : "#34d399";
+  const goldFill = isLight ? "rgba(217,119,6,0.20)" : "rgba(245,158,11,0.26)";
+
+  // Compute centered status badge inside shaded offset band when 100% covered during active expense window
+  const covActiveIdxs = rows.map((r, i) => (r.exp > 0 && r.off > 0) ? i : -1).filter(i => i >= 0);
+  let fullCovBadge = "";
+  if (covActiveIdxs.length >= 2) {
+    const midI = covActiveIdxs[Math.floor(covActiveIdxs.length / 2)];
+    const midR = rows[midI];
+    const allFull = covActiveIdxs.every(i => rows[i].oop <= 1);
+    const bx = xOf(midI);
+    const by = (yOf(midR.exp) + yOf(midR.oop)) / 2;
+    const badgeTxt = allFull
+      ? pick({ sc: "✓ 派息 100% 全额承接 · 净自付 $0", tc: "✓ 派息 100% 全額承接 · 淨自付 $0", en: "✓ 100% Covered · Net OOP $0" })
+      : pick({ sc: `派息承接 ${Math.round(midR.covPct)}%`, tc: `派息承接 ${Math.round(midR.covPct)}%`, en: `${Math.round(midR.covPct)}% Offset` });
+    const pillBg = allFull ? (isLight ? "rgba(5,150,105,0.14)" : "rgba(16,185,129,0.22)") : (isLight ? "rgba(217,119,6,0.14)" : "rgba(245,158,11,0.22)");
+    const pillClr = allFull ? divCol : (isLight ? "#b45309" : "#fbbf24");
+    const bw = Math.max(118, badgeTxt.length * 9.5);
+    const clampedBx = Math.max(padL + bw / 2 + 6, Math.min(W - padR - bw / 2 - 6, bx));
+    fullCovBadge = `
+      <rect x="${(clampedBx - bw / 2).toFixed(1)}" y="${(by - 12).toFixed(1)}" width="${bw.toFixed(1)}" height="22" rx="11" fill="${pillBg}" stroke="${pillClr}" stroke-opacity="0.45" stroke-width="1" />
+      <text x="${clampedBx.toFixed(1)}" y="${(by + 3).toFixed(1)}" fill="${pillClr}" font-size="11" font-weight="700" text-anchor="middle">${badgeTxt}</text>
+    `;
+  }
 
   const yTicks = [0, 0.5, 1].map(f => {
     const v = f * maxY;
@@ -5519,7 +5630,9 @@ function drawPolicySynergyChart(proj, showSavingsRef) {
     return `<text x="${x.toFixed(1)}" y="${H - 7}" fill="${axisTxt}" font-size="10.5" text-anchor="${idx === 0 ? "start" : idx === rows.length - 1 ? "end" : "middle"}" font-family="ui-monospace,monospace">${lbl}</text>`;
   }).join("");
 
-  const swLbl = pick({ sc: `${proj.switchAge}岁切入派息`, tc: `${proj.switchAge}歲切入派息`, en: `Switch Age ${proj.switchAge}` });
+  const swLbl = state.synergy.switchYears <= 0
+    ? pick({ sc: `${proj.a0}岁即投即派`, tc: `${proj.a0}歲即投即派`, en: `Immediate Payout (Age ${proj.a0})` })
+    : pick({ sc: `${proj.switchAge}岁切入派息`, tc: `${proj.switchAge}歲切入派息`, en: `Switch Age ${proj.switchAge}` });
 
   if (rangeEl) {
     rangeEl.textContent = pick({
@@ -5531,7 +5644,8 @@ function drawPolicySynergyChart(proj, showSavingsRef) {
   if (legEl) {
     legEl.innerHTML = `
       <span><span class="legend-dot" style="background:${expCol};"></span>${pick({ sc: "无投连险年支出", tc: "無投連險年支出", en: "Unfunded Outflow" })}</span>
-      <span><span class="legend-dot" style="background:#f59e0b; height:8px; border-radius:2px;"></span>${pick({ sc: "投连险派息承接面积", tc: "投連險派息承接面積", en: "AXA ILAS Dividend Offset" })}</span>
+      <span><span class="legend-dot" style="background:${divCol};"></span>${pick({ sc: "投连险年派息", tc: "投連險年派息", en: "ILAS Annual Dividend" })}</span>
+      <span><span class="legend-dot" style="background:#f59e0b; height:8px; border-radius:2px;"></span>${pick({ sc: "派息承接面积", tc: "派息承接面積", en: "Dividend Offset" })}</span>
       <span><span class="legend-dot" style="background:${oopCol};"></span>${pick({ sc: "实际净自付余额", tc: "實際淨自付餘額", en: "Net Out-of-Pocket" })}</span>
       ${showSavingsRef ? `<span><span class="legend-dot" style="background:#94a3b8;"></span>${pick({ sc: "传统储蓄险参考派息", tc: "傳統儲蓄險參考派息", en: "Savings Plan Ref" })}</span>` : ""}
     `;
@@ -5542,11 +5656,13 @@ function drawPolicySynergyChart(proj, showSavingsRef) {
       ${yTicks}
       ${xTicks}
       <polygon points="${offsetPoly}" fill="${goldFill}" />
+      ${fullCovBadge}
       <line x1="${swX.toFixed(1)}" y1="${padT}" x2="${swX.toFixed(1)}" y2="${H - padB}" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.85" />
-      <text x="${Math.min(W - 95, Math.max(padL + 6, swX + 5)).toFixed(1)}" y="${padT + 12}" fill="#f59e0b" font-size="10.5" font-weight="700">${swLbl}</text>
+      <text x="${Math.min(W - 110, Math.max(padL + 6, swX + 5)).toFixed(1)}" y="${padT + 12}" fill="#f59e0b" font-size="10.5" font-weight="700">${swLbl}</text>
       ${savLine ? `<polyline points="${savLine}" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.85" />` : ""}
+      ${divLine ? `<polyline points="${divLine}" fill="none" stroke="${divCol}" stroke-width="1.8" stroke-dasharray="3,3" stroke-linejoin="round" opacity="0.9" />` : ""}
       <polyline points="${expLine}" fill="none" stroke="${expCol}" stroke-width="2" stroke-dasharray="5,3" stroke-linejoin="round" />
-      <polyline points="${oopLine}" fill="none" stroke="${oopCol}" stroke-width="2.4" stroke-linejoin="round" />
+      <polyline points="${oopLine}" fill="none" stroke="${oopCol}" stroke-width="2.5" stroke-linejoin="round" />
       <line id="synCrossX" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="${axisTxt}" stroke-width="1" stroke-dasharray="3,3" opacity="0" />
       <circle id="synDotE" cx="0" cy="0" r="4" fill="${expCol}" stroke="#fff" stroke-width="1.4" opacity="0" />
       <circle id="synDotO" cx="0" cy="0" r="4.5" fill="${oopCol}" stroke="#fff" stroke-width="1.5" opacity="0" />
@@ -5563,7 +5679,10 @@ function drawPolicySynergyChart(proj, showSavingsRef) {
       en: `Age ${r.age} · Outflow $${fmtNum(r.exp, 0)} · Offset $${fmtNum(r.off, 0)} (${Math.min(100, r.covPct).toFixed(0)}%) · Net OOP $${fmtNum(r.oop, 0)} · Acct $${fmtNum(r.val, 0)}`
     });
   };
-  const defIdx = Math.min(rows.length - 1, Math.max(0, state.synergy.switchYears + 4));
+  const firstActiveIdx = rows.findIndex(r => r.exp > 0 && r.t > state.synergy.switchYears);
+  const defIdx = firstActiveIdx >= 0
+    ? Math.min(rows.length - 1, firstActiveIdx + Math.min(2, Math.max(0, Math.floor(((state.synergy.scene === "savings" ? state.synergy.savingsPayYears : 6) - 1) / 2))))
+    : Math.min(rows.length - 1, Math.max(0, state.synergy.switchYears + 2));
   updateHover(defIdx);
 
   const svg = document.getElementById("synChartSvg");
@@ -5606,6 +5725,25 @@ function renderPolicySynergy() {
   if (valAge) valAge.textContent = pick({ sc: `${cfg.age} 岁`, tc: `${cfg.age} 歲`, en: `Age ${cfg.age}` });
   const valT = document.getElementById("synValTarget");
   if (valT) valT.textContent = `HK$${fmtNum(cfg.targetAnnual, 0)}/${pick({ sc: "年", tc: "年", en: "yr" })}`;
+
+  // Toggle savings-specific start age & payment term controls
+  const savBox = document.getElementById("synSavingsConfigBox");
+  if (savBox) {
+    savBox.style.display = cfg.scene === "savings" ? "block" : "none";
+    if (cfg.scene === "savings") {
+      const sa = Math.max(cfg.age, cfg.savingsAge || cfg.age);
+      const valSa = document.getElementById("synValSavAge");
+      if (valSa) valSa.textContent = pick({ sc: `${sa} 岁（${cfg.savingsPayYears} 年缴）`, tc: `${sa} 歲（${cfg.savingsPayYears} 年繳）`, en: `Age ${sa} (${cfg.savingsPayYears}Y)` });
+      const slSav = document.getElementById("synSlSavAge");
+      if (slSav) { slSav.min = String(cfg.age); slSav.value = String(sa); }
+      const gap = sa - cfg.age;
+      document.getElementById("synSavOff0")?.classList.toggle("active", gap === 0);
+      document.getElementById("synSavOff3")?.classList.toggle("active", gap === 3);
+      document.getElementById("synSavOff5")?.classList.toggle("active", gap === 5);
+      document.getElementById("btnSynSav5Y")?.classList.toggle("active", cfg.savingsPayYears === 5);
+      document.getElementById("btnSynSav10Y")?.classList.toggle("active", cfg.savingsPayYears === 10);
+    }
+  }
 
   const tpWrap = document.getElementById("synTargetPresets");
   if (tpWrap) {
@@ -5662,7 +5800,7 @@ function renderPolicySynergy() {
     const savePct = proj.cumExp > 0 ? Math.round((proj.cumOff / proj.cumExp) * 100) : 0;
     const cumOop = Math.max(0, proj.cumExp - proj.cumOff);
     const kpi2Title = cfg.scene === "savings"
-      ? pick({ sc: "10年期供累计减轻自付", tc: "10年期供累計減輕自付", en: "10Y Co-Funding Offset" })
+      ? pick({ sc: `${cfg.savingsPayYears}年期供累计减轻自付`, tc: `${cfg.savingsPayYears}年期供累計減輕自付`, en: `${cfg.savingsPayYears}Y Co-Funding Offset` })
       : pick({ sc: `${proj.horizon}年累计预计减轻自付`, tc: `${proj.horizon}年累計預計減輕自付`, en: `${proj.horizon}Y Cumulative Offset` });
     kpiEl.innerHTML = `
       <div class="kpi-box">
