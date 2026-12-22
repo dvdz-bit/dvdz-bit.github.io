@@ -5197,6 +5197,7 @@ function setSynScene(sceneId) {
   state.synergy.scene = sceneId;
   state.synergy.baseInfl = cfg.defaultInfl;
   state.synergy.targetUserEdited = false;
+  state.synergy.switchUserEdited = false;
   state.synergy.targetAnnual = cfg.presets[0].v;
   if (sceneId === "medical") {
     state.synergy.targetAnnual = state.synergy.age < 30 ? 6000 : (state.synergy.age < 40 ? 10000 : 18000);
@@ -5400,11 +5401,11 @@ function computePolicySynergyProjection(cfg) {
       rE = age < 45 ? Math.max(0, gBase - 0.01) : (age < 60 ? gBase + 0.005 : (age < 75 ? gBase + 0.01 : Math.max(0.035, gBase - 0.02)));
     }
     E = t === 1 ? cfg.targetAnnual : E * (1 + rE);
-    // For CI/Life fixed premium mode (20Y) or Savings co-funding window (10Y fixed premium cycle after switch)
+    // For CI/Life fixed premium mode (20Y) or Savings co-funding window (10Y fixed premium starting upon dividend switch)
     const activeExp = (cfg.scene === "cilife" && t > 20)
       ? 0
-      : (cfg.scene === "savings" && t > cfg.switchYears + 10)
-      ? 0
+      : (cfg.scene === "savings")
+      ? (t > cfg.switchYears && t <= cfg.switchYears + 10 ? E : 0)
       : E;
     const C = (cfg.payMode === "regular" && t <= cfg.payYears) ? cfg.annualContrib : 0;
     totalPaid += C;
@@ -5659,16 +5660,20 @@ function renderPolicySynergy() {
     const kr = proj.keyRow;
     const covCap = Math.min(100, kr.covPct);
     const savePct = proj.cumExp > 0 ? Math.round((proj.cumOff / proj.cumExp) * 100) : 0;
+    const cumOop = Math.max(0, proj.cumExp - proj.cumOff);
+    const kpi2Title = cfg.scene === "savings"
+      ? pick({ sc: "10年期供累计减轻自付", tc: "10年期供累計減輕自付", en: "10Y Co-Funding Offset" })
+      : pick({ sc: `${proj.horizon}年累计预计减轻自付`, tc: `${proj.horizon}年累計預計減輕自付`, en: `${proj.horizon}Y Cumulative Offset` });
     kpiEl.innerHTML = `
       <div class="kpi-box">
         <div class="kpi-label">${pick({ sc: `${kr.age}岁关键期年度保费承接`, tc: `${kr.age}歲關鍵期年度保費承接`, en: `Coverage at Age ${kr.age}` })}</div>
         <div class="kpi-value mono ${covCap >= 80 ? "text-up" : ""}" style="color:${covCap >= 80 ? "var(--up)" : "var(--gold-text)"};">${kr.covPct >= 100 ? "100%+" : covCap.toFixed(1) + "%"}</div>
-        <div class="sim-kpi-sub mono">${pick({ sc: `支出 $${fmtNum(kr.exp, 0)} · 派息 $${fmtNum(kr.div, 0)}`, tc: `支出 $${fmtNum(kr.exp, 0)} · 派息 $${fmtNum(kr.div, 0)}`, en: `Bill $${fmtNum(kr.exp, 0)} · Div $${fmtNum(kr.div, 0)}` })}</div>
+        <div class="sim-kpi-sub mono">${pick({ sc: `目标 $${fmtNum(kr.exp, 0)} · 派息 $${fmtNum(kr.div, 0)} · 净自付 $${fmtNum(kr.oop, 0)}`, tc: `目標 $${fmtNum(kr.exp, 0)} · 派息 $${fmtNum(kr.div, 0)} · 淨自付 $${fmtNum(kr.oop, 0)}`, en: `Bill $${fmtNum(kr.exp, 0)} · Div $${fmtNum(kr.div, 0)} · OOP $${fmtNum(kr.oop, 0)}` })}</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">${pick({ sc: `${proj.horizon}年累计预计减轻自付`, tc: `${proj.horizon}年累計預計減輕自付`, en: `${proj.horizon}Y Cumulative Offset` })}</div>
+        <div class="kpi-label">${kpi2Title}</div>
         <div class="kpi-value mono" style="color:var(--gold-text);">HK$${fmtNum(proj.cumOff, 0)}</div>
-        <div class="sim-kpi-sub mono">${pick({ sc: `总支出约 $${fmtNum(proj.cumExp, 0)}（分担 ${savePct}%）`, tc: `總支出約 $${fmtNum(proj.cumExp, 0)}（分擔 ${savePct}%）`, en: `Of $${fmtNum(proj.cumExp, 0)} total (${savePct}% offset)` })}</div>
+        <div class="sim-kpi-sub mono">${pick({ sc: `总保费 $${fmtNum(proj.cumExp, 0)}（分担 ${savePct}% · 仍需自付 $${fmtNum(cumOop, 0)}）`, tc: `總保費 $${fmtNum(proj.cumExp, 0)}（分擔 ${savePct}% · 仍需自付 $${fmtNum(cumOop, 0)}）`, en: `Of $${fmtNum(proj.cumExp, 0)} (${savePct}% offset · Net OOP $${fmtNum(cumOop, 0)})` })}</div>
       </div>
       <div class="kpi-box">
         <div class="kpi-label">${pick({ sc: `${proj.endAge}岁期末预估留存资产`, tc: `${proj.endAge}歲期末預估留存資產`, en: `Retained Capital (Age ${proj.endAge})` })}</div>
@@ -5683,10 +5688,17 @@ function renderPolicySynergy() {
     const kr = proj.keyRow;
     const rawNoG = Math.min(100, proj.noGrowthCovKey);
     const withG = Math.min(100, kr.covPct);
+    const maxOutTip = kr.covPct < 99
+      ? pick({
+        sc: ` <span class="muted">（当前派息已 100% 全额抵扣，若想提高承接比例，可调高左侧「3. 投连险供款」）</span>`,
+        tc: ` <span class="muted">（當前派息已 100% 全額抵扣，若想提高承接比例，可調高左側「3. 投連險供款」）</span>`,
+        en: ` <span class="muted">(100% of ILAS dividends are already applied; raise ILAS contribution in #3 to lift coverage.)</span>`
+      })
+      : "";
     engEl.innerHTML = pick({
-      sc: `<strong>双引擎协同价值（为什么增值和分红都重要）：</strong> 累计投入 <strong class="mono">HK$${fmtNum(proj.totalPaid, 0)}</strong> → 经前 ${cfg.switchYears} 年全球基金增值，${proj.switchAge} 岁切入派息时本金池滚大至 <strong class="mono" style="color:var(--blue-text);">HK$${fmtNum(proj.switchVal, 0)}（放大 ${proj.ampRatio.toFixed(2)}×）</strong>。若无前期增值仅靠原始投入分红，${kr.age} 岁仅能覆盖 <strong class="mono">${rawNoG.toFixed(0)}%</strong>；经增值放大后再切分红，覆盖率直接跃升至 <strong class="mono" style="color:var(--up);">${kr.covPct >= 100 ? "100%+" : withG.toFixed(0) + "%"}</strong>。`,
-      tc: `<strong>雙引擎協同價值（點解增值同分紅都重要）：</strong> 累計投入 <strong class="mono">HK$${fmtNum(proj.totalPaid, 0)}</strong> → 經前 ${cfg.switchYears} 年環球基金增值，${proj.switchAge} 歲切入派息時本金池滾大至 <strong class="mono" style="color:var(--blue-text);">HK$${fmtNum(proj.switchVal, 0)}（放大 ${proj.ampRatio.toFixed(2)}×）</strong>。若無前期增值僅靠原始投入分紅，${kr.age} 歲僅能覆蓋 <strong class="mono">${rawNoG.toFixed(0)}%</strong>；經增值放大後再切分紅，覆蓋率直接躍升至 <strong class="mono" style="color:var(--up);">${kr.covPct >= 100 ? "100%+" : withG.toFixed(0) + "%"}</strong>。`,
-      en: `<strong>Why Both Growth & Dividends Matter:</strong> Total paid <strong class="mono">HK$${fmtNum(proj.totalPaid, 0)}</strong> compounds over ${cfg.switchYears} yrs to <strong class="mono" style="color:var(--blue-text);">HK$${fmtNum(proj.switchVal, 0)} (${proj.ampRatio.toFixed(2)}×)</strong> by Age ${proj.switchAge}. Without early capital growth, dividends on raw principal would only cover <strong class="mono">${rawNoG.toFixed(0)}%</strong> at Age ${kr.age} — with Engine 1 enlarging the pool first, coverage jumps to <strong class="mono" style="color:var(--up);">${kr.covPct >= 100 ? "100%+" : withG.toFixed(0) + "%"}</strong>.`
+      sc: `<strong>双引擎协同价值（为什么增值和分红都重要）：</strong> 累计投入 <strong class="mono">HK$${fmtNum(proj.totalPaid, 0)}</strong> → 经前 ${cfg.switchYears} 年全球基金增值，${proj.switchAge} 岁切入派息时本金池滚大至 <strong class="mono" style="color:var(--blue-text);">HK$${fmtNum(proj.switchVal, 0)}（放大 ${proj.ampRatio.toFixed(2)}×）</strong>。若无前期增值仅靠原始投入分红，${kr.age} 岁仅能覆盖 <strong class="mono">${rawNoG.toFixed(0)}%</strong>；经增值放大后再切分红，覆盖率直接跃升至 <strong class="mono" style="color:var(--up);">${kr.covPct >= 100 ? "100%+" : withG.toFixed(0) + "%"}</strong>。${maxOutTip}`,
+      tc: `<strong>雙引擎協同價值（點解增值同分紅都重要）：</strong> 累計投入 <strong class="mono">HK$${fmtNum(proj.totalPaid, 0)}</strong> → 經前 ${cfg.switchYears} 年環球基金增值，${proj.switchAge} 歲切入派息時本金池滾大至 <strong class="mono" style="color:var(--blue-text);">HK$${fmtNum(proj.switchVal, 0)}（放大 ${proj.ampRatio.toFixed(2)}×）</strong>。若無前期增值僅靠原始投入分紅，${kr.age} 歲僅能覆蓋 <strong class="mono">${rawNoG.toFixed(0)}%</strong>；經增值放大後再切分紅，覆蓋率直接躍升至 <strong class="mono" style="color:var(--up);">${kr.covPct >= 100 ? "100%+" : withG.toFixed(0) + "%"}</strong>。${maxOutTip}`,
+      en: `<strong>Why Both Growth & Dividends Matter:</strong> Total paid <strong class="mono">HK$${fmtNum(proj.totalPaid, 0)}</strong> compounds over ${cfg.switchYears} yrs to <strong class="mono" style="color:var(--blue-text);">HK$${fmtNum(proj.switchVal, 0)} (${proj.ampRatio.toFixed(2)}×)</strong> by Age ${proj.switchAge}. Without early capital growth, dividends on raw principal would only cover <strong class="mono">${rawNoG.toFixed(0)}%</strong> at Age ${kr.age} — with Engine 1 enlarging the pool first, coverage jumps to <strong class="mono" style="color:var(--up);">${kr.covPct >= 100 ? "100%+" : withG.toFixed(0) + "%"}</strong>.${maxOutTip}`
     });
   }
 
