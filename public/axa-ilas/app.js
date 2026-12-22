@@ -177,8 +177,20 @@ const I18N = {
     styleTagBalanced: "息价兼顾",
     styleTagGrowth: "纯吃波动",
     msTotal1y: "含息 1Y",
+    msYtd: "今年 YTD",
     msPrice1y: "纯净值",
     msDivYield: "年化派息",
+    top6SortScore: "五维综合分",
+    top6SortYtd: "🔥 今年涨幅 YTD ↓",
+    top6SortDiv: "💰 派息率 ↓",
+    sortScore: "排序：五维综合分（高→低）",
+    sortScoreAsc: "五维综合分（低→高）",
+    sortYtdDesc: "🔥 今年涨幅 YTD（高→低）",
+    sortYtdAsc: "今年涨幅 YTD（低→高）",
+    sort1yDesc: "📈 近 1 年含息（高→低）",
+    sort1yAsc: "近 1 年含息（低→高）",
+    sortDivDesc: "💰 年化派息率（高→低）",
+    sortDivAsc: "年化派息率（低→高）",
     kpiTotal1y: "1Y 含息总回报",
     kpiPrice1y: "1Y 纯净值涨跌",
     kpiDivYield: "12M 官方派息率",
@@ -191,7 +203,10 @@ const I18N = {
     thName: "基金名称 / 管理人",
     thSector: "赛道 / 特征",
     thNav: "最新净值 / 估值日",
-    th1Y: "含息1Y / 净值 / 派息率",
+    thYtd: "今年 YTD",
+    th1YCol: "含息 1Y",
+    thDiv: "派息率",
+    th1Y: "今年 YTD / 含息1Y / 派息率",
     thScore: "五维总分",
     thAction: "按需深拉 & 官方单张",
     scoreCap: "综合得分",
@@ -476,8 +491,20 @@ const I18N = {
     styleTagBalanced: "息價兼顧",
     styleTagGrowth: "純吃波動",
     msTotal1y: "含息 1Y",
+    msYtd: "今年 YTD",
     msPrice1y: "純淨值",
     msDivYield: "年化派息",
+    top6SortScore: "五維綜合分",
+    top6SortYtd: "🔥 今年升幅 YTD ↓",
+    top6SortDiv: "💰 派息率 ↓",
+    sortScore: "排序：五維綜合分（高→低）",
+    sortScoreAsc: "五維綜合分（低→高）",
+    sortYtdDesc: "🔥 今年升幅 YTD（高→低）",
+    sortYtdAsc: "今年升幅 YTD（低→高）",
+    sort1yDesc: "📈 近 1 年含息（高→低）",
+    sort1yAsc: "近 1 年含息（低→高）",
+    sortDivDesc: "💰 年化派息率（高→低）",
+    sortDivAsc: "年化派息率（低→高）",
     kpiTotal1y: "1Y 含息總回報",
     kpiPrice1y: "1Y 純淨值漲跌",
     kpiDivYield: "12M 官方派息率",
@@ -490,7 +517,10 @@ const I18N = {
     thName: "基金名稱 / 管理人",
     thSector: "賽道 / 特徵",
     thNav: "最新淨值 / 估值日",
-    th1Y: "含息1Y / 淨值 / 派息率",
+    thYtd: "今年 YTD",
+    th1YCol: "含息 1Y",
+    thDiv: "派息率",
+    th1Y: "今年 YTD / 含息1Y / 派息率",
     thScore: "五維總分",
     thAction: "按需深拉 & 官方單張",
     scoreCap: "綜合得分",
@@ -775,8 +805,20 @@ const I18N = {
     styleTagBalanced: "Div + Growth",
     styleTagGrowth: "Price-Driven",
     msTotal1y: "1Y Total",
+    msYtd: "YTD",
     msPrice1y: "1Y Price",
     msDivYield: "Div Yield",
+    top6SortScore: "5D Score",
+    top6SortYtd: "🔥 YTD Return ↓",
+    top6SortDiv: "💰 Div Yield ↓",
+    sortScore: "Sort: 5D Score (High → Low)",
+    sortScoreAsc: "5D Score (Low → High)",
+    sortYtdDesc: "🔥 YTD Return (High → Low)",
+    sortYtdAsc: "YTD Return (Low → High)",
+    sort1yDesc: "📈 1Y Total Return (High → Low)",
+    sort1yAsc: "1Y Total Return (Low → High)",
+    sortDivDesc: "💰 Div Yield (High → Low)",
+    sortDivAsc: "Div Yield (Low → High)",
     kpiTotal1y: "1Y Total Return",
     kpiPrice1y: "1Y Price Return",
     kpiDivYield: "12M Official Yield",
@@ -789,7 +831,10 @@ const I18N = {
     thName: "Fund Name / Manager",
     thSector: "Sector / Tags",
     thNav: "Latest NAV / Date",
-    th1Y: "1Y Total / Price / Yield",
+    thYtd: "YTD",
+    th1YCol: "1Y Total",
+    thDiv: "Div Yield",
+    th1Y: "YTD / 1Y Total / Yield",
     thScore: "5D Score",
     thAction: "Deep Quant & Factsheet",
     scoreCap: "5D Score",
@@ -965,6 +1010,8 @@ const state = {
   simAmount: 100000,
   compareModalTab: "sim",
   fundsSubView: "picks",
+  top6Sort: "score",
+  fundSort: "score_desc",
   wechatInquiryText: "",
   synergy: {
     scene: "medical",
@@ -2322,6 +2369,12 @@ function toggleCioDrawer() {
 
 function selectClientGoal(goal) {
   state.clientGoal = goal;
+  if (state.top6Sort !== "score") {
+    state.top6Sort = "score";
+    document.getElementById("btnTop6Score")?.classList.add("active");
+    document.getElementById("btnTop6Ytd")?.classList.remove("active");
+    document.getElementById("btnTop6Div")?.classList.remove("active");
+  }
   ["income", "balanced", "growth", "shield"].forEach(g => {
     const id = "goal" + g.charAt(0).toUpperCase() + g.slice(1);
     document.getElementById(id)?.classList.toggle("active", g === goal);
@@ -2509,20 +2562,122 @@ function getReturnStyleBadge(f) {
   return `<span class="tag growth">📈 ${t("styleTagGrowth")}</span>`;
 }
 
-function getTop6Funds() {
-  // Strictly sort by highest 5D composite score first, with goal-aligned pools for Income & Safe Harbor
-  let scored = getCurrentPlanFundsScored().filter(f => f.is_active && f.nav !== null);
-  if (state.clientGoal === "income") {
-    const incPool = scored.filter(f => ((f.metrics?.div_yield_12m ?? f.div_yield_12m ?? 0) >= 4.0) || f.is_dividend);
-    if (incPool.length >= 6) scored = incPool;
-  } else if (state.clientGoal === "shield") {
-    const shieldPool = scored.filter(f => {
-      const p = decodeFundProfile(f);
-      return p.rNum <= 2 || f.sector_code === "cash" || f.sector_code === "bond" || f.sector_code === "multi";
+function getFundVerifiedMetric(f, key) {
+  const m = f.metrics;
+  if (!m || !m.verified_history) return null;
+  const v = m[key];
+  return typeof v === "number" && Number.isFinite(v) ? v : null;
+}
+
+function sortFundsByMode(list, mode) {
+  const arr = [...list];
+  if (mode === "ytd_desc" || mode === "ytd_asc") {
+    const dir = mode === "ytd_desc" ? -1 : 1;
+    return arr.sort((a, b) => {
+      const va = getFundVerifiedMetric(a, "ret_ytd");
+      const vb = getFundVerifiedMetric(b, "ret_ytd");
+      if (va !== null && vb !== null) return (va - vb) * dir || b.total_score - a.total_score;
+      if (va !== null) return -1;
+      if (vb !== null) return 1;
+      return b.total_score - a.total_score;
     });
-    if (shieldPool.length >= 6) scored = shieldPool;
   }
-  const diversify = document.getElementById("chkDiversifyTop6")?.checked ?? true;
+  if (mode === "ret1y_desc" || mode === "ret1y_asc") {
+    const dir = mode === "ret1y_desc" ? -1 : 1;
+    return arr.sort((a, b) => {
+      const va = getFundVerifiedMetric(a, "ret_1y");
+      const vb = getFundVerifiedMetric(b, "ret_1y");
+      if (va !== null && vb !== null) return (va - vb) * dir || b.total_score - a.total_score;
+      if (va !== null) return -1;
+      if (vb !== null) return 1;
+      return b.total_score - a.total_score;
+    });
+  }
+  if (mode === "div_desc" || mode === "div_asc") {
+    const dir = mode === "div_desc" ? -1 : 1;
+    return arr.sort((a, b) => {
+      const ya = (a.metrics?.div_yield_12m ?? a.div_yield_12m) || 0;
+      const yb = (b.metrics?.div_yield_12m ?? b.div_yield_12m) || 0;
+      return (ya - yb) * dir || b.total_score - a.total_score;
+    });
+  }
+  if (mode === "score_asc") {
+    return arr.sort((a, b) => a.total_score - b.total_score);
+  }
+  return arr.sort((a, b) => b.total_score - a.total_score);
+}
+
+function setTop6Sort(mode) {
+  state.top6Sort = ["score", "ytd_desc", "div_desc"].includes(mode) ? mode : "score";
+  document.getElementById("btnTop6Score")?.classList.toggle("active", state.top6Sort === "score");
+  document.getElementById("btnTop6Ytd")?.classList.toggle("active", state.top6Sort === "ytd_desc");
+  document.getElementById("btnTop6Div")?.classList.toggle("active", state.top6Sort === "div_desc");
+  renderFundsView();
+}
+
+const VALID_FUND_SORTS = ["score_desc", "score_asc", "ytd_desc", "ytd_asc", "ret1y_desc", "ret1y_asc", "div_desc", "div_asc"];
+
+function setFundSort(mode) {
+  const normalized = mode === "score" ? "score_desc" : mode;
+  state.fundSort = VALID_FUND_SORTS.includes(normalized) ? normalized : "score_desc";
+  const sel = document.getElementById("fundSortSelect");
+  if (sel && sel.value !== state.fundSort) sel.value = state.fundSort;
+  syncFundSortHeaders();
+  renderFundTable();
+}
+
+function toggleFundColSort(col) {
+  const descKey = `${col}_desc`;
+  const ascKey = `${col}_asc`;
+  const next = state.fundSort === descKey ? ascKey : descKey;
+  setFundSort(next);
+}
+
+function syncFundSortHeaders() {
+  const mode = state.fundSort === "score" ? "score_desc" : state.fundSort;
+  const cols = [
+    { key: "ytd", th: "thSortYtd", mob: "mobSortYtd", arr: "mobSortYtdArr" },
+    { key: "ret1y", th: "thSort1y", mob: "mobSort1y", arr: "mobSort1yArr" },
+    { key: "div", th: "thSortDiv", mob: "mobSortDiv", arr: "mobSortDivArr" },
+    { key: "score", th: "thSortScore", mob: "mobSortScore", arr: "mobSortScoreArr" }
+  ];
+  cols.forEach(c => {
+    const isDesc = mode === `${c.key}_desc`;
+    const isAsc = mode === `${c.key}_asc`;
+    const isAct = isDesc || isAsc;
+    const thEl = document.getElementById(c.th);
+    if (thEl) {
+      thEl.classList.toggle("sorted", isAct);
+      thEl.classList.toggle("sorted-desc", isDesc);
+      thEl.classList.toggle("sorted-asc", isAsc);
+      thEl.setAttribute("aria-sort", isDesc ? "descending" : isAsc ? "ascending" : "none");
+    }
+    const mobBtn = document.getElementById(c.mob);
+    if (mobBtn) mobBtn.classList.toggle("active", isAct);
+    const arrEl = document.getElementById(c.arr);
+    if (arrEl) arrEl.textContent = isDesc ? "↓" : isAsc ? "↑" : "⇅";
+  });
+}
+
+function getTop6Funds() {
+  let scored = getCurrentPlanFundsScored().filter(f => f.is_active && f.nav !== null);
+  if (state.top6Sort === "ytd_desc") {
+    scored = sortFundsByMode(scored, "ytd_desc");
+  } else if (state.top6Sort === "div_desc") {
+    scored = sortFundsByMode(scored, "div_desc");
+  } else {
+    if (state.clientGoal === "income") {
+      const incPool = scored.filter(f => ((f.metrics?.div_yield_12m ?? f.div_yield_12m ?? 0) >= 4.0) || f.is_dividend);
+      if (incPool.length >= 6) scored = incPool;
+    } else if (state.clientGoal === "shield") {
+      const shieldPool = scored.filter(f => {
+        const p = decodeFundProfile(f);
+        return p.rNum <= 2 || f.sector_code === "cash" || f.sector_code === "bond" || f.sector_code === "multi";
+      });
+      if (shieldPool.length >= 6) scored = shieldPool;
+    }
+  }
+  const diversify = state.top6Sort === "score" && (document.getElementById("chkDiversifyTop6")?.checked ?? true);
   if (!diversify) return scored.slice(0, 6);
   const picks = [];
   const secCount = {};
@@ -2726,11 +2881,32 @@ function renderFundsView() {
     growth: pick({ sc: "趋势成长", tc: "趨勢成長", en: "High Growth" }),
     shield: pick({ sc: "避险停泊", tc: "避險停泊", en: "Safe Harbor" })
   };
-  document.getElementById("top6Title").textContent = pick({
-    sc: `${planLabel} (${state.currentPlan}) · 「${goalLabels[state.clientGoal] || ""}」Top 6 核心精选`,
-    tc: `${planLabel} (${state.currentPlan}) · 「${goalLabels[state.clientGoal] || ""}」Top 6 核心精選`,
-    en: `${planLabel} (${state.currentPlan}) · ${goalLabels[state.clientGoal] || ""} Top 6 Picks`
-  });
+  const sortTitleSuffix = state.top6Sort === "ytd_desc"
+    ? pick({ sc: "🔥 今年涨幅榜 Top 6（由高到低）", tc: "🔥 今年升幅榜 Top 6（由高到低）", en: "🔥 Top 6 YTD Leaders (High → Low)" })
+    : state.top6Sort === "div_desc"
+    ? pick({ sc: "💰 年化派息榜 Top 6（由高到低）", tc: "💰 年化派息榜 Top 6（由高到低）", en: "💰 Top 6 Dividend Yields (High → Low)" })
+    : pick({
+      sc: `「${goalLabels[state.clientGoal] || ""}」Top 6 核心精选`,
+      tc: `「${goalLabels[state.clientGoal] || ""}」Top 6 核心精選`,
+      en: `${goalLabels[state.clientGoal] || ""} Top 6 Picks`
+    });
+  document.getElementById("top6Title").textContent = `${planLabel} (${state.currentPlan}) · ${sortTitleSuffix}`;
+  const top6SubEl = document.getElementById("top6SubText");
+  if (top6SubEl) {
+    top6SubEl.textContent = state.top6Sort === "ytd_desc"
+      ? pick({
+        sc: "直接按今年以来（YTD 含息总回报）由高到低直排，直观呈现今年表现最强的已真算基金（点击「03 · 全量基金库」可查看完整 YTD 排行榜）",
+        tc: "直接按今年以來（YTD 含息總回報）由高到低直排，直觀呈現今年表現最強的已真算基金（點擊「03 · 全量基金庫」可查看完整 YTD 排行榜）",
+        en: "Ranked strictly by Year-to-Date (YTD) Total Return from highest to lowest across verified funds (open 03 · Full Fund Library for the full YTD ranking)"
+      })
+      : state.top6Sort === "div_desc"
+      ? pick({
+        sc: "按 AXA 官方 12 个月年化派息率由高到低直排，快速锁定高息现金流主力基金",
+        tc: "按 AXA 官方 12 個月年化派息率由高到低直排，快速鎖定高息現金流主力基金",
+        en: "Ranked strictly by AXA official 12M annualized dividend yield from highest to lowest"
+      })
+      : t("top6Sub");
+  }
   document.getElementById("explorerTitle").textContent = pick({
     sc: `第二步：${planLabel} · 按 5 大资产篮子逛全量基金库`,
     tc: `第二步：${planLabel} · 按 5 大資產籃子逛全量基金庫`,
@@ -2753,15 +2929,27 @@ function renderFundsView() {
     const prof = decodeFundProfile(f);
     const isCmp = state.compareList.includes(f.fund_id);
     const r1yTot = verified ? fmtPct(m.ret_1y) : t("clickCompute");
-    const r1yPr = verified ? fmtPct(m.ret_1y_price ?? m.ret_1y) : "--";
+    const hasYtd = verified && typeof m.ret_ytd === "number" && Number.isFinite(m.ret_ytd);
+    const rYtdStr = hasYtd ? fmtPct(m.ret_ytd) : "--";
+    const rYtdCls = hasYtd ? (m.ret_ytd >= 0 ? "text-up" : "text-down") : "muted";
     const divYldVal = (m && m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
     const divYldStr = divYldVal > 0 ? `${divYldVal.toFixed(1)}%` : "0%";
     const vol = verified && m.ann_vol !== null ? `${m.ann_vol}%` : "--";
     const mdd = verified && m.max_dd !== null ? `${m.max_dd}%` : "--";
     const r1yCls = verified && m.ret_1y !== null ? (m.ret_1y >= 0 ? "text-up" : "text-down") : "muted";
-    const prCls = verified && (m.ret_1y_price ?? m.ret_1y) !== null ? ((m.ret_1y_price ?? m.ret_1y) >= 0 ? "text-up" : "text-down") : "muted";
     const primaryNm = getFundPrimaryName(f);
     const subNm = state.lang === "en" ? getManagerName(f) : f.name_en;
+    const isYtdMode = state.top6Sort === "ytd_desc";
+    const isDivMode = state.top6Sort === "div_desc";
+    const ringVal = isYtdMode && hasYtd ? rYtdStr : (isDivMode && divYldVal > 0 ? divYldStr : f.total_score);
+    const ringCap = isYtdMode && hasYtd ? t("msYtd") : (isDivMode && divYldVal > 0 ? t("msDivYield") : t("scoreCap"));
+    const ringCls = isYtdMode && hasYtd ? rYtdCls : "";
+    const ringStyle = isDivMode && divYldVal > 0 ? ' style="color:var(--gold-text);"' : "";
+    const firstStatHtml = isYtdMode
+      ? `<div><div class="ms-k" style="color:var(--blue-text); font-weight:700;">${t("msYtd")}</div><div class="ms-v mono ${rYtdCls}">${rYtdStr}</div></div>
+         <div><div class="ms-k">${t("msTotal1y")}</div><div class="ms-v mono ${r1yCls}">${r1yTot}</div></div>`
+      : `<div><div class="ms-k">${t("msTotal1y")}</div><div class="ms-v mono ${r1yCls}">${r1yTot}</div></div>
+         <div><div class="ms-k">${t("msYtd")}</div><div class="ms-v mono ${rYtdCls}">${rYtdStr}</div></div>`;
 
     return `
       <div class="pick-card">
@@ -2769,8 +2957,8 @@ function renderFundsView() {
           <div class="pick-top">
             <span class="rank-badge">TOP ${idx + 1} · ${escHtml(f.fund_id)}</span>
             <div class="score-ring">
-              <div class="score-num mono">${f.total_score}</div>
-              <div class="score-cap">${t("scoreCap")}</div>
+              <div class="score-num mono ${ringCls}"${ringStyle}>${ringVal}</div>
+              <div class="score-cap">${ringCap}</div>
             </div>
           </div>
           <div class="pick-name">${escHtml(primaryNm)}</div>
@@ -2786,8 +2974,7 @@ function renderFundsView() {
         </div>
 
         <div class="mini-stats cols-5">
-          <div><div class="ms-k">${t("msTotal1y")}</div><div class="ms-v mono ${r1yCls}">${r1yTot}</div></div>
-          <div><div class="ms-k">${t("msPrice1y")}</div><div class="ms-v mono ${prCls}">${r1yPr}</div></div>
+          ${firstStatHtml}
           <div><div class="ms-k">${t("msDivYield")}</div><div class="ms-v mono" style="color:${divYldVal >= 4 ? "var(--gold-text)" : "var(--text-2)"};">${divYldStr}</div></div>
           <div><div class="ms-k">${t("msVol")}</div><div class="ms-v mono">${vol}</div></div>
           <div><div class="ms-k">${t("msMdd")}</div><div class="ms-v mono text-down">${mdd}</div></div>
@@ -2889,7 +3076,7 @@ function renderFundTable() {
 
   const all = getCurrentPlanFundsScored();
   const activeBucketObj = state.shelfBucket !== "all" ? SHELF_BUCKETS.find(b => b.id === state.shelfBucket) : null;
-  const filtered = all.filter(f => {
+  const filteredRaw = all.filter(f => {
     if (activeOnly && !f.is_active) return false;
     if (highDivOnly && ((f.metrics?.div_yield_12m ?? f.div_yield_12m ?? 0) < 4.0)) return false;
     if (divOnly && !f.is_dividend) return false;
@@ -2902,39 +3089,89 @@ function renderFundTable() {
     }
     return true;
   });
+  const filtered = sortFundsByMode(filteredRaw, state.fundSort);
+  const sortSel = document.getElementById("fundSortSelect");
+  if (sortSel && sortSel.value !== state.fundSort) sortSel.value = state.fundSort;
+  syncFundSortHeaders();
 
   const activeCnt = all.filter(x => x.is_active).length;
   const cntBadge = document.getElementById("subTabExplorerCnt");
   if (cntBadge) cntBadge.textContent = `(${activeCnt})`;
   const verifiedCnt = all.filter(f => f.metrics && f.metrics.verified_history).length;
+  const filteredVerifiedCnt = filtered.filter(f => f.metrics && f.metrics.verified_history).length;
   const divMatchedCnt = all.filter(f => (f.div_yield_12m || 0) > 0).length;
   const bucketTag = activeBucketObj ? ` · ${activeBucketObj.icon} ${activeBucketObj[state.lang] || activeBucketObj.sc}` : "";
+  const isYtdSort = state.fundSort === "ytd_desc" || state.fundSort === "ytd_asc";
+  const is1ySort = state.fundSort === "ret1y_desc" || state.fundSort === "ret1y_asc";
+  const isDivSort = state.fundSort === "div_desc" || state.fundSort === "div_asc";
+  const isScoreSort = state.fundSort === "score_desc" || state.fundSort === "score_asc";
+  const dirLabel = state.fundSort.endsWith("_asc")
+    ? pick({ sc: "由低到高", tc: "由低到高", en: "Low → High" })
+    : pick({ sc: "由高到低", tc: "由高到低", en: "High → Low" });
+  const sortNote = isYtdSort
+    ? pick({
+      sc: ` · 已按今年 YTD ${dirLabel}排序（前 ${filteredVerifiedCnt} 只已真算；其余点击「深度真算」后自动加入排行）`,
+      tc: ` · 已按今年 YTD ${dirLabel}排序（前 ${filteredVerifiedCnt} 隻已真算；其餘點擊「深度真算」後自動加入排行）`,
+      en: ` · Sorted by YTD ${dirLabel} (${filteredVerifiedCnt} verified ranked first; click Deep Quant on others to rank)`
+    })
+    : is1ySort
+    ? pick({
+      sc: ` · 已按含息 1Y ${dirLabel}排序（前 ${filteredVerifiedCnt} 只已真算）`,
+      tc: ` · 已按含息 1Y ${dirLabel}排序（前 ${filteredVerifiedCnt} 隻已真算）`,
+      en: ` · Sorted by 1Y Total ${dirLabel} (${filteredVerifiedCnt} verified ranked first)`
+    })
+    : isDivSort
+    ? pick({
+      sc: ` · 已按年化派息率 ${dirLabel}排序`,
+      tc: ` · 已按年化派息率 ${dirLabel}排序`,
+      en: ` · Sorted by Div Yield ${dirLabel}`
+    })
+    : state.fundSort === "score_asc"
+    ? pick({ sc: " · 已按五维总分由低到高排序", tc: " · 已按五維總分由低到高排序", en: " · Sorted by 5D Score Low → High" })
+    : "";
   document.getElementById("explorerMeta").textContent = pick({
-    sc: `共 ${all.length} 只基金（在售 ${activeCnt} 只 · 已真算含息历史 ${verifiedCnt} 只 · 含官方派息记录 ${divMatchedCnt} 只）${bucketTag} · 当前显示 ${filtered.length} 只`,
-    tc: `共 ${all.length} 隻基金（在售 ${activeCnt} 隻 · 已真算含息歷史 ${verifiedCnt} 隻 · 含官方派息記錄 ${divMatchedCnt} 隻）${bucketTag} · 當前顯示 ${filtered.length} 隻`,
-    en: `${all.length} total funds (${activeCnt} active · ${verifiedCnt} verified Total Return · ${divMatchedCnt} official dividend feeds)${bucketTag} · Showing ${filtered.length}`
+    sc: `共 ${all.length} 只基金（在售 ${activeCnt} 只 · 已真算含息历史 ${verifiedCnt} 只 · 含官方派息记录 ${divMatchedCnt} 只）${bucketTag} · 当前显示 ${filtered.length} 只${sortNote}`,
+    tc: `共 ${all.length} 隻基金（在售 ${activeCnt} 隻 · 已真算含息歷史 ${verifiedCnt} 隻 · 含官方派息記錄 ${divMatchedCnt} 隻）${bucketTag} · 當前顯示 ${filtered.length} 隻${sortNote}`,
+    en: `${all.length} total funds (${activeCnt} active · ${verifiedCnt} verified Total Return · ${divMatchedCnt} official dividend feeds)${bucketTag} · Showing ${filtered.length}${sortNote}`
   });
 
+  const showRankBadge = state.fundSort === "ytd_desc" || state.fundSort === "ret1y_desc" || state.fundSort === "div_desc";
   const tbody = document.getElementById("fundTableBody");
-  tbody.innerHTML = filtered.slice(0, 220).map(f => {
+  tbody.innerHTML = filtered.slice(0, 220).map((f, idx) => {
     const m = f.metrics;
     const verified = m && m.verified_history;
-    const sec = getSectorName(f);
-    const docUrl = getDocUrl(f);
+    const hasYtd = verified && typeof m.ret_ytd === "number" && Number.isFinite(m.ret_ytd);
     const prof = decodeFundProfile(f);
     const isCmp = state.compareList.includes(f.fund_id);
     const primaryNm = getFundPrimaryName(f);
     const subLine = state.lang === "en" ? getManagerName(f) : `${f.name_en} · ${getManagerName(f)}`;
     const yld = (m && m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
-    const quantCell = verified
-      ? `<span class="mono ${m.ret_1y >= 0 ? "text-up" : "text-down"}" style="font-weight:700;">${t("msTotal1y")} ${fmtPct(m.ret_1y)}</span>
-         <div class="muted mono" style="font-size:11px;">${pick({ sc: "净值", tc: "淨值", en: "Px" })} ${fmtPct(m.ret_1y_price ?? m.ret_1y)} · ${yld > 0 ? `<span style="color:var(--gold-text);">${pick({ sc: "息", tc: "息", en: "Div" })} ${yld.toFixed(1)}%</span>` : pick({ sc: "0%息", tc: "0%息", en: "0% Div" })} · Vol ${m.ann_vol}%</div>`
-      : `${yld > 0 ? `<span class="mono" style="color:var(--gold-text); font-weight:700;">💰 ${yld.toFixed(1)}%</span><div class="muted" style="font-size:11px;">${t("clickComputeLong")}</div>` : `<span class="muted" style="font-size:12px;">${t("clickComputeLong")}</span>`}`;
+
+    const ytdCell = hasYtd
+      ? `<span class="mono ${m.ret_ytd >= 0 ? "text-up" : "text-down"}" style="font-weight:${isYtdSort ? 800 : 700}; font-size:${isYtdSort ? "13.5px" : "13px"};">${fmtPct(m.ret_ytd)}</span>
+         ${typeof m.ret_ytd_price === "number" && Math.abs(m.ret_ytd_price - m.ret_ytd) >= 0.2 ? `<div class="muted mono" style="font-size:10.5px;">${pick({ sc: "净值", tc: "淨值", en: "Px" })} ${fmtPct(m.ret_ytd_price)}</div>` : ""}`
+      : `<span class="muted" style="font-size:11.5px; cursor:pointer;" onclick="openFundModal('${f.fund_id}')">${verified ? "--" : t("clickCompute")}</span>`;
+
+    const ret1yCell = verified
+      ? `<span class="mono ${m.ret_1y >= 0 ? "text-up" : "text-down"}" style="font-weight:${is1ySort ? 800 : 700}; font-size:${is1ySort ? "13.5px" : "13px"};">${fmtPct(m.ret_1y)}</span>
+         <div class="muted mono" style="font-size:10.5px;">Vol ${m.ann_vol}%</div>`
+      : `<span class="muted" style="font-size:11.5px; cursor:pointer;" onclick="openFundModal('${f.fund_id}')">${t("clickCompute")}</span>`;
+
+    const divCell = yld > 0
+      ? `<span class="mono" style="color:var(--gold-text); font-weight:${isDivSort ? 800 : 700}; font-size:${isDivSort ? "13.5px" : "13px"};">${yld.toFixed(1)}%</span>
+         <div class="muted" style="font-size:10.5px;">12M ${t("divShort")}</div>`
+      : (f.is_dividend
+        ? `<span class="muted" style="font-size:11.5px;">${t("divTag")}</span>`
+        : `<span class="muted mono" style="font-size:12px;">0%</span>`);
+
+    const rankPrefix = showRankBadge && (state.fundSort === "div_desc" ? yld > 0 : verified)
+      ? `<span class="mono" style="display:inline-block; margin-right:5px; padding:1px 5px; border-radius:5px; font-size:10.5px; background:rgba(37,99,235,0.14); color:var(--blue-text);">#${idx + 1}</span>`
+      : "";
 
     return `
       <tr>
         <td class="mono" style="font-weight:700; color:var(--blue-text);">
-          ${escHtml(f.fund_id)}
+          ${rankPrefix}${escHtml(f.fund_id)}
           <div style="font-size:10.5px; color:${f.is_active ? "var(--green-text)" : "var(--text-3)"};">${f.is_active ? t("statusActive") : t("statusClosed")}</div>
         </td>
         <td>
@@ -2953,8 +3190,10 @@ function renderFundTable() {
           <div class="mono" style="font-weight:700;">${escHtml(f.ccy)} ${f.nav !== null ? fmtNum(f.nav, 4) : "--"}</div>
           <div class="muted mono" style="font-size:11px;">${f.valuation_date || "--"}</div>
         </td>
-        <td class="td-num">${quantCell}</td>
-        <td class="td-num">
+        <td class="td-num ${isYtdSort ? "col-sorted" : ""}">${ytdCell}</td>
+        <td class="td-num ${is1ySort ? "col-sorted" : ""}">${ret1yCell}</td>
+        <td class="td-num ${isDivSort ? "col-sorted" : ""}">${divCell}</td>
+        <td class="td-num ${isScoreSort ? "col-sorted" : ""}">
           <span class="mono" style="font-size:15px; font-weight:800; color:${verified ? "var(--green-text)" : "var(--text-1)"};">${f.total_score}</span>
         </td>
         <td class="td-num" style="white-space:nowrap;">
@@ -2969,13 +3208,17 @@ function renderFundTable() {
   // Render zero-horizontal-scroll Native Mobile Fund Card Stream (<= 768px)
   const mobList = document.getElementById("fundMobileList");
   if (mobList) {
-    mobList.innerHTML = filtered.slice(0, 120).map(f => {
+    mobList.innerHTML = filtered.slice(0, 120).map((f, idx) => {
       const m = f.metrics || {};
       const verified = !!m.verified_history;
+      const hasYtd = verified && typeof m.ret_ytd === "number" && Number.isFinite(m.ret_ytd);
       const prof = decodeFundProfile(f);
       const isCmp = state.compareList.includes(f.fund_id);
       const primaryNm = getFundPrimaryName(f);
       const yld = (m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
+      const ytdHtml = hasYtd
+        ? `<span class="${m.ret_ytd >= 0 ? "text-up" : "text-down"}">${fmtPct(m.ret_ytd)}</span>`
+        : `<span class="muted">${verified ? "--" : t("clickCompute")}</span>`;
       const r1yHtml = verified
         ? `<span class="${m.ret_1y >= 0 ? "text-up" : "text-down"}">${fmtPct(m.ret_1y)}</span>`
         : `<span class="muted">${t("clickCompute")}</span>`;
@@ -2983,10 +3226,21 @@ function renderFundTable() {
         ? `<span style="color:var(--gold-text);">${yld.toFixed(1)}%</span>`
         : `<span class="muted">0%</span>`;
       const axaUrl = getAxaPageUrl(f);
+      const mobRankTag = showRankBadge && (state.fundSort === "div_desc" ? yld > 0 : verified)
+        ? `<span class="mono" style="font-size:11px; font-weight:800; padding:1px 6px; border-radius:5px; background:rgba(37,99,235,0.14); color:var(--blue-text);">#${idx + 1}</span>`
+        : "";
+      const mobMetricsHtml = isYtdSort
+        ? `<div><div class="f-mob-m-lbl" style="color:var(--blue-text); font-weight:700;">${t("msYtd")}</div><div class="f-mob-m-val mono">${ytdHtml}</div></div>
+           <div><div class="f-mob-m-lbl">${t("msTotal1y")}</div><div class="f-mob-m-val mono">${r1yHtml}</div></div>
+           <div><div class="f-mob-m-lbl">${t("msDivYield")}</div><div class="f-mob-m-val mono">${yldHtml}</div></div>`
+        : `<div><div class="f-mob-m-lbl">${t("msTotal1y")}</div><div class="f-mob-m-val mono">${r1yHtml}</div></div>
+           <div><div class="f-mob-m-lbl">${t("msYtd")}</div><div class="f-mob-m-val mono">${ytdHtml}</div></div>
+           <div><div class="f-mob-m-lbl">${t("msDivYield")}</div><div class="f-mob-m-val mono">${yldHtml}</div></div>`;
       return `
         <div class="f-mob-card">
           <div class="f-mob-head">
             <div class="f-mob-tags">
+              ${mobRankTag}
               <span class="mono" style="font-size:12px; font-weight:700; color:var(--blue-text);">${escHtml(f.fund_id)}</span>
               <span class="risk-pill ${prof.riskMap.cls}">${escHtml(prof.riskMap[state.lang] || prof.riskMap.sc)}</span>
               ${getReturnStyleBadge(f)}
@@ -2995,12 +3249,10 @@ function renderFundTable() {
           </div>
           <div>
             <div class="f-mob-name">${escHtml(primaryNm)}</div>
-            <div class="f-mob-sub">${escHtml(getManagerName(f))} · ${escHtml(prof.oneLiner)}</div>
+            <div class="f-mob-sub">${escHtml(getManagerName(f))} · NAV ${escHtml(f.ccy)} ${f.nav !== null ? fmtNum(f.nav, 2) : "--"} · ${escHtml(prof.oneLiner)}</div>
           </div>
           <div class="f-mob-metrics">
-            <div><div class="f-mob-m-lbl">${t("msTotal1y")}</div><div class="f-mob-m-val mono">${r1yHtml}</div></div>
-            <div><div class="f-mob-m-lbl">${t("msDivYield")}</div><div class="f-mob-m-val mono">${yldHtml}</div></div>
-            <div><div class="f-mob-m-lbl">NAV (${escHtml(f.ccy)})</div><div class="f-mob-m-val mono">${f.nav !== null ? fmtNum(f.nav, 2) : "--"}</div></div>
+            ${mobMetricsHtml}
           </div>
           <div class="f-mob-actions">
             <button type="button" class="btn sm primary" onclick="openFundModal('${f.fund_id}')">${t("btnDeepShort")}</button>

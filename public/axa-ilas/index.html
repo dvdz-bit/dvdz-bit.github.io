@@ -865,6 +865,70 @@
     }
     tr:hover td { background: rgba(37, 99, 235, 0.08); }
     .td-num { text-align: right; white-space: nowrap; }
+    th.th-sort {
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    th.th-sort:hover { color: #fff; background: rgba(37, 99, 235, 0.16); }
+    th.th-sort.sorted { color: var(--axa-sky); background: rgba(37, 99, 235, 0.14); }
+    .th-sort-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+      padding: 0;
+      width: 100%;
+    }
+    .sort-arrows {
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1;
+      gap: 1px;
+      font-size: 7.5px;
+      vertical-align: middle;
+    }
+    .sort-arrows .arr-up, .sort-arrows .arr-dn {
+      opacity: 0.30;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+    th.th-sort:hover .sort-arrows .arr-up,
+    th.th-sort:hover .sort-arrows .arr-dn { opacity: 0.58; }
+    th.th-sort.sorted-asc .sort-arrows .arr-up { opacity: 1; color: var(--axa-sky); }
+    th.th-sort.sorted-desc .sort-arrows .arr-dn { opacity: 1; color: var(--axa-sky); }
+    td.col-sorted { background: rgba(37, 99, 235, 0.055); }
+    .mob-sort-bar {
+      display: none;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .mob-sort-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-inset);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mob-sort-pill.active {
+      border-color: var(--axa-sky);
+      background: rgba(37, 99, 235, 0.16);
+      color: var(--axa-sky);
+    }
 
     /* Copywriting Studio */
     .copy-layout {
@@ -1454,6 +1518,13 @@
     html[data-theme="light"] tr:hover td {
       background: #f0f7ff;
     }
+    html[data-theme="light"] th.th-sort:hover { color: #00008f; background: #e2e8f0; }
+    html[data-theme="light"] th.th-sort.sorted { color: #00008f; background: #e0e7ff; }
+    html[data-theme="light"] th.th-sort.sorted-asc .sort-arrows .arr-up,
+    html[data-theme="light"] th.th-sort.sorted-desc .sort-arrows .arr-dn { color: #00008f; }
+    html[data-theme="light"] td.col-sorted { background: rgba(0, 0, 143, 0.035); }
+    html[data-theme="light"] .mob-sort-pill { background: #ffffff; border-color: rgba(15, 23, 42, 0.12); color: #334155; }
+    html[data-theme="light"] .mob-sort-pill.active { border-color: #00008f; background: #eff6ff; color: #00008f; }
     html[data-theme="light"] .channel-btn {
       background: #ffffff;
       border-color: rgba(15, 23, 42, 0.10);
@@ -2230,6 +2301,7 @@
     @media (max-width: 768px) {
       #fundTableWrap { display: none; }
       .fund-mobile-list { display: flex; }
+      .mob-sort-bar { display: flex; }
     }
 
     /* ==================== INTERACTIVE PORTFOLIO SIMULATOR MODAL ==================== */
@@ -2884,12 +2956,19 @@
         <div class="card-header">
           <div>
             <div class="card-title">🏆 <span id="top6Title">当前计划 Top 6 核心精选</span></div>
-            <div class="card-sub" data-i18n="top6Sub">默认启用「跨赛道分散约束」，并优先纳入已完成真实历史净值真算的基金（点击任意基金可现场拉取历史净值加入真算池）</div>
+            <div class="card-sub" id="top6SubText" data-i18n="top6Sub">默认启用「跨赛道分散约束」，并优先纳入已完成真实历史净值真算的基金（点击任意基金可现场拉取历史净值加入真算池）</div>
           </div>
-          <label class="check-label">
-            <input type="checkbox" id="chkDiversifyTop6" checked onchange="renderFundsView()" />
-            <span data-i18n="chkDivTop6">跨赛道分散约束（每赛道最多 2 只）</span>
-          </label>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+            <div class="seg" role="group" aria-label="Top 6 Sort Mode">
+              <button type="button" id="btnTop6Score" class="active" onclick="setTop6Sort('score')" data-i18n="top6SortScore">五维综合分</button>
+              <button type="button" id="btnTop6Ytd" onclick="setTop6Sort('ytd_desc')" data-i18n="top6SortYtd">🔥 今年涨幅 YTD ↓</button>
+              <button type="button" id="btnTop6Div" onclick="setTop6Sort('div_desc')" data-i18n="top6SortDiv">💰 派息率 ↓</button>
+            </div>
+            <label class="check-label">
+              <input type="checkbox" id="chkDiversifyTop6" checked onchange="renderFundsView()" />
+              <span data-i18n="chkDivTop6">跨赛道分散约束（每赛道最多 2 只）</span>
+            </label>
+          </div>
         </div>
         <div class="picks-grid" id="top6Grid"></div>
       </div>
@@ -3142,6 +3221,16 @@
 
         <div class="filter-bar">
           <input id="searchInput" class="search-input" type="text" placeholder="搜索基金代码 / 中英文名 / 基金公司（如 聯博、貝萊德、PIMCO、科技、派息、HKD）..." oninput="renderFundTable()" />
+          <select id="fundSortSelect" class="bench-select" style="padding:8px 11px; font-size:12.5px; font-weight:600;" aria-label="Fund Sort Order" onchange="setFundSort(this.value)">
+            <option value="score_desc" data-i18n="sortScore">排序：五维综合分（高→低）</option>
+            <option value="score_asc" data-i18n="sortScoreAsc">五维综合分（低→高）</option>
+            <option value="ytd_desc" data-i18n="sortYtdDesc">🔥 今年涨幅 YTD（高→低）</option>
+            <option value="ytd_asc" data-i18n="sortYtdAsc">今年涨幅 YTD（低→高）</option>
+            <option value="ret1y_desc" data-i18n="sort1yDesc">📈 近 1 年含息（高→低）</option>
+            <option value="ret1y_asc" data-i18n="sort1yAsc">近 1 年含息（低→高）</option>
+            <option value="div_desc" data-i18n="sortDivDesc">💰 年化派息率（高→低）</option>
+            <option value="div_asc" data-i18n="sortDivAsc">年化派息率（低→高）</option>
+          </select>
           <label class="check-label"><input type="checkbox" id="chkActiveOnly" checked onchange="renderFundTable()" /> <span data-i18n="chkActive">仅看在售活跃</span></label>
           <label class="check-label"><input type="checkbox" id="chkHighDivOnly" onchange="renderFundTable()" /> <span data-i18n="chkHighDiv">仅看吃分红 (≥4%)</span></label>
           <label class="check-label"><input type="checkbox" id="chkDivOnly" onchange="renderFundTable()" /> <span data-i18n="chkDiv">仅看派息份额</span></label>
@@ -3149,6 +3238,13 @@
         </div>
 
         <div class="chips" id="sectorChips"></div>
+
+        <div class="mob-sort-bar" id="mobSortBar">
+          <button type="button" class="mob-sort-pill active" id="mobSortScore" onclick="toggleFundColSort('score')"><span data-i18n="thScore">五维总分</span> <span class="mono" id="mobSortScoreArr">↓</span></button>
+          <button type="button" class="mob-sort-pill" id="mobSortYtd" onclick="toggleFundColSort('ytd')"><span data-i18n="thYtd">今年 YTD</span> <span class="mono" id="mobSortYtdArr">⇅</span></button>
+          <button type="button" class="mob-sort-pill" id="mobSort1y" onclick="toggleFundColSort('ret1y')"><span data-i18n="th1YCol">含息 1Y</span> <span class="mono" id="mobSort1yArr">⇅</span></button>
+          <button type="button" class="mob-sort-pill" id="mobSortDiv" onclick="toggleFundColSort('div')"><span data-i18n="thDiv">派息率</span> <span class="mono" id="mobSortDivArr">⇅</span></button>
+        </div>
 
         <div class="table-wrap" id="fundTableWrap">
           <table>
@@ -3158,8 +3254,18 @@
                 <th data-i18n="thName">基金名称 / 管理人</th>
                 <th data-i18n="thSector">赛道 / 特征</th>
                 <th class="td-num" data-i18n="thNav">最新净值 / 估值日</th>
-                <th class="td-num" data-i18n="th1Y">近1年 / 波动率 / 回撤</th>
-                <th class="td-num" data-i18n="thScore">五维总分</th>
+                <th class="td-num th-sort" id="thSortYtd" onclick="toggleFundColSort('ytd')" title="点击切换高→低 / 低→高">
+                  <button type="button" class="th-sort-btn"><span data-i18n="thYtd">今年 YTD</span><span class="sort-arrows" aria-hidden="true"><span class="arr-up">▲</span><span class="arr-dn">▼</span></span></button>
+                </th>
+                <th class="td-num th-sort" id="thSort1y" onclick="toggleFundColSort('ret1y')" title="点击切换高→低 / 低→高">
+                  <button type="button" class="th-sort-btn"><span data-i18n="th1YCol">含息 1Y</span><span class="sort-arrows" aria-hidden="true"><span class="arr-up">▲</span><span class="arr-dn">▼</span></span></button>
+                </th>
+                <th class="td-num th-sort" id="thSortDiv" onclick="toggleFundColSort('div')" title="点击切换高→低 / 低→高">
+                  <button type="button" class="th-sort-btn"><span data-i18n="thDiv">派息率</span><span class="sort-arrows" aria-hidden="true"><span class="arr-up">▲</span><span class="arr-dn">▼</span></span></button>
+                </th>
+                <th class="td-num th-sort sorted sorted-desc" id="thSortScore" onclick="toggleFundColSort('score')" title="点击切换高→低 / 低→高">
+                  <button type="button" class="th-sort-btn"><span data-i18n="thScore">五维总分</span><span class="sort-arrows" aria-hidden="true"><span class="arr-up">▲</span><span class="arr-dn">▼</span></span></button>
+                </th>
                 <th class="td-num" data-i18n="thAction">按需深拉 & 官方单张</th>
               </tr>
             </thead>
@@ -3561,7 +3667,7 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
   <div id="toast" class="toast"></div>
 
   <!-- Optional offline snapshot fallback -->
-  <script src="./initial_data.js?v=202612201950"></script>
-  <script src="./app.js?v=202612201950"></script>
+  <script src="./initial_data.js?v=202612221435"></script>
+  <script src="./app.js?v=202612221435"></script>
 </body>
 </html>
