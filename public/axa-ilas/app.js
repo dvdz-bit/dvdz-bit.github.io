@@ -84,6 +84,7 @@ const I18N = {
     synQuote: "投连险不是拿来像炒股一样追涨杀跌——无论您 20 岁起步还是 40 岁规划，它都是保险体系的进阶工具：前期靠「全球基金增值」把本金池滚大，中后期靠「高息派息」帮您分担医疗续保、危疾供款或退休现金流。",
     synScMedical: "自愿医保 / 医疗险续保",
     synScCiLife: "危疾 / 人寿保费接棒",
+    synScSavings: "储蓄险期供协同",
     synScRetire: "退休被动现金流",
     synScEdu: "教育金 / 自由定制",
     synLblAge: "1. 投保起步年龄（18–60 岁浮动）",
@@ -109,6 +110,8 @@ const I18N = {
     btnSynWechat: "微信复盘此规划",
     chSynergy: "🛡️ 保单协同破冰科普（医疗/危疾→投连险）",
     chSynergySub: "跳出炒股思维，讲透「增值×分红」双引擎养保单",
+    chDualAxa: "🤝 安盛双单协同话术（投连险 × 储蓄险）",
+    chDualAxaSub: "不做二选一对比，讲透「投连险出息 × 储蓄险传承」组合打法",
     chObjection: "🎯 一对一异议破解话术（风控 & 储蓄险对比）",
     chObjectionSub: "回应“怕波动风险大”及“为什么不只买储蓄险”",
     simModalTitle: "AXA 组合配置模拟器 & 横向对比",
@@ -400,6 +403,7 @@ const I18N = {
     synQuote: "投連險唔係拎嚟當股票追升殺跌——無論您 20 歲起步定係 40 歲規劃，佢都係保險體系嘅進階工具：前期靠「環球基金增值」將本金池滾大，中後期靠「高息派息」幫您分擔醫療續保、危疾供款或退休現金流。",
     synScMedical: "自願醫保 / 醫療險續保",
     synScCiLife: "危疾 / 人壽保費接棒",
+    synScSavings: "儲蓄險期供協同",
     synScRetire: "退休被動現金流",
     synScEdu: "教育金 / 自由訂製",
     synLblAge: "1. 投保起步年齡（18–60 歲浮動）",
@@ -425,6 +429,8 @@ const I18N = {
     btnSynWechat: "微信覆盤此規劃",
     chSynergy: "🛡️ 保單協同破冰科普（醫療/危疾→投連險）",
     chSynergySub: "跳出炒股思維，講透「增值×分紅」雙引擎養保單",
+    chDualAxa: "🤝 安盛雙單協同話術（投連險 × 儲蓄險）",
+    chDualAxaSub: "不做二選一對比，講透「投連險出息 × 儲蓄險傳承」組合打法",
     chObjection: "🎯 一對一異議破解話術（風控 & 儲蓄險對比）",
     chObjectionSub: "回應「怕波動風險大」及「點解唔只買儲蓄險」",
     simModalTitle: "AXA 組合配置模擬器 & 橫向對比",
@@ -716,6 +722,7 @@ const I18N = {
     synQuote: "An AXA ILAS isn't built for short-term stock picking—whether starting in your 20s or 40s, Engine 1 (Global Growth) enlarges your capital pool early, while Engine 2 (Dividend Income) helps fund rising medical renewals, CI/Life premiums, or retirement cashflow later.",
     synScMedical: "VHIS / Medical Renewals",
     synScCiLife: "CI / Life Premium Offset",
+    synScSavings: "Savings Plan Co-Funding",
     synScRetire: "Retirement Cashflow",
     synScEdu: "Education / Custom",
     synLblAge: "1. Starting Age (Flexible 18–60)",
@@ -741,6 +748,8 @@ const I18N = {
     btnSynWechat: "Review Plan on WeChat",
     chSynergy: "🛡️ Policy Synergy Icebreaker (Medical/CI → ILAS)",
     chSynergySub: "Reframe ILAS beyond stock picking via Growth × Dividend dual-engine",
+    chDualAxa: "🤝 AXA Dual-Policy Playbook (ILAS × Savings)",
+    chDualAxaSub: "Zero vs-comparison — frame ILAS cashflow & multi-currency savings as one cohesive portfolio",
     chObjection: "🎯 1-on-1 Objection Playbook (Risk & Savings Comparison)",
     chObjectionSub: "Answer volatility worries and 'Why not just a savings plan?'",
     simModalTitle: "AXA Portfolio Simulator & Comparison",
@@ -5127,6 +5136,33 @@ const SYN_SCENES = {
       ]
     }
   },
+  savings: {
+    defaultInfl: 0.0,
+    horizonMin: 22,
+    lbl: { sc: "2. 协同储蓄险年缴保费（例：多元货币储蓄险如盛利 II · HKD）", tc: "2. 協同儲蓄險年繳保費（例：多元貨幣儲蓄險如盛利 II · HKD）", en: "2. Annual Multi-Currency Savings Premium (e.g., WealthAhead II · HKD)" },
+    presets: [
+      { v: 40000, sc: "稳健起步 $40k/年", tc: "穩健起步 $40k/年", en: "Starter $40k/yr" },
+      { v: 80000, sc: "中产传承 $80k/年", tc: "中產傳承 $80k/年", en: "Core $80k/yr" },
+      { v: 160000, sc: "高净值配置 $160k/年", tc: "高淨值配置 $160k/年", en: "Private $160k/yr" }
+    ],
+    steps: {
+      sc: [
+        ["引擎 ① ｜ 投连险先蓄水、建全球资产池", "通过 AXA 投连险配置全球一线公募基金，前期积累弹性与本金规模，为家庭保单组合建立活水底座。"],
+        ["引擎 ② ｜ 派息现金流辅助承接储蓄险期供", "开启安盛高息派息基金模式，用周期性派息协助分担安盛多元货币储蓄险（如现行旗舰盛利 II）的年缴期供压力。"],
+        ["双单共生 ｜ 活水现金流 × 长线传承并存", "储蓄险供满后专注多元货币长线复利与跨代传承，投连险继续保留流动性与派息能力，两张安盛保单相辅相成。"]
+      ],
+      tc: [
+        ["引擎 ① ｜ 投連險先蓄水、建環球資產池", "透過 AXA 投連險配置環球一線公募基金，前期累積彈性與本金規模，為家庭保單組合建立活水底座。"],
+        ["引擎 ② ｜ 派息現金流輔助承接儲蓄險期供", "開啟安盛高息派息基金模式，以週期性派息協助分擔安盛多元貨幣儲蓄險（如現行旗艦盛利 II）的年繳期供壓力。"],
+        ["雙單共生 ｜ 活水現金流 × 長線傳承並存", "儲蓄險供滿後專注多元貨幣長線複利與跨代傳承，投連險繼續保留流動性與派息能力，兩張安盛保單相輔相成。"]
+      ],
+      en: [
+        ["Engine 1 · Build the Global ILAS Pool", "Build a flexible global mutual-fund pool inside AXA ILAS early on to create a liquid capital and income base."],
+        ["Engine 2 · Co-Fund Multi-Currency Savings", "Activate AXA dividend sleeves so ongoing distributions help cushion annual premiums on an AXA multi-currency savings plan (e.g., flagship WealthAhead II)."],
+        ["Dual-Policy Harmony · Cashflow + Legacy", "Once the savings plan is paid up, it compounds for multi-currency legacy while your ILAS keeps delivering flexible liquidity and income—working together rather than competing."]
+      ]
+    }
+  },
   edu: {
     defaultInfl: 4.0,
     horizonMin: 22,
@@ -5168,10 +5204,12 @@ function setSynScene(sceneId) {
   if (!state.synergy.switchUserEdited) {
     state.synergy.switchYears = sceneId === "retire"
       ? Math.max(8, Math.min(25, 60 - state.synergy.age))
+      : sceneId === "savings"
+      ? 6
       : (state.synergy.age < 30 ? 18 : (state.synergy.age < 40 ? 12 : 10));
   }
-  ["medical", "cilife", "retire", "edu"].forEach(k => {
-    const id = k === "medical" ? "synScMedical" : k === "cilife" ? "synScCiLife" : k === "retire" ? "synScRetire" : "synScEdu";
+  ["medical", "cilife", "savings", "retire", "edu"].forEach(k => {
+    const id = k === "medical" ? "synScMedical" : k === "cilife" ? "synScCiLife" : k === "savings" ? "synScSavings" : k === "retire" ? "synScRetire" : "synScEdu";
     document.getElementById(id)?.classList.toggle("active", k === sceneId);
   });
   const slInfl = document.getElementById("synSlInfl");
@@ -5362,8 +5400,12 @@ function computePolicySynergyProjection(cfg) {
       rE = age < 45 ? Math.max(0, gBase - 0.01) : (age < 60 ? gBase + 0.005 : (age < 75 ? gBase + 0.01 : Math.max(0.035, gBase - 0.02)));
     }
     E = t === 1 ? cfg.targetAnnual : E * (1 + rE);
-    // For CI/Life fixed premium mode, assume fixed payment obligation lasts 20 years then stops
-    const activeExp = (cfg.scene === "cilife" && t > 20) ? 0 : E;
+    // For CI/Life fixed premium mode (20Y) or Savings co-funding window (10Y fixed premium cycle after switch)
+    const activeExp = (cfg.scene === "cilife" && t > 20)
+      ? 0
+      : (cfg.scene === "savings" && t > cfg.switchYears + 10)
+      ? 0
+      : E;
     const C = (cfg.payMode === "regular" && t <= cfg.payYears) ? cfg.annualContrib : 0;
     totalPaid += C;
 
@@ -5666,9 +5708,9 @@ function openWechatForSynergy() {
   const cfg = state.synergy;
   const proj = computePolicySynergyProjection(cfg);
   const sceneName = pick({
-    sc: cfg.scene === "medical" ? "自愿医保/医疗险续保" : cfg.scene === "cilife" ? "危疾/人寿保费接棒" : cfg.scene === "retire" ? "退休被动现金流" : "教育金/定制目标",
-    tc: cfg.scene === "medical" ? "自願醫保/醫療險續保" : cfg.scene === "cilife" ? "危疾/人壽保費接棒" : cfg.scene === "retire" ? "退休被動現金流" : "教育金/訂製目標",
-    en: cfg.scene === "medical" ? "Medical Renewal Offset" : cfg.scene === "cilife" ? "CI/Life Premium Offset" : cfg.scene === "retire" ? "Retirement Cashflow" : "Education / Custom"
+    sc: cfg.scene === "medical" ? "自愿医保/医疗险续保" : cfg.scene === "cilife" ? "危疾/人寿保费接棒" : cfg.scene === "savings" ? "储蓄险期供协同" : cfg.scene === "retire" ? "退休被动现金流" : "教育金/定制目标",
+    tc: cfg.scene === "medical" ? "自願醫保/醫療險續保" : cfg.scene === "cilife" ? "危疾/人壽保費接棒" : cfg.scene === "savings" ? "儲蓄險期供協同" : cfg.scene === "retire" ? "退休被動現金流" : "教育金/訂製目標",
+    en: cfg.scene === "medical" ? "Medical Renewal Offset" : cfg.scene === "cilife" ? "CI/Life Premium Offset" : cfg.scene === "savings" ? "Savings Plan Co-Funding" : cfg.scene === "retire" ? "Retirement Cashflow" : "Education / Custom"
   });
   const payStr = cfg.payMode === "regular"
     ? `HK$${fmtNum(cfg.annualContrib, 0)}/yr × ${cfg.payYears}Y`
@@ -5684,8 +5726,8 @@ function openWechatForSynergy() {
 /* ---------------- TAB 3: TRILINGUAL COPYWRITING STUDIO ---------------- */
 function selectChannel(ch) {
   state.channel = ch;
-  ["chWechat", "chWhatsapp", "chArticle", "chVip", "chSynergy", "chObjection"].forEach(id => document.getElementById(id)?.classList.remove("active"));
-  const map = { wechat: "chWechat", whatsapp: "chWhatsapp", article: "chArticle", vip: "chVip", synergy: "chSynergy", objection: "chObjection" };
+  ["chWechat", "chWhatsapp", "chArticle", "chVip", "chSynergy", "chDualAxa", "chObjection"].forEach(id => document.getElementById(id)?.classList.remove("active"));
+  const map = { wechat: "chWechat", whatsapp: "chWhatsapp", article: "chArticle", vip: "chVip", synergy: "chSynergy", dual_axa: "chDualAxa", objection: "chObjection" };
   document.getElementById(map[ch])?.classList.add("active");
   regenerateCopy();
 }
@@ -5726,7 +5768,9 @@ function regenerateCopy() {
 
   let text = "";
   if (state.lang === "sc") {
-    if (state.channel === "synergy") {
+    if (state.channel === "dual_axa") {
+      text = `【安盛私行双单配置思路 · 为什么投连险与储蓄险不是“二选一”，而是“1+1 > 2”？】\n\n很多朋友在做香港家庭资产规划时，都会同时关注安盛的两大核心工具——AXA 投连险（如「${planName}」）与安盛多元货币分红储蓄险（如现行旗舰「盛利 II」）。其实它们在家庭资产负债表里承担的是完全互补的角色，没有谁更好或替代谁，合在一起才能把「当下活水」和「长远传承」同时照顾到位：\n\n1）AXA 投连险负责「全球基金弹性 + 前期高频派息活水」：\n• 100% 透明直投全球一线公募基金（贝莱德、富达、联博、摩根等），可随经济周期灵活调整赛道；\n• 前期即可按需启动派息基金池（当前「${planName}」代表派息选项：${topIncome3 || "多只月派息债基与高息股基"}），产生持续现金流，既能补贴医疗续保，也能在相当程度上协助分担储蓄险的年缴期供压力。\n\n2）AXA 多元货币储蓄险（如盛利 II）负责「长线平滑复利 + 跨代传承底座」：\n• 支持多元货币转换、保单价值锁定与无限次更换被保人，并可通过财富管家功能预设长期定期分派；\n• 专注帮家庭把中长期底仓稳稳锁住，不必操心日常市场波动。\n\n3）组合协同的实战好处：\n• 短期看，投连险为您提供灵活现金流与全球进攻机会；\n• 长期看，两张安盛保单并行复利——一张管“活水与弹性”，一张管“锁息与传承”，彼此承托、互不冲突。\n\n如果您希望结合自己的现金流节奏，看看「AXA 投连险 + 多元货币储蓄险」按什么比例协同搭配最顺手，欢迎随时私信，我帮您做一份专属组合测算与官方计划书对照。`;
+    } else if (state.channel === "synergy") {
       text = `【为什么懂规划的人，配完基础保障后，往往会顺手每年供一份「AXA 投连险」？】\n\n无论您是 20 多岁刚入职场，还是 30–40 岁成家立业，配置自愿医保（VHIS）、高端医疗或长期危疾险时，多半都会遇到同一个现实问题：医疗保费随年龄与医疗通胀越往后越贵（从早期每年几千一万，到中后期两三万甚至五六万+），长期靠工资硬扛压力不小。\n\n不少人把投连险（ILAS）狭隘理解成“拿保单炒股”，其实它真正的核心价值是家庭保单里的「增值 × 分红双引擎」：\n1）引擎① 前期靠「增值」把本金池滚大：趁年轻/收入黄金期每年期缴供款，借道 AXA 安盛「${planName}」配置全球一线公募基金，靠时间把本金雪球做大；\n2）引擎② 中后期靠「分红」稳稳承接保费与现金流：等医疗续保爬升至高位、或进入退休阶段时，灵活转换至安盛高息派息基金，用放大后的本金池持续派息，大幅缓释医疗/危疾保费或补充退休生活费；\n3）更关键的一点：医疗险是纯消费，交完归零；但用投连险双引擎去养保单，未来账户里的本金资产依然有机会留给自己和家人。\n\n当前 AXA「${planName}」官方派息池代表选项：${topIncome3 || "联博/安盛/富兰克林等多只月派息选项"}。\n\n如果您想按自己真实的年龄和保费水平，测算每年期缴多少、以及「派息打 75 折」保守压力测试下的承接比例，随时把年龄发我，1 分钟跑份可视化测算表供您参考。`;
     } else if (state.channel === "objection") {
       text = `【一对一高阶面谈 · 投连险两大高频异议破解话术】\n\n━━ 异议 1：「投连险风险太大了吧？我就想买稳一点的保险，不想像炒股一样提心吊胆。」 ━━\n• 先共情：“您这个顾虑非常理性——如果买投连险只是为了追涨杀跌，确实太累也没必要。”\n• 切换双引擎视角：“但我们用每年期缴 + 分阶段配置，完全不需要择时盯盘：前期定投平摊成本，挑安盛库里的 R2–R3 稳健平衡与核心基金把本金池滚大；等 10–15 年后医疗/保障保费贵起来了，再一键转进稳健美元派息债基收息承接。前面靠时间平抑波动，后面靠派息提供现金流。”\n• 压测托底：“我们可以直接点开「保守压测 ×75%」——扣完保单费用、再假设增值与派息都打七五折，看看最不利市况下依然能帮您分担多少保费，心中有底再做决定。”\n\n━━ 异议 2：「那我直接买传统分红储蓄险来交医疗保费不行吗？」 ━━\n• 保持客观：“完全可以，如果您极度排斥任何净值波动，传统储蓄险可以作为超长期稳健底仓，两者并不冲突。”\n• 点透投连险三大进阶优势：\n  ① 底层 100% 透明：直投联博、贝莱德、摩根等全球一线公募基金，每日净值与官方派息记录公开可查，告别分红黑盒；\n  ② 两段式自由切换：前期享受全球资产增值放大本金池，中期无需漫长锁定期即可灵活切换高息现金流，精准卡位 45–55 岁保费爬坡窗口；\n  ③ 一单多用：同一份 AXA「${planName}」既可承接医疗续保、接棒危疾供款，也能无缝转为退休月度被动现金流。`;
@@ -5740,7 +5784,9 @@ function regenerateCopy() {
       text = `[客户称呼] 您好，\n\n趁着这周刚更新完 AXA「${planName}」全量基金的最新净值与历史回撤数据，给您做一份简短的持仓检视提醒：\n\n当前 10 年期美债收益率位于 ${fmtNum(tn?.price)}%，美股（纳指 ${fmtPct(ndx?.chg_pct)}）与港股（恒指 ${fmtPct(hsi?.chg_pct)}）节奏分化明显。如果您的保单组合超过半年未做再平衡，单一资产权重可能已经偏离最初设定的风险目标。\n\n近期定量模型中综合夏普与抗跌表现靠前的代表基金供您参考：\n${topLines}\n\n如果您希望查看具体某只基金近 1-2 年相对大盘（标普 500 / 恒指）的净值走势与最大回撤测算，回复我基金名称或发我最新保单截图即可，我整理好发您。`;
     }
   } else if (state.lang === "tc") {
-    if (state.channel === "synergy") {
+    if (state.channel === "dual_axa") {
+      text = `【安盛私行雙單配置思路 · 點解投連險同儲蓄險唔係「二選一」，而係「1+1 > 2」？】\n\n好多香港同跨境客戶做家庭資產規劃時，都會同時睇安盛兩大核心工具——AXA 投連險（如「${planName}」）同安盛多元貨幣分紅儲蓄險（如現行旗艦「盛利 II」）。其實兩者喺家庭資產配置入面各司其職、相輔相成，完全無話邊隻取代邊隻：\n\n1）AXA 投連險負責「環球基金彈性 + 前期高頻派息活水」：\n• 透明直投環球一線公募基金（貝萊德、富達、聯博、摩根等），可隨宏觀週期靈活調整賽道；\n• 前期已可按需開啟派息基金池（當前「${planName}」代表派息選項：${topIncome3 || "多隻月派息債基與高息股基"}），持續產生現金流，既可緩釋醫療續保，亦可喺相當程度上協助分擔儲蓄險嘅年繳期供壓力。\n\n2）AXA 多元貨幣儲蓄險（如盛利 II）負責「長線平滑複利 + 跨代傳承底座」：\n• 支援多元貨幣轉換、保單價值鎖定及無限次更換被保人，配合財富管家預設長遠定期分派；\n• 專注幫家庭鎖實中長期穩健底倉，唔使日日操心市場短線起伏。\n\n3）雙單協同嘅實戰好處：\n• 一張管「活水現金流與進攻彈性」，一張管「長線鎖息與跨代傳承」，兩張安盛保單並行複利、彼此承托。\n\n如果想按您自己嘅現金流節奏，度身睇下「AXA 投連險 + 多元貨幣儲蓄險」點樣配搭最順手，隨時搵我，我幫您整理專屬情景測算同官方建議書參考。`;
+    } else if (state.channel === "synergy") {
       text = `【點解識規劃嘅人，配完基礎保障之後，往往會順手每年供多份「AXA 投連險」？】\n\n無論您係 20 幾歲啱啱出身，定係 30–40 歲家庭主力，買自願醫保（VHIS）、高端醫療或長期危疾險時，多半都有同一個現實隱憂：醫療保費隨年齡同醫療通脹越後越貴，長期靠主動人工硬頂壓力唔細。\n\n唔少人以為投連險（ILAS）只係「拎保單去炒股」，其實佢真正嘅進階價值係家庭保單嘅「增值 × 分紅雙引擎」：\n1）引擎① 前期靠「增值」滾大本金池：趁保費尚平或收入黃金期每年期繳供款，透過 AXA「${planName}」配置環球一線公募基金，靠時間將本金雪球做大；\n2）引擎② 中後期靠「分紅」承接保費與現金流：等醫療續保爬升至高位或臨近退休時，靈活轉換至安盛高息派息基金，用放大咗嘅本金池持續派息，大幅緩釋醫療/危疾保費或補充退休現金流；\n3）本金留存傳承：醫療險屬純消費、交完歸零，但以投連險雙引擎去養保單，未來帳戶本金資產仍有機會留畀自己同屋企人。\n\n當前 AXA「${planName}」官方派息池代表選項：${topIncome3 || "聯博/安盛/富蘭克林等多隻月派息選項"}。\n\n想按您實際年齡同保費水平，試算每年期繳幾多、以及「派息打 75 折」保守壓測結果？隨時搵我，1 分鐘跑份圖表畀您參考。`;
     } else if (state.channel === "objection") {
       text = `【一對一高階面談 · 投連險兩大高頻異議破解話術】\n\n━━ 異議 1：「投連險風險太大，我只想買穩陣啲嘅保險，唔想好似炒股咁日日睇市。」 ━━\n• 先共情：「您嘅顧慮好合理——如果買投連險只係為咗短炒博升幅，確實無必要。」\n• 切換雙引擎視角：「但如果用每年期繳 + 分階段配置，完全唔使估頂摸底：前期定投平攤成本，揀安盛庫內 R2–R3 穩健平衡與核心基金滾大本金池；等 10–15 年後醫療保費貴起嚟，再一鍵轉入穩健美元派息債基收息承接。前面靠時間平抑波動，後面靠派息提供現金流。」\n• 壓測托底：「可以直接開『保守壓測 ×75%』，扣完保單費用、再假設增值同派息都打七五折，睇清最保守情況下依然能幫您分擔幾多。」\n\n━━ 異議 2：「咁我直接買傳統分紅儲蓄險交醫療保費唔得咩？」 ━━\n• 保持客觀：「當然可以，若您完全唔接受任何淨值波動，儲蓄險可作超長期穩健底倉，兩者並不衝突。」\n• 點透投連險三大進階優勢：\n  ① 底層 100% 透明：直投聯博、貝萊德、摩根等環球公募基金，每日淨值與官方派息公開可查；\n  ② 兩段式靈活切換：前期捕捉環球增值放大本金，中期無需漫長鎖定期即可靈活切換高息現金流；\n  ③ 一單多用：同一份 AXA「${planName}」可兼顧醫療續保、危疾接棒與退休被動現金流。`;
@@ -5754,7 +5800,9 @@ function regenerateCopy() {
       text = `[客戶稱呼] 您好，\n\n趁著今個星期剛更新完 AXA「${planName}」全量基金的最新淨值與歷史回撤數據，為您送上一份簡短的持倉檢視提醒：\n\n目前 10 年期美債收益率位於 ${fmtNum(tn?.price)}%，美股（納指 ${fmtPct(ndx?.chg_pct)}）與港股（恆指 ${fmtPct(hsi?.chg_pct)}）節奏分化明顯。如您的保單組合超過半年未作再平衡，單一資產權重可能已偏離最初設定的風險目標。\n\n近期定量模型中綜合夏普與抗跌表現靠前的代表基金供您參考：\n${topLines}\n\n如您想查閱個別基金近 1-2 年相對大市（標普 500 / 恆指）的淨值走勢與最大回撤測算，隨時回覆基金名稱或最新保單截圖即可，我整理好發給您。`;
     }
   } else {
-    if (state.channel === "synergy") {
+    if (state.channel === "dual_axa") {
+      text = `[AXA Dual-Policy Wealth Architecture · Why ILAS & Multi-Currency Savings Work Better Together]\n\nWhen structuring a Hong Kong family wealth plan with AXA, clients often explore both AXA ILAS (e.g., "${planName}") and AXA multi-currency participating savings plans (such as our current flagship WealthAhead II). Rather than viewing them as an either-or choice, institutional planners pair them as two complementary pillars:\n\n1) AXA ILAS — Global Market Agility & Active Income Engine:\n• Transparent direct access to top-tier global mutual funds (BlackRock, Fidelity, AB, J.P. Morgan) with flexible switching across market cycles.\n• Can activate monthly distributing sleeves early on (sample options in "${planName}": ${topIncome3 || "leading monthly USD income funds"}) to generate ongoing cashflow—helping cushion medical renewals or co-fund savings plan premiums.\n\n2) AXA Multi-Currency Savings (e.g., WealthAhead II) — Long-Term Compounding & Legacy Anchor:\n• Built for multi-currency optionality, policy value locking, wealth-manager scheduled payouts, and multi-generational succession.\n• Quietly compounds a resilient long-horizon base without requiring active market monitoring.\n\n3) 1 + 1 > 2 Portfolio Synergy:\n• Together, one AXA policy delivers active liquidity and global upside while the other anchors multi-currency compounding and family legacy—two integrated engines serving different stages of life.\n\nHappy to map out a tailored dual-policy cashflow illustration alongside official AXA benefit illustrations based on your timeline.`;
+    } else if (state.channel === "synergy") {
       text = `[Why Smart Policyholders Pair Protection Plans with an Annual-Contribution AXA ILAS]\n\nWhether you are in your 20s starting your career or in your 30s–40s supporting a family, medical insurance (VHIS / high-end medical) and long-term CI plans share a universal reality: renewal premiums climb steeply with age and medical inflation.\n\nViewing an ILAS as short-term stock trading misses its real lifecycle purpose—it is a Growth × Dividend Dual Engine for your family's protection stack:\n1) Engine 1 (Capital Growth): Contribute annually during your prime earning years into institutional global funds inside AXA "${planName}" (AB, BlackRock, J.P. Morgan, Fidelity) to enlarge your capital pool.\n2) Engine 2 (Dividend Cashflow): When medical renewals or retirement needs kick in, rotate flexibly into income-distributing sleeves so payouts from your enlarged capital help cushion renewal bills or fund monthly retirement income—while aiming to preserve underlying capital.\n\nSample official income options in AXA "${planName}": ${topIncome3 || "leading monthly USD income & dividend sleeves"}.\n\nHappy to run a quick, fee-adjusted projection (including a 75% conservative stress test) tailored to your exact age and policy goals.`;
     } else if (state.channel === "objection") {
       text = `[1-on-1 Advisory Playbook · Addressing Top 2 ILAS Objections]\n\n━━ Objection 1: "Isn't an ILAS too volatile? I want steady insurance, not stock trading." ━━\n• Empathize: "That's a completely sensible concern—an ILAS shouldn't be treated like short-term market timing."\n• Reframe via Dual Engine: "With annual regular contributions, dollar-cost averaging smooths entry volatility across R2–R3 balanced/core global funds early on. Later, when rising medical bills arrive, you can switch into steady USD income bond funds so distributions do the heavy lifting."\n• Stress-Test Proof: "Let's flip on the Conservative ×75% Stress Test right here—even after deducting estimated annual policy fees and cutting assumed returns by 25%, you can see clearly how much bill relief and capital remain."\n\n━━ Objection 2: "Why not just use a traditional participating savings plan?" ━━\n• Stay Objective: "Traditional par plans work well as ultra-low-volatility, long-horizon anchors—the two complement rather than conflict."\n• Highlight 3 ILAS Advantages:\n  1) Full Transparency: Direct exposure to published institutional mutual funds with daily NAVs and official payout records—no black-box bonuses.\n  2) Two-Phase Flexibility: Capture global equity/balanced upside early, then pivot into monthly dividend cashflow without waiting 15–20 years for high surrender liquidity.\n  3) Multi-Goal Utility: One AXA "${planName}" wrapper can adapt from medical renewal funding to CI premium offset or retirement income.`;

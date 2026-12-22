@@ -3379,6 +3379,7 @@
         <div class="syn-scene-bar" id="synSceneBar">
           <button type="button" class="syn-scene-btn active" id="synScMedical" onclick="setSynScene('medical')" data-i18n="synScMedical">自愿医保 / 医疗险续保</button>
           <button type="button" class="syn-scene-btn" id="synScCiLife" onclick="setSynScene('cilife')" data-i18n="synScCiLife">危疾 / 人寿保费接棒</button>
+          <button type="button" class="syn-scene-btn" id="synScSavings" onclick="setSynScene('savings')" data-i18n="synScSavings">储蓄险期供协同</button>
           <button type="button" class="syn-scene-btn" id="synScRetire" onclick="setSynScene('retire')" data-i18n="synScRetire">退休被动现金流</button>
           <button type="button" class="syn-scene-btn" id="synScEdu" onclick="setSynScene('edu')" data-i18n="synScEdu">教育金 / 自由定制</button>
         </div>
@@ -3711,6 +3712,10 @@
             <button class="channel-btn" id="chSynergy" onclick="selectChannel('synergy')">
               <strong data-i18n="chSynergy">🛡️ 保单协同破冰科普（医疗/危疾→投连险）</strong>
               <span data-i18n="chSynergySub">跳出炒股思维，讲透「增值×分红」双引擎养保单</span>
+            </button>
+            <button class="channel-btn" id="chDualAxa" onclick="selectChannel('dual_axa')">
+              <strong data-i18n="chDualAxa">🤝 安盛双单协同话术（投连险 × 储蓄险）</strong>
+              <span data-i18n="chDualAxaSub">不做二选一对比，讲透「投连险出息 × 储蓄险传承」组合打法</span>
             </button>
             <button class="channel-btn" id="chObjection" onclick="selectChannel('objection')">
               <strong data-i18n="chObjection">🎯 一对一异议破解话术（风控 & 储蓄险对比）</strong>
@@ -4062,6 +4067,6 @@ python3 ~/Documents/AXA-ILAS-Research/scripts/sync_axa_cache.py
 
   <!-- Optional offline snapshot fallback -->
   <script src="./initial_data.js?v=202612221715"></script>
-  <script src="./app.js?v=202612221715"></script>
+  <script src="./app.js?v=202612221950"></script>
 </body>
 </html>
