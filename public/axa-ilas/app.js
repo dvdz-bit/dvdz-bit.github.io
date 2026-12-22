@@ -2718,6 +2718,9 @@ function getTop6Funds() {
   } else if (state.top6Sort === "div_desc") {
     scored = sortFundsByMode(scored, "div_desc");
   } else {
+    // Prefer funds with mature >= 60 trading-day track records so brand-new 3-day launches don't skew Core Top 6
+    const maturePool = scored.filter(f => !f.metrics?.is_frozen && (f.metrics?.points_count || 0) >= 60);
+    if (maturePool.length >= 6) scored = maturePool;
     if (state.clientGoal === "income") {
       const incPool = scored.filter(f => ((f.metrics?.div_yield_12m ?? f.div_yield_12m ?? 0) >= 4.0) || f.is_dividend);
       if (incPool.length >= 6) scored = incPool;
@@ -2980,15 +2983,20 @@ function renderFundsView() {
     const docUrl = getDocUrl(f);
     const prof = decodeFundProfile(f);
     const isCmp = state.compareList.includes(f.fund_id);
-    const r1yTot = verified ? fmtPct(m.ret_1y) : t("clickCompute");
-    const hasYtd = verified && typeof m.ret_ytd === "number" && Number.isFinite(m.ret_ytd);
-    const rYtdStr = hasYtd ? fmtPct(m.ret_ytd) : "--";
-    const rYtdCls = hasYtd ? (m.ret_ytd >= 0 ? "text-up" : "text-down") : "muted";
+    const r1yVal = (m && typeof m.ret_1y === "number" && Number.isFinite(m.ret_1y)) ? m.ret_1y : 0;
+    const r1yTot = fmtPct(r1yVal);
+    const r1yLbl = m?.is_short_history
+      ? pick({ sc: `成立 ${m.points_count}日`, tc: `成立 ${m.points_count}日`, en: `Since Launch (${m.points_count}d)` })
+      : (m?.is_frozen ? pick({ sc: "暂停估值", tc: "暫停估值", en: "Suspended" }) : t("msTotal1y"));
+    const hasYtd = m && typeof m.ret_ytd === "number" && Number.isFinite(m.ret_ytd);
+    const rYtdVal = hasYtd ? m.ret_ytd : 0;
+    const rYtdStr = fmtPct(rYtdVal);
+    const rYtdCls = rYtdVal > 0 ? "text-up" : (rYtdVal < 0 ? "text-down" : "muted");
     const divYldVal = (m && m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
     const divYldStr = divYldVal > 0 ? `${divYldVal.toFixed(1)}%` : "0%";
-    const vol = verified && m.ann_vol !== null ? `${m.ann_vol}%` : "--";
-    const mdd = verified && m.max_dd !== null ? `${m.max_dd}%` : "--";
-    const r1yCls = verified && m.ret_1y !== null ? (m.ret_1y >= 0 ? "text-up" : "text-down") : "muted";
+    const vol = m && typeof m.ann_vol === "number" ? `${m.ann_vol}%` : "0%";
+    const mdd = m && typeof m.max_dd === "number" ? `${m.max_dd}%` : "0%";
+    const r1yCls = r1yVal > 0 ? "text-up" : (r1yVal < 0 ? "text-down" : "muted");
     const primaryNm = getFundPrimaryName(f);
     const subNm = state.lang === "en" ? getManagerName(f) : f.name_en;
     const isYtdMode = state.top6Sort === "ytd_desc";
@@ -2999,8 +3007,8 @@ function renderFundsView() {
     const ringStyle = isDivMode && divYldVal > 0 ? ' style="color:var(--gold-text);"' : "";
     const firstStatHtml = isYtdMode
       ? `<div><div class="ms-k" style="color:var(--blue-text); font-weight:700;">${t("msYtd")}</div><div class="ms-v mono ${rYtdCls}">${rYtdStr}</div></div>
-         <div><div class="ms-k">${t("msTotal1y")}</div><div class="ms-v mono ${r1yCls}">${r1yTot}</div></div>`
-      : `<div><div class="ms-k">${t("msTotal1y")}</div><div class="ms-v mono ${r1yCls}">${r1yTot}</div></div>
+         <div><div class="ms-k">${r1yLbl}</div><div class="ms-v mono ${r1yCls}">${r1yTot}</div></div>`
+      : `<div><div class="ms-k">${r1yLbl}</div><div class="ms-v mono ${r1yCls}">${r1yTot}</div></div>
          <div><div class="ms-k">${t("msYtd")}</div><div class="ms-v mono ${rYtdCls}">${rYtdStr}</div></div>`;
 
     const thirdStatHtml = (isDivMode || divYldVal >= 4)
@@ -3212,15 +3220,21 @@ function renderFundTable() {
     const subLine = state.lang === "en" ? getManagerName(f) : `${f.name_en} · ${getManagerName(f)}`;
     const yld = (m && m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
 
-    const ytdCell = hasYtd
-      ? `<span class="mono ${m.ret_ytd >= 0 ? "text-up" : "text-down"}" style="font-weight:${isYtdSort ? 800 : 700}; font-size:${isYtdSort ? "13.5px" : "13px"};">${fmtPct(m.ret_ytd)}</span>
-         ${typeof m.ret_ytd_price === "number" && Math.abs(m.ret_ytd_price - m.ret_ytd) >= 0.2 ? `<div class="muted mono" style="font-size:10.5px;">${pick({ sc: "净值", tc: "淨值", en: "Px" })} ${fmtPct(m.ret_ytd_price)}</div>` : ""}`
-      : `<span class="muted" style="font-size:11.5px; cursor:pointer;" onclick="openFundModal('${f.fund_id}')">${verified ? "--" : t("clickCompute")}</span>`;
+    const ytdVal = (m && typeof m.ret_ytd === "number" && Number.isFinite(m.ret_ytd)) ? m.ret_ytd : 0;
+    const ytdCls = ytdVal > 0 ? "text-up" : (ytdVal < 0 ? "text-down" : "muted");
+    const ytdSub = m?.is_frozen
+      ? `<div class="muted" style="font-size:10.5px;">${pick({ sc: "暂停估值", tc: "暫停估值", en: "Suspended" })}</div>`
+      : (typeof m?.ret_ytd_price === "number" && Math.abs(m.ret_ytd_price - ytdVal) >= 0.2 ? `<div class="muted mono" style="font-size:10.5px;">${pick({ sc: "净值", tc: "淨值", en: "Px" })} ${fmtPct(m.ret_ytd_price)}</div>` : "");
+    const ytdCell = `<span class="mono ${ytdCls}" style="font-weight:${isYtdSort ? 800 : 700}; font-size:${isYtdSort ? "13.5px" : "13px"};">${fmtPct(ytdVal)}</span>${ytdSub}`;
 
-    const ret1yCell = verified
-      ? `<span class="mono ${m.ret_1y >= 0 ? "text-up" : "text-down"}" style="font-weight:${is1ySort ? 800 : 700}; font-size:${is1ySort ? "13.5px" : "13px"};">${fmtPct(m.ret_1y)}</span>
-         <div class="muted mono" style="font-size:10.5px;">Vol ${m.ann_vol}%</div>`
-      : `<span class="muted" style="font-size:11.5px; cursor:pointer;" onclick="openFundModal('${f.fund_id}')">${t("clickCompute")}</span>`;
+    const r1yVal = (m && typeof m.ret_1y === "number" && Number.isFinite(m.ret_1y)) ? m.ret_1y : 0;
+    const r1yCls = r1yVal > 0 ? "text-up" : (r1yVal < 0 ? "text-down" : "muted");
+    const r1ySub = m?.is_frozen
+      ? `<div class="muted" style="font-size:10.5px;">${pick({ sc: "暂无变动", tc: "暫無變動", en: "Unchanged" })}</div>`
+      : (m?.is_short_history
+        ? `<div class="muted" style="font-size:10.5px;">${pick({ sc: `新发 ${m.points_count}日`, tc: `新發 ${m.points_count}日`, en: `New ${m.points_count}d` })}</div>`
+        : `<div class="muted mono" style="font-size:10.5px;">Vol ${m?.ann_vol ?? 0}%</div>`);
+    const ret1yCell = `<span class="mono ${r1yCls}" style="font-weight:${is1ySort ? 800 : 700}; font-size:${is1ySort ? "13.5px" : "13px"};">${fmtPct(r1yVal)}</span>${r1ySub}`;
 
     const divCell = yld > 0
       ? `<span class="mono" style="color:var(--gold-text); font-weight:${isDivSort ? 800 : 700}; font-size:${isDivSort ? "13.5px" : "13px"};">${yld.toFixed(1)}%</span>
@@ -3281,12 +3295,13 @@ function renderFundTable() {
       const isCmp = state.compareList.includes(f.fund_id);
       const primaryNm = getFundPrimaryName(f);
       const yld = (m.div_yield_12m !== undefined ? m.div_yield_12m : f.div_yield_12m) || 0;
-      const ytdHtml = hasYtd
-        ? `<span class="${m.ret_ytd >= 0 ? "text-up" : "text-down"}">${fmtPct(m.ret_ytd)}</span>`
-        : `<span class="muted">${verified ? "--" : t("clickCompute")}</span>`;
-      const r1yHtml = verified
-        ? `<span class="${m.ret_1y >= 0 ? "text-up" : "text-down"}">${fmtPct(m.ret_1y)}</span>`
-        : `<span class="muted">${t("clickCompute")}</span>`;
+      const ytdVal = (typeof m.ret_ytd === "number" && Number.isFinite(m.ret_ytd)) ? m.ret_ytd : 0;
+      const r1yVal = (typeof m.ret_1y === "number" && Number.isFinite(m.ret_1y)) ? m.ret_1y : 0;
+      const ytdHtml = `<span class="${ytdVal > 0 ? "text-up" : (ytdVal < 0 ? "text-down" : "muted")}">${fmtPct(ytdVal)}</span>`;
+      const r1yHtml = `<span class="${r1yVal > 0 ? "text-up" : (r1yVal < 0 ? "text-down" : "muted")}">${fmtPct(r1yVal)}</span>`;
+      const r1yMobLbl = m.is_short_history
+        ? pick({ sc: `成立 ${m.points_count}日`, tc: `成立 ${m.points_count}日`, en: `New ${m.points_count}d` })
+        : (m.is_frozen ? pick({ sc: "暂停估值", tc: "暫停估值", en: "Suspended" }) : t("msTotal1y"));
       const yldHtml = yld > 0
         ? `<span style="color:var(--gold-text);">${yld.toFixed(1)}%</span>`
         : `<span class="muted">0%</span>`;
@@ -3296,9 +3311,9 @@ function renderFundTable() {
         : "";
       const mobMetricsHtml = isYtdSort
         ? `<div><div class="f-mob-m-lbl" style="color:var(--blue-text); font-weight:700;">${t("msYtd")}</div><div class="f-mob-m-val mono">${ytdHtml}</div></div>
-           <div><div class="f-mob-m-lbl">${t("msTotal1y")}</div><div class="f-mob-m-val mono">${r1yHtml}</div></div>
+           <div><div class="f-mob-m-lbl">${r1yMobLbl}</div><div class="f-mob-m-val mono">${r1yHtml}</div></div>
            <div><div class="f-mob-m-lbl">${t("msDivYield")}</div><div class="f-mob-m-val mono">${yldHtml}</div></div>`
-        : `<div><div class="f-mob-m-lbl">${t("msTotal1y")}</div><div class="f-mob-m-val mono">${r1yHtml}</div></div>
+        : `<div><div class="f-mob-m-lbl">${r1yMobLbl}</div><div class="f-mob-m-val mono">${r1yHtml}</div></div>
            <div><div class="f-mob-m-lbl">${t("msYtd")}</div><div class="f-mob-m-val mono">${ytdHtml}</div></div>
            <div><div class="f-mob-m-lbl">${t("msDivYield")}</div><div class="f-mob-m-val mono">${yldHtml}</div></div>`;
       return `
