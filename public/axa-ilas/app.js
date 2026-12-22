@@ -122,6 +122,7 @@ const I18N = {
     btnFooterWechat: "微信咨询 / 预约组合复盘",
     wechatModalTitle: "微信咨询 · 专属组合复盘",
     wechatModalSub: "扫码或长按识别微信二维码，一对一沟通 AXA 投连险基金搭配与保单检视",
+    wechatAdvisorName: "AXA 理财规划师 · David Zhang",
     wechatScanTip: "手机端可长按图片识别二维码，或截图保存后在微信扫一扫打开",
     wechatSummaryLabel: "当前模拟组合摘要（添加后可直接粘贴发送）",
     btnCopyInquiry: "复制摘要",
@@ -437,6 +438,7 @@ const I18N = {
     btnFooterWechat: "微信諮詢 / 預約組合覆盤",
     wechatModalTitle: "微信諮詢 · 專屬組合覆盤",
     wechatModalSub: "掃碼或長按識別微信二維碼，一對一溝通 AXA 投連險基金搭配與保單檢視",
+    wechatAdvisorName: "AXA 理財規劃師 · David Zhang",
     wechatScanTip: "手機端可長按圖片識別二維碼，或截圖儲存後在微信掃一掃開啟",
     wechatSummaryLabel: "當前模擬組合摘要（新增後可直接貼上傳送）",
     btnCopyInquiry: "複製摘要",
@@ -752,6 +754,7 @@ const I18N = {
     btnFooterWechat: "WeChat · Request Portfolio Review",
     wechatModalTitle: "WeChat Consultation · Portfolio Review",
     wechatModalSub: "Scan or long-press the QR code to discuss AXA ILAS fund allocation and policy review one-on-one",
+    wechatAdvisorName: "AXA Wealth Planner · David Zhang",
     wechatScanTip: "On mobile, long-press the QR code to recognize it or save a screenshot to scan in WeChat",
     wechatSummaryLabel: "Your Simulated Portfolio Summary (Copy & Paste After Adding)",
     btnCopyInquiry: "Copy Summary",
@@ -3157,18 +3160,31 @@ function renderFundTable() {
   const dirLabel = state.fundSort.endsWith("_asc")
     ? pick({ sc: "由低到高", tc: "由低到高", en: "Low → High" })
     : pick({ sc: "由高到低", tc: "由高到低", en: "High → Low" });
+  const allVerified = filtered.length > 0 && filteredVerifiedCnt === filtered.length;
   const sortNote = isYtdSort
-    ? pick({
-      sc: ` · 已按今年 YTD ${dirLabel}排序（前 ${filteredVerifiedCnt} 只已真算；其余点击「深度真算」后自动加入排行）`,
-      tc: ` · 已按今年 YTD ${dirLabel}排序（前 ${filteredVerifiedCnt} 隻已真算；其餘點擊「深度真算」後自動加入排行）`,
-      en: ` · Sorted by YTD ${dirLabel} (${filteredVerifiedCnt} verified ranked first; click Deep Quant on others to rank)`
-    })
+    ? (allVerified
+      ? pick({
+        sc: ` · 已按今年 YTD ${dirLabel}排序（全量 ${filteredVerifiedCnt} 只均已真实核算）`,
+        tc: ` · 已按今年 YTD ${dirLabel}排序（全量 ${filteredVerifiedCnt} 隻均已真實核算）`,
+        en: ` · Sorted by YTD ${dirLabel} (all ${filteredVerifiedCnt} verified)`
+      })
+      : pick({
+        sc: ` · 已按今年 YTD ${dirLabel}排序（${filteredVerifiedCnt}/${filtered.length} 只已真实核算）`,
+        tc: ` · 已按今年 YTD ${dirLabel}排序（${filteredVerifiedCnt}/${filtered.length} 隻已真實核算）`,
+        en: ` · Sorted by YTD ${dirLabel} (${filteredVerifiedCnt}/${filtered.length} verified)`
+      }))
     : is1ySort
-    ? pick({
-      sc: ` · 已按含息 1Y ${dirLabel}排序（前 ${filteredVerifiedCnt} 只已真算）`,
-      tc: ` · 已按含息 1Y ${dirLabel}排序（前 ${filteredVerifiedCnt} 隻已真算）`,
-      en: ` · Sorted by 1Y Total ${dirLabel} (${filteredVerifiedCnt} verified ranked first)`
-    })
+    ? (allVerified
+      ? pick({
+        sc: ` · 已按含息 1Y ${dirLabel}排序（全量 ${filteredVerifiedCnt} 只均已真实核算）`,
+        tc: ` · 已按含息 1Y ${dirLabel}排序（全量 ${filteredVerifiedCnt} 隻均已真實核算）`,
+        en: ` · Sorted by 1Y Total ${dirLabel} (all ${filteredVerifiedCnt} verified)`
+      })
+      : pick({
+        sc: ` · 已按含息 1Y ${dirLabel}排序（${filteredVerifiedCnt}/${filtered.length} 只已真实核算）`,
+        tc: ` · 已按含息 1Y ${dirLabel}排序（${filteredVerifiedCnt}/${filtered.length} 隻已真實核算）`,
+        en: ` · Sorted by 1Y Total ${dirLabel} (${filteredVerifiedCnt}/${filtered.length} verified)`
+      }))
     : isDivSort
     ? pick({
       sc: ` · 已按年化派息率 ${dirLabel}排序`,
@@ -3257,7 +3273,7 @@ function renderFundTable() {
   // Render zero-horizontal-scroll Native Mobile Fund Card Stream (<= 768px)
   const mobList = document.getElementById("fundMobileList");
   if (mobList) {
-    mobList.innerHTML = filtered.slice(0, 120).map((f, idx) => {
+    mobList.innerHTML = filtered.slice(0, 220).map((f, idx) => {
       const m = f.metrics || {};
       const verified = !!m.verified_history;
       const hasYtd = verified && typeof m.ret_ytd === "number" && Number.isFinite(m.ret_ytd);
