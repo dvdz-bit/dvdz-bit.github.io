@@ -36,6 +36,7 @@ const I18N = {
     goalShieldTag: "低波避风港",
     goalShieldDesc: "优先锁定货币基金、短债与极低回撤防线，适合市场动荡期暂避风头或保守稳健资金",
     btnShowAllBuckets: "查看全部篮子",
+    btnMobFilter: "筛选",
     btnAddCompare: "对比",
     btnAddedCompare: "已选对比",
     cmpModalTitle: "⚖️ 基金横向 PK 对比（白话定位 × 风险 × 含息收益）",
@@ -350,6 +351,7 @@ const I18N = {
     goalShieldTag: "低波避風港",
     goalShieldDesc: "優先鎖定貨幣基金、短債與極低回撤防線，適合市場動盪期暫避風頭或保守穩健資金",
     btnShowAllBuckets: "查看全部籃子",
+    btnMobFilter: "篩選",
     btnAddCompare: "對比",
     btnAddedCompare: "已選對比",
     cmpModalTitle: "⚖️ 基金橫向 PK 對比（白話定位 × 風險 × 含息回報）",
@@ -664,6 +666,7 @@ const I18N = {
     goalShieldTag: "Low-Vol Shield",
     goalShieldDesc: "Prioritizes money market, short-duration bonds & ultra-low drawdown sleeves during turbulent markets",
     btnShowAllBuckets: "Show All Baskets",
+    btnMobFilter: "Filters",
     btnAddCompare: "Compare",
     btnAddedCompare: "Comparing",
     cmpModalTitle: "⚖️ Side-by-Side Fund Comparison (Plain-English Role × Risk × Total Return)",
@@ -1042,6 +1045,9 @@ const state = {
   histories: {},
   dividendsByFund: {},
   market: { items: [], fetched_iso: "--" },
+  prevMarketPrices: {},
+  marketTickDir: {},
+  mobFilterOpen: false,
   marketHistories: {},
   news: { items: [], fetched_iso: "", loading: false },
   newsExpanded: false,
@@ -1111,6 +1117,38 @@ function getTickerName(item) {
   if (state.lang === "en") return item.name_en || item.symbol;
   if (state.lang === "tc") return item.name_tc || item.name_en || item.symbol;
   return item.name_sc || item.name_tc || item.name_en || item.symbol;
+}
+
+function buildChartSkeletonHtml(caption) {
+  const heights = [38, 52, 46, 64, 58, 72, 66, 78, 70, 84, 79, 90];
+  const bars = heights.map(h => `<span class="sk-shimmer" style="height:${h}%;"></span>`).join("");
+  return `
+    <div class="sk-wrap" role="status" aria-live="polite">
+      <div class="sk-shimmer" style="height:12px; width:42%;"></div>
+      <div class="sk-chart-bars">${bars}</div>
+      <div class="sk-caption">${escHtml(caption || "")}</div>
+    </div>
+  `;
+}
+
+function toggleMobFilterDrawer() {
+  state.mobFilterOpen = !state.mobFilterOpen;
+  document.getElementById("explorerFilterDrawer")?.classList.toggle("open", state.mobFilterOpen);
+  document.getElementById("btnMobFilterDrawer")?.classList.toggle("primary", state.mobFilterOpen);
+}
+
+function updateMobFilterBadge() {
+  const badge = document.getElementById("mobFilterBadge");
+  if (!badge) return;
+  let cnt = 0;
+  if (state.shelfBucket && state.shelfBucket !== "all") cnt++;
+  if (state.sectorFilter && state.sectorFilter !== "all") cnt++;
+  if (document.getElementById("chkHighDivOnly")?.checked) cnt++;
+  if (document.getElementById("chkDivOnly")?.checked) cnt++;
+  if (document.getElementById("chkVerifiedOnly")?.checked) cnt++;
+  if (document.getElementById("chkActiveOnly") && !document.getElementById("chkActiveOnly").checked) cnt++;
+  badge.textContent = String(cnt);
+  badge.style.display = cnt > 0 ? "inline-flex" : "none";
 }
 
 function showToast(msg) {
@@ -1598,10 +1636,20 @@ async function refreshMarketLive(silent = false) {
     const r = await fetch(`${base}/api/market${qs}`, { cache: "no-store" });
     const j = await r.json();
     if (j.ok && Array.isArray(j.items) && j.items.some(x => x.live)) {
+      const nextDirs = {};
+      for (const it of j.items) {
+        const prevP = state.prevMarketPrices[it.symbol];
+        if (typeof prevP === "number" && typeof it.price === "number" && it.price !== prevP) {
+          nextDirs[it.symbol] = it.price > prevP ? "up" : "down";
+        }
+        if (typeof it.price === "number") state.prevMarketPrices[it.symbol] = it.price;
+      }
+      state.marketTickDir = nextDirs;
       state.market = j;
       renderVerifyBox();
       updateConnPill();
       renderMarket();
+      state.marketTickDir = {};
       if (!state.publicMode) regenerateCopy();
       renderSourcesTab();
       if (!silent) showToast(`${t("toastMarketRefreshed")} (${j.fetched_iso})`);
@@ -1915,16 +1963,18 @@ function renderMarket() {
     const priceStr = item.price !== null && item.price !== undefined ? `${fmtNum(item.price, digits)}${item.unit || ""}` : "--";
     const yfUrl = item.yahoo_url || `https://finance.yahoo.com/quote/${encodeURIComponent(item.symbol)}`;
 
+    const tickDir = state.marketTickDir[item.symbol];
+    const tickCls = tickDir === "up" ? " tick-up" : (tickDir === "down" ? " tick-down" : "");
     const div = document.createElement("div");
     div.className = "m-card";
     div.onclick = () => openMarketModal(item.symbol);
     div.innerHTML = `
       <div class="m-top">
         <span class="m-name" title="${escHtml(name)}">${escHtml(name)}</span>
-        <span class="m-sym mono">${escHtml(item.symbol)}</span>
+        <span class="m-sym code-mono">${escHtml(item.symbol)}</span>
       </div>
       <div class="m-mid">
-        <div class="m-price mono">${priceStr}</div>
+        <div class="m-price mono${tickCls}">${priceStr}</div>
         ${buildSparklineSvg(item.sparkline)}
       </div>
       <div class="m-foot">
@@ -2090,8 +2140,7 @@ async function loadMarketModalRange(rangeStr) {
     return;
   }
 
-  document.getElementById("mSvgChartBox").innerHTML =
-    `<div style="height:240px; display:grid; place-items:center; color:var(--blue-text); font-size:13px;">${t("loadingMarketHistory")}</div>`;
+  document.getElementById("mSvgChartBox").innerHTML = buildChartSkeletonHtml(t("loadingMarketHistory"));
   try {
     const base = getMarketApiBase();
     const r = await fetch(`${base}/api/market-history?symbol=${encodeURIComponent(sym)}&range=${encodeURIComponent(rangeStr)}`);
@@ -2951,39 +3000,38 @@ function renderFundsView() {
       : `<div><div class="ms-k">${t("msTotal1y")}</div><div class="ms-v mono ${r1yCls}">${r1yTot}</div></div>
          <div><div class="ms-k">${t("msYtd")}</div><div class="ms-v mono ${rYtdCls}">${rYtdStr}</div></div>`;
 
+    const thirdStatHtml = (isDivMode || divYldVal >= 4)
+      ? `<div><div class="ms-k">${t("msDivYield")}</div><div class="ms-v mono" style="color:var(--gold-text);">${divYldStr}</div></div>`
+      : `<div><div class="ms-k">${t("msMdd")}</div><div class="ms-v mono text-down">${mdd}</div></div>`;
+
     return `
       <div class="pick-card">
         <div>
           <div class="pick-top">
-            <span class="rank-badge">TOP ${idx + 1} · ${escHtml(f.fund_id)}</span>
+            <span class="rank-badge code-mono">TOP ${idx + 1} · ${escHtml(f.fund_id)}</span>
             <div class="score-ring">
               <div class="score-num mono ${ringCls}"${ringStyle}>${ringVal}</div>
               <div class="score-cap">${ringCap}</div>
             </div>
           </div>
           <div class="pick-name">${escHtml(primaryNm)}</div>
-          <div class="pick-en">${escHtml(subNm)}</div>
+          <div class="pick-en">${escHtml(getManagerName(f))} · ${escHtml(f.ccy)}</div>
           <div class="tag-row">
             <span class="risk-pill ${prof.riskMap.cls}">${escHtml(prof.riskMap[state.lang] || prof.riskMap.sc)}</span>
-            <span class="tag">${escHtml(prof.roleBadge)}</span>
             ${getReturnStyleBadge(f)}
-            <span class="tag mono">${escHtml(f.ccy)} · NAV ${f.nav ?? "--"}</span>
-            <span class="tag ${verified ? "verified" : "quad"}">${verified ? "✓ " : ""}${escHtml(quadLabel)}</span>
           </div>
           <div class="pick-oneliner">${escHtml(prof.oneLiner)}</div>
         </div>
 
-        <div class="mini-stats cols-5">
+        <div class="mini-stats cols-3">
           ${firstStatHtml}
-          <div><div class="ms-k">${t("msDivYield")}</div><div class="ms-v mono" style="color:${divYldVal >= 4 ? "var(--gold-text)" : "var(--text-2)"};">${divYldStr}</div></div>
-          <div><div class="ms-k">${t("msVol")}</div><div class="ms-v mono">${vol}</div></div>
-          <div><div class="ms-k">${t("msMdd")}</div><div class="ms-v mono text-down">${mdd}</div></div>
+          ${thirdStatHtml}
         </div>
 
         <div class="pick-actions">
-          <button class="btn sm primary" onclick="openFundModal('${f.fund_id}')">📈 ${t("btnDeepChart")}</button>
-          <button class="btn sm btn-cmp ${isCmp ? "selected" : ""}" style="flex:0 0 auto;" onclick="toggleCompareFund('${f.fund_id}')">${isCmp ? "✓ " + t("btnAddedCompare") : "⚖️ " + t("btnAddCompare")}</button>
-          ${getAxaPageUrl(f) ? `<a class="btn sm" style="flex:0 0 auto;" href="${getAxaPageUrl(f)}" target="_blank" rel="noopener noreferrer" title="${escHtml(t("btnAxaOfficialPage"))}">🏛️ ${t("btnFactsheetShort")}</a>` : ""}
+          <button class="btn sm primary" onclick="openFundModal('${f.fund_id}')">${t("btnDeepChart")}</button>
+          <button class="btn sm btn-cmp ${isCmp ? "selected" : ""}" style="flex:0 0 auto;" onclick="toggleCompareFund('${f.fund_id}')">${isCmp ? "✓ " + t("btnAddedCompare") : "+ " + t("btnAddCompare")}</button>
+          ${getAxaPageUrl(f) ? `<a class="btn sm" style="flex:0 0 auto;" href="${getAxaPageUrl(f)}" target="_blank" rel="noopener noreferrer" title="${escHtml(t("btnAxaOfficialPage"))}">${t("btnFactsheetShort")} ↗</a>` : ""}
         </div>
       </div>
     `;
@@ -3093,6 +3141,7 @@ function renderFundTable() {
   const sortSel = document.getElementById("fundSortSelect");
   if (sortSel && sortSel.value !== state.fundSort) sortSel.value = state.fundSort;
   syncFundSortHeaders();
+  updateMobFilterBadge();
 
   const activeCnt = all.filter(x => x.is_active).length;
   const cntBadge = document.getElementById("subTabExplorerCnt");
@@ -3543,11 +3592,11 @@ async function ensureSimHistories(chosen) {
 
   const box = document.getElementById("simSvgChartBox");
   if (box) {
-    box.innerHTML = `<div style="height:230px; display:grid; place-items:center; color:var(--blue-text); font-size:13px; text-align:center; padding:16px;">${pick({
+    box.innerHTML = buildChartSkeletonHtml(pick({
       sc: `正在实时直连 AXA 官网补齐 ${missing.length} 只基金的 1Y 历史净值与官方分红...`,
       tc: `正在即時直連 AXA 官網補齊 ${missing.length} 隻基金的 1Y 歷史淨值與官方分紅...`,
       en: `Live-fetching 1Y NAV & official dividends for ${missing.length} fund(s) from AXA HK...`
-    })}</div>`;
+    }));
   }
 
   await Promise.all(missing.map(async (f) => {
@@ -4130,8 +4179,7 @@ function renderModalSkeleton(fund) {
     <div class="kpi-box"><div class="kpi-label">${t("kpiVol")}</div><div class="kpi-value mono muted">...</div></div>
     <div class="kpi-box"><div class="kpi-label">${t("kpiMddSharpe")}</div><div class="kpi-value mono muted">...</div></div>
   `;
-  document.getElementById("svgChartBox").innerHTML =
-    `<div style="height:240px; display:grid; place-items:center; color:var(--text-3); font-size:13px;">${t("loadingHistory")}</div>`;
+  document.getElementById("svgChartBox").innerHTML = buildChartSkeletonHtml(t("loadingHistory"));
 }
 
 function computeLiveFundHistoryPayload(fund, rawSeries, years, payouts) {
@@ -4374,12 +4422,11 @@ async function pullModalHistory(years = 1) {
   const btn2 = document.getElementById("btnPull2Y");
   if (btn1) btn1.disabled = true;
   if (btn2) btn2.disabled = true;
-  document.getElementById("svgChartBox").innerHTML =
-    `<div style="height:240px; display:grid; place-items:center; color:var(--blue-text); font-size:13px; text-align:center; padding:16px;">${pick({
-      sc: `正在直连 AXA 香港官网拉取 ${fund.fund_id} 近 ${years} 年日频历史净值并核算分红...`,
-      tc: `正在直連 AXA 香港官網拉取 ${fund.fund_id} 近 ${years} 年日頻歷史淨值並核算分紅...`,
-      en: `Live-fetching ${years}Y daily NAV for ${fund.fund_id} from AXA HK & computing dividends...`
-    })}</div>`;
+  document.getElementById("svgChartBox").innerHTML = buildChartSkeletonHtml(pick({
+    sc: `正在直连 AXA 香港官网拉取 ${fund.fund_id} 近 ${years} 年日频历史净值并核算分红...`,
+    tc: `正在直連 AXA 香港官網拉取 ${fund.fund_id} 近 ${years} 年日頻歷史淨值並核算分紅...`,
+    en: `Live-fetching ${years}Y daily NAV for ${fund.fund_id} from AXA HK & computing dividends...`
+  }));
 
   try {
     let hist;
