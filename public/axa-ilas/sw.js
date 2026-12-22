@@ -1,15 +1,15 @@
 /* AXA HK ILAS Hub — Network-First Service Worker (auto-syncs latest data when online, offline-ready fallback) */
-const CACHE_NAME = "axa-ilas-pwa-v19";
+const CACHE_NAME = "axa-ilas-pwa-v20";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./logo.png",
+  "./logo-peak.png",
   "./wechat-qr.png",
-  "./favicon.png",
-  "./apple-touch-icon.png",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./favicon-peak.png",
+  "./apple-touch-icon-peak.png",
+  "./icon-peak-192.png",
+  "./icon-peak-512.png"
 ];
 
 self.addEventListener("install", (event) => {
